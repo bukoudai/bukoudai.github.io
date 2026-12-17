@@ -16,6 +16,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LRC = os.path.join(ROOT, "tools", "lyrics.lrc")
 SCORE = os.path.join(ROOT, "tools", "score.json")
+RHYTHM = os.path.join(ROOT, "tools", "rhythm.json")
 PUNCT_RE = re.compile(r"[，。、；：！？,.;:!?·—…“”‘’（）()《》]")
 TIME_RE = re.compile(r"\[(\d+):(\d+(?:\.\d+)?)\](.*)")
 
@@ -63,7 +64,7 @@ def parse_lrc(path):
     return entries
 
 
-def build_score(entries):
+def build_score(entries, rhythm=None):
     lines = []
     for i, (start, raw_text) in enumerate(entries):
         phrases = [p for p in re.split(r"\s+", raw_text) if p]
@@ -83,6 +84,14 @@ def build_score(entries):
                     weights[cursor - 1] = phrase_end_weight
         if weights:
             weights[-1] = final_weight
+
+        line_id = i + 1
+        if rhythm and str(line_id) in rhythm:
+            sheet_weights = rhythm[str(line_id)]
+            if len(sheet_weights) != len(timed):
+                raise ValueError("rhythm.json line %d has %d weights, expected %d" % (
+                    line_id, len(sheet_weights), len(timed)))
+            weights = sheet_weights
 
         start = round2(start)
         if is_last:
@@ -106,7 +115,7 @@ def build_score(entries):
     return {
         "title": "旗帜上的中国",
         "duration": 257.4,
-        "source": "tools/lyrics.lrc（51 句行级时间轴；句内逐字按短语停顿与句末长音权重估算，可用 calibrate.html 听校）",
+        "source": "句起点来自 tools/lyrics.lrc；句内拍数来自 tools/rhythm.json（按简谱转写，1=四分音符）；句末时间按字数与下一句起点估算，可用 calibrate.html 听校",
         "lines": lines,
     }
 
@@ -117,7 +126,11 @@ def main():
     if not entries:
         print("No timed lyrics found in", src)
         sys.exit(1)
-    data = build_score(entries)
+    rhythm = None
+    if os.path.exists(RHYTHM):
+        with open(RHYTHM, encoding="utf-8") as fh:
+            rhythm = json.load(fh)
+    data = build_score(entries, rhythm)
     with open(SCORE, "w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, indent=2)
     print("Wrote %s: %d lines, %d timed chars" % (

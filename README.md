@@ -1,6 +1,6 @@
 # 《旗帜上的中国》歌词播放器
 
-纯静态、零依赖的单曲歌词播放器：双音轨三模式（原唱 / 伴奏 / 清唱）、五行逐字填色歌词、点击跳句、歌词区上下拖动调进度、设置持久化、真实全屏演出模式。
+纯静态、零依赖的单曲歌词播放器：双音轨三模式（原唱 / 伴奏 / 清唱）、3–9 句可调逐字填色歌词（默认 7 句）、点击跳句、歌词区上下拖动调进度、设置持久化、真实全屏演出模式。
 
 线上入口：`https://www.bkoudai.com/`（GitHub Pages，`master` 分支根目录）。
 
@@ -25,12 +25,13 @@ assets/css/app.css      主题令牌、布局、歌词、控件、抽屉与响�
 assets/js/timeline.js   歌词与逐字时间（由 tools/build_timeline.py 生成）
 assets/js/store.js      偏好与背景图存储
 assets/js/engine.js     双轨播放、时钟、三模式、增益、循环、四拍提示
-assets/js/lyrics.js     五行歌词、逐字填色、点击/拖动识别
+assets/js/lyrics.js     多行歌词、逐字填色、平滑换句、点击/拖动识别
 assets/js/settings.js   设置抽屉表单
 assets/js/app.js        页面整合、进度条、快捷键、全屏演出模式
 assets/audio/           vocal.m4a（原唱 AAC192）、accompaniment.m4a（伴奏）
 tools/lyrics.lrc         LRC 源文件（51 句行级时间戳，来自《旗帜上的中国 - 青士.lrc》）
-tools/from_lrc.py        LRC → score.json（估算句末与逐字权重）
+tools/rhythm.json         按简谱转写的 51 句逐字拍数（四分音符 = 1）
+tools/from_lrc.py        LRC + rhythm.json → score.json
 tools/build_timeline.py  score.json → assets/js/timeline.js
 tools/score.json         LRC 展开后的歌词、句边界与逐字权重
 tools/calibrate.html     本地时间轴听校页
@@ -41,9 +42,10 @@ tools/calibrate.html     本地时间轴听校页
 当前 `assets/js/timeline.js` 的**句起点直接来自 `tools/lyrics.lrc`**，共 51 句（LRC 把原型中的“十八洞村的梯田 / 抗洪的堤坝”等三组短句各并成了一行，结尾也按 LRC 修正为“你永远在我们前行的路上”）。LRC 只有行级时间戳，所以：
 
 - 每句起点使用 LRC 原始时间，不做偏移；
-- 每句结束时间按句内字数、短语停顿与下一句起点估算；最后一句结束在 251.0s（此时音频进入纯器乐尾声）；
-- 句内每个字按“短语末字 1.2 / 句末长音 1.5”的权重分配；最后一句短语末字 1.5、末字 3.0；
-- 因此句边界已与 LRC 对齐，句内逐字仍是估算，不保证误差 ≤ 0.1s。
+- 每句结束时间按字数、下一句起点与句末休止估算；最后一句结束在 251.0s（此时音频进入纯器乐尾声）；
+- 句内每个字的时长按 `tools/rhythm.json` 的简谱拍数分配：四分音符 = 1 拍、八分 = 0.5、十六分 = 0.25，附点、延音线和跨小节连音已合并到对应字；休止符不占字的时间；
+- 副歌重复段共用同一套节奏（9–12、13–16、17–20 分别复用到后续副歌），第 48 句“你永远在我们前行的路上”和尾声单独转写；
+- 因此句边界与 LRC 对齐、句内节奏与简谱对齐；绝对时间仍受每句总时长归一化和录音实际速度变化影响，不保证误差 ≤ 0.1s。
 
 听校流程：
 
@@ -57,12 +59,12 @@ tools/calibrate.html     本地时间轴听校页
 python3 tools/build_timeline.py calibrated-timeline.json
 ```
 
-脚本会检查句不重叠、字时间单调、字时长在 0.15–3.0 s 内，全部通过才会重写 `assets/js/timeline.js`；然后把更新后的 `timeline.js` 提交。
+脚本会检查句不重叠、字时间单调；单个字时长超出 0.15–3.0s 只打印提示（简谱里的长音会超过 3s、十六分音符会短于 0.15s）。结构校验全部通过后才重写 `assets/js/timeline.js`，然后把更新后的 `timeline.js` 提交。
 
 如果换用新的 LRC，先重建种子再校验：
 
 ```bash
-python3 tools/from_lrc.py       # 读取 tools/lyrics.lrc，重写 tools/score.json
+python3 tools/from_lrc.py       # 读取 tools/lyrics.lrc 与 tools/rhythm.json，重写 tools/score.json
 python3 tools/build_timeline.py # 校验并重写 assets/js/timeline.js
 ```
 
@@ -70,7 +72,7 @@ python3 tools/build_timeline.py # 校验并重写 assets/js/timeline.js
 
 ## 偏好与隐私
 
-- 模式、清唱子模式、循环、音量、背景、歌词颜色、字体字号存 `localStorage`（键 `bk-flag-player-prefs-v1`）。
+- 模式、清唱子模式、循环、音量、背景、歌词颜色、字体字号、展示句数存 `localStorage`（键 `bk-flag-player-prefs-v1`）。
 - 背景图片压缩到长边 ≤ 2560 px、JPEG 0.85 后存 IndexedDB（库 `bk-flag-player`）；不上传。
 - 清除浏览器数据会回到默认设置，不影响使用。
 
