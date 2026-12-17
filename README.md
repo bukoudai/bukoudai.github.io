@@ -1,0 +1,65 @@
+# 《旗帜上的中国》歌词播放器
+
+纯静态、零依赖的单曲歌词播放器：双音轨三模式（原唱 / 伴奏 / 清唱）、五行逐字填色歌词、点击跳句、歌词区上下拖动调进度、设置持久化、真实全屏演出模式。
+
+线上入口：`https://www.bkoudai.com/`（GitHub Pages，`master` 分支根目录）。
+
+## 运行
+
+直接双击 `index.html` 即可离线使用（Chrome / Edge / Safari 较新版本）。也可以起一个本地静态服务：
+
+```bash
+python3 -m http.server 8080
+# 打开 http://localhost:8080/
+```
+
+- 在线（http/https）时音量、静音、交叉淡化和轻伴奏走 Web Audio 增益，兼容 iOS 上 `audio.volume` 只读的问题。
+- `file://` 直接打开时自动回退到 `<audio>.volume`；背景图存 IndexedDB 失败时会提示，仅本次有效。
+- 两轨约 50 ms 的实测偏差按产品决定忽略，播放时始终使用同一时间，不做偏移补偿。
+
+## 目录
+
+```
+index.html              唯一页面
+assets/css/app.css      主题令牌、布局、歌词、控件、抽屉与响应式
+assets/js/timeline.js   歌词与逐字时间（由 tools/build_timeline.py 生成）
+assets/js/store.js      偏好与背景图存储
+assets/js/engine.js     双轨播放、时钟、三模式、增益、循环、四拍提示
+assets/js/lyrics.js     五行歌词、逐字填色、点击/拖动识别
+assets/js/settings.js   设置抽屉表单
+assets/js/app.js        页面整合、进度条、快捷键、全屏演出模式
+assets/audio/           vocal.m4a（原唱 AAC192）、accompaniment.m4a（伴奏）
+tools/                  内部时间轴生产工具（页面不链接）
+```
+
+## 逐字时间轴：现状与听校
+
+**当前 `assets/js/timeline.js` 是近似初版**：54 句歌词按简谱结构与每句时长种子生成，句内按权重分配每个字。它不是正式打点，不保证逐字误差 ≤ 0.1 s，直接用会有句边界偏差（尤其是间奏前后的段落）。
+
+听校流程：
+
+1. 启动本地服务：`python3 -m http.server 8080`。
+2. 打开 `http://localhost:8080/tools/calibrate.html`，逐句试听。可拖动波形上的黄色句起点标记，或选中某句后“取当前时间为起点/终点”；“拍点吸附”会按 0.5 s 拍格取点。
+3. 句内个别字明显不准时，调整该句的“逐字权重”（逗号分隔，长音调大）。
+4. 点“导出校准 JSON”，保存为 `calibrated-timeline.json`。
+5. 合并并校验：
+
+```bash
+python3 tools/build_timeline.py calibrated-timeline.json
+```
+
+脚本会检查句不重叠、字时间单调、字时长在 0.15–3.0 s 内，全部通过才会重写 `assets/js/timeline.js`；然后把更新后的 `timeline.js` 提交。
+
+> 后续若拿到正式打点数据，只需按同样结构替换 `assets/js/timeline.js`，播放器代码不用改。数据字段遵循 PRD §8.1：`title / duration / offsetVocalMs / lines[].{id,text,start,end,chars[]}`，标点不进入 `chars`。
+
+## 偏好与隐私
+
+- 模式、清唱子模式、循环、音量、背景、歌词颜色、字体字号存 `localStorage`（键 `bk-flag-player-prefs-v1`）。
+- 背景图片压缩到长边 ≤ 2560 px、JPEG 0.85 后存 IndexedDB（库 `bk-flag-player`）；不上传。
+- 清除浏览器数据会回到默认设置，不影响使用。
+
+## 历史与部署
+
+- 旧个人站代码已删除，但历史保留在 git 中，标签 `archive/old-site-20261217` 指向替换前提交；需要时可用 `git checkout archive/old-site-20261217 -- <路径>` 取回。
+- `CNAME` 与 `WW_verify_mpa72FIr1NqLus5g.txt` 保留，用于自定义域名和校验。
+- 推送到 GitHub 的 `master` 分支后由 Pages 发布；不要在本地用 `--force` 覆盖历史。

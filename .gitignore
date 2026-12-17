@@ -1,0 +1,3 @@
+tools/.cache/
+*.tmp
+.DS_Store
