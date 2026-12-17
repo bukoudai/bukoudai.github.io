@@ -51,6 +51,7 @@
   var view = new BK.LyricsView({
     window: $("lyricsWindow"),
     timeline: timeline,
+    lineCount: prefs.lineCount,
     stateEl: $("stageState"),
     countEl: $("stageCount"),
     getTime: function () { return engine.getTime(performance.now()); },
@@ -167,6 +168,7 @@
     if ("loop" in (patch || {})) engine.setLoop(prefs.loop);
     if ("volume" in (patch || {})) engine.setVolume(prefs.volume);
     if ("muted" in (patch || {})) engine.setMuted(prefs.muted);
+    if ("lineCount" in (patch || {})) view.setLineCount(prefs.lineCount);
 
     applyVisuals();
     syncModeUI();
@@ -219,6 +221,7 @@
     engine.setLoop(prefs.loop);
     engine.setVolume(prefs.volume);
     engine.setMuted(prefs.muted);
+    view.setLineCount(prefs.lineCount);
     applyVisuals();
     syncModeUI();
     syncVolumeUI();

@@ -66,6 +66,8 @@
 
   var FONT_NAMES = { hei: "黑体", song: "宋体", kai: "楷体", fang: "仿宋", round: "圆体" };
 
+  var LINE_COUNTS = [3, 5, 7, 9];
+
   var DEFAULTS = {
     preset: "flag",
     mode: "vocal", subMode: "mute", loop: false, volume: 100, muted: false,
@@ -73,6 +75,7 @@
     dim: 35, blur: 0,
     sung: "#F5C451", unsungAuto: true, unsung: "#FFFFFF", unsungOpacity: 35,
     font: "hei", fontSize: 44,
+    lineCount: 7,
     hasBgImage: false
   };
 
@@ -112,6 +115,7 @@
       unsungOpacity: clampNum(raw.unsungOpacity, 10, 90, d.unsungOpacity),
       font: pickEnum(raw.font, Object.keys(FONT_STACKS), d.font),
       fontSize: clampNum(raw.fontSize, 28, 80, d.fontSize),
+      lineCount: pickEnum(Number(raw.lineCount), LINE_COUNTS, d.lineCount),
       hasBgImage: !!raw.hasBgImage
     };
   }
@@ -225,6 +229,7 @@
     GRAD_PRESETS: GRAD_PRESETS,
     FONT_STACKS: FONT_STACKS,
     FONT_NAMES: FONT_NAMES,
+    LINE_COUNTS: LINE_COUNTS,
     sanitize: sanitize,
     loadPrefs: loadPrefs,
     savePrefs: savePrefs,

@@ -176,6 +176,11 @@
       $("fontSizeVal").textContent = e.target.value + "px";
       self._patch({ fontSize: Number(e.target.value), preset: "custom" }, "font");
     });
+    Array.prototype.forEach.call($("lineCountSeg").querySelectorAll("button"), function (b) {
+      b.addEventListener("click", function () {
+        self._patch({ lineCount: Number(b.getAttribute("data-lines")) }, "lyric");
+      });
+    });
 
     $("btnReset").addEventListener("click", function () { self.openResetConfirm(); });
     $("btnResetCancel").addEventListener("click", function () { self.confirmDialog.close(); });
@@ -224,6 +229,11 @@
 
     Array.prototype.forEach.call($("bgTypeSeg").querySelectorAll("button"), function (b) {
       var on = b.getAttribute("data-bgtype") === prefs.bgType;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    Array.prototype.forEach.call($("lineCountSeg").querySelectorAll("button"), function (b) {
+      var on = Number(b.getAttribute("data-lines")) === prefs.lineCount;
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });

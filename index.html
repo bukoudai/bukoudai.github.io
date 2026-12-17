@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0B1020">
-<meta name="description" content="《旗帜上的中国》歌词播放器：原唱、伴奏、清唱三种模式，五行逐字歌词，可自定义背景与字体。">
+<meta name="description" content="《旗帜上的中国》歌词播放器：原唱、伴奏、清唱三种模式，多行逐字歌词，可自定义背景、字体与展示句数。">
 <title>旗帜上的中国 · 歌词播放器</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="assets/css/app.css">
@@ -204,6 +204,17 @@
     </section>
 
     <section class="set-section">
+      <h3>歌词显示</h3>
+      <div class="seg-control" id="lineCountSeg" role="group" aria-label="展示句数">
+        <button type="button" data-lines="3" aria-pressed="false">3 句</button>
+        <button type="button" data-lines="5" aria-pressed="false">5 句</button>
+        <button type="button" data-lines="7" aria-pressed="false">7 句</button>
+        <button type="button" data-lines="9" aria-pressed="false">9 句</button>
+      </div>
+      <p class="set-help">当前句居中显示，上下各展示若干句；句数越多舞台越饱满。</p>
+    </section>
+
+    <section class="set-section">
       <h3>歌词颜色</h3>
       <label class="row-field">已唱 / 当前字
         <span class="color-inline"><input type="color" id="sungColor" value="#F5C451"></span>
@@ -263,7 +274,7 @@
 
 <dialog class="modal confirm" id="confirmDialog" aria-labelledby="confirmTitle">
   <h2 id="confirmTitle">恢复默认设置？</h2>
-  <p>主题、背景、歌词颜色、字体、字号和已上传的本地背景图都会清除，播放进度不受影响。</p>
+  <p>主题、背景、歌词颜色、字体、字号、展示句数和已上传的本地背景图都会清除，播放进度不受影响。</p>
   <div class="modal-actions">
     <button type="button" id="btnResetCancel" class="small-btn">取消</button>
     <button type="button" id="btnResetConfirm" class="danger-btn">确认恢复</button>
