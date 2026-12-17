@@ -17,9 +17,6 @@
   var timeline = BK_TIMELINE;
   var progressEl = $("progress");
   var progressTip = $("progressTip");
-  var bubble = $("dragBubble");
-  var bubbleTime = $("dragTime");
-  var bubbleDelta = $("dragDelta");
   var loadingMask = $("loadingMask");
   var errorBanner = $("errorBanner");
   var toastEl = $("toast");
@@ -68,22 +65,15 @@
     },
     onDragBegin: function () {
       engine.previewBegin();
-      bubble.hidden = false;
-      bubbleTime.textContent = fmtTime(engine.getTime());
-      bubbleDelta.textContent = "0.0s";
     },
-    onDragPreview: function (t, delta) {
+    onDragPreview: function (t) {
       engine.previewTo(t);
-      bubbleTime.textContent = fmtTime(t);
-      bubbleDelta.textContent = (delta >= 0 ? "+" : "") + delta.toFixed(1) + "s";
     },
     onDragEnd: function () {
       engine.previewEnd();
-      bubble.hidden = true;
     },
     onDragCancel: function () {
       engine.previewCancel();
-      bubble.hidden = true;
     }
   });
 
