@@ -99,6 +99,9 @@ def build_score(entries, rhythm=None):
         else:
             next_start = entries[i + 1][0]
             estimate = len(timed) * 0.40 + max(0, len(phrases) - 1) * 0.15 + 0.35
+            if rhythm and str(line_id) in rhythm:
+                # 简谱拍数按 ♩=120 折算；长音/连音跨小节时用它避免句末被提前截断
+                estimate = max(estimate, sum(weights) * 0.5)
             end = round2(min(next_start - 0.20, start + estimate))
             if end < start + 1.2:
                 end = round2(start + 1.2)
