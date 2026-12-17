@@ -29,12 +29,21 @@ assets/js/lyrics.js     五行歌词、逐字填色、点击/拖动识别
 assets/js/settings.js   设置抽屉表单
 assets/js/app.js        页面整合、进度条、快捷键、全屏演出模式
 assets/audio/           vocal.m4a（原唱 AAC192）、accompaniment.m4a（伴奏）
-tools/                  内部时间轴生产工具（页面不链接）
+tools/lyrics.lrc         LRC 源文件（51 句行级时间戳，来自《旗帜上的中国 - 青士.lrc》）
+tools/from_lrc.py        LRC → score.json（估算句末与逐字权重）
+tools/build_timeline.py  score.json → assets/js/timeline.js
+tools/score.json         LRC 展开后的歌词、句边界与逐字权重
+tools/calibrate.html     本地时间轴听校页
 ```
 
-## 逐字时间轴：现状与听校
+## 逐字时间轴：来源与听校
 
-**当前 `assets/js/timeline.js` 是近似初版**：54 句歌词按简谱结构与每句时长种子生成，句内按权重分配每个字。它不是正式打点，不保证逐字误差 ≤ 0.1 s，直接用会有句边界偏差（尤其是间奏前后的段落）。
+当前 `assets/js/timeline.js` 的**句起点直接来自 `tools/lyrics.lrc`**，共 51 句（LRC 把原型中的“十八洞村的梯田 / 抗洪的堤坝”等三组短句各并成了一行，结尾也按 LRC 修正为“你永远在我们前行的路上”）。LRC 只有行级时间戳，所以：
+
+- 每句起点使用 LRC 原始时间，不做偏移；
+- 每句结束时间按句内字数、短语停顿与下一句起点估算；最后一句结束在 251.0s（此时音频进入纯器乐尾声）；
+- 句内每个字按“短语末字 1.2 / 句末长音 1.5”的权重分配；最后一句短语末字 1.5、末字 3.0；
+- 因此句边界已与 LRC 对齐，句内逐字仍是估算，不保证误差 ≤ 0.1s。
 
 听校流程：
 
@@ -49,6 +58,13 @@ python3 tools/build_timeline.py calibrated-timeline.json
 ```
 
 脚本会检查句不重叠、字时间单调、字时长在 0.15–3.0 s 内，全部通过才会重写 `assets/js/timeline.js`；然后把更新后的 `timeline.js` 提交。
+
+如果换用新的 LRC，先重建种子再校验：
+
+```bash
+python3 tools/from_lrc.py       # 读取 tools/lyrics.lrc，重写 tools/score.json
+python3 tools/build_timeline.py # 校验并重写 assets/js/timeline.js
+```
 
 > 后续若拿到正式打点数据，只需按同样结构替换 `assets/js/timeline.js`，播放器代码不用改。数据字段遵循 PRD §8.1：`title / duration / offsetVocalMs / lines[].{id,text,start,end,chars[]}`，标点不进入 `chars`。
 
