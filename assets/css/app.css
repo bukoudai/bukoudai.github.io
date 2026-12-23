@@ -130,6 +130,9 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 }
 .pill-btn:hover { border-color: rgba(245, 196, 81, .55); background: rgba(245, 196, 81, .1); }
 .pill-btn svg { width: 17px; height: 17px; }
+.home-btn { text-decoration: none; color: #f5c451; border-color: rgba(245, 196, 81, .35); }
+.home-btn:hover { color: #ffe29a; border-color: rgba(245, 196, 81, .7); background: rgba(245, 196, 81, .14); }
+.home-btn:focus-visible { outline: 2px solid #f5c451; outline-offset: 3px; }
 
 /* ---------- 歌词舞台 ---------- */
 .stage {

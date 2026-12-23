@@ -1,12 +1,16 @@
-# 《旗帜上的中国》歌词播放器
+# 妖精布口袋的小站
 
-纯静态、零依赖的单曲歌词播放器：双音轨三模式（原唱 / 伴奏 / 清唱）、3–9 句可调逐字填色歌词（默认 7 句）、点击跳句、歌词区上下拖动调进度、设置持久化、真实全屏演出模式。
+纯静态个人站，首页是活泼的作品入口，两个功能放在二级页面：
+
+- 首页：`index.html`（作品导航与拼贴视觉）
+- `/sing/`：《旗帜上的中国》歌词播放器（双音轨三模式：原唱 / 伴奏 / 清唱、3–9 句可调逐字填色歌词（默认 7 句）、点击跳句、歌词区上下拖动调进度、设置持久化、真实全屏演出模式）
+- `/report/`：2026 年度个人报告（单文件自包含，情绪曲线、名场面、人格化验、口头禅、信件与海报）
 
 线上入口：`https://www.bkoudai.com/`（GitHub Pages，`master` 分支根目录）。
 
 ## 运行
 
-直接双击 `index.html` 即可离线使用（Chrome / Edge / Safari 较新版本）。也可以起一个本地静态服务：
+直接双击 `sing/index.html`（播放器）或 `report/index.html`（年度报告）即可离线使用（Chrome / Edge / Safari 较新版本）。也可以起一个本地静态服务：
 
 ```bash
 python3 -m http.server 8080
@@ -20,7 +24,9 @@ python3 -m http.server 8080
 ## 目录
 
 ```
-index.html              唯一页面
+index.html              首页（作品入口）
+sing/index.html         歌词播放器二级页（从原根目录迁移，资源路径改为 ../assets/...）
+report/index.html       2026 年度个人报告二级页（单文件自包含，附返回首页按钮）
 assets/css/app.css      主题令牌、布局、歌词、控件、抽屉与响应式
 assets/js/timeline.js   歌词与逐字时间（由 tools/build_timeline.py 生成）
 assets/js/store.js      偏好与背景图存储

@@ -2,289 +2,526 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
-<meta name="description" content="《旗帜上的中国》歌词播放器：原唱、伴奏、清唱三种模式，多行逐字歌词，可自定义背景、字体与展示句数。">
-<title>旗帜上的中国 · 歌词播放器</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFF8EA">
+<meta name="description" content="妖精布口袋的小站：唱一首《旗帜上的中国》，翻开 2026 年度个人报告。">
+<title>妖精布口袋的小站 · 把日子唱成歌，把一年写成故事</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/css/app.css">
+<style>
+:root {
+  --paper: #FFF8EA;
+  --paper-deep: #F5E8D0;
+  --cream: #FFFDF7;
+  --ink: #1D1A17;
+  --ink-soft: #5C5045;
+  --coral: #FF5B45;
+  --yellow: #FFD43B;
+  --blue: #335CFF;
+  --mint: #2DD4A2;
+  --lilac: #C9B6FF;
+  --navy: #0B1020;
+  --gold: #F5C451;
+  --font-sans: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-num: "Arial Black", "DejaVu Sans", system-ui, sans-serif;
+  --border: 2.5px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-lg: 10px 10px 0 var(--ink);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(29, 26, 23, .085) 1.1px, transparent 1.2px),
+    radial-gradient(circle at 12% 18%, rgba(255, 212, 59, .22), transparent 32%),
+    radial-gradient(circle at 88% 10%, rgba(201, 182, 255, .24), transparent 30%),
+    radial-gradient(circle at 76% 76%, rgba(45, 212, 162, .16), transparent 34%);
+  background-size: 22px 22px, auto, auto, auto;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+h1, h2, h3, p { margin: 0; }
+svg { display: block; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 8px; }
+::selection { background: var(--yellow); color: var(--ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip-link { position: fixed; top: -80px; left: 16px; z-index: 200; background: var(--yellow); border: var(--border); border-radius: 999px; padding: 10px 18px; font-weight: 700; transition: top .2s; }
+.skip-link:focus { top: 16px; }
+.container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 28px; }
+
+/* ---------- 顶栏 ---------- */
+.topbar {
+  position: sticky; top: 16px; z-index: 50;
+  width: min(calc(100% - 32px), 1220px);
+  margin: 16px auto 0;
+  display: flex; align-items: center; gap: 14px;
+  padding: 9px 10px 9px 14px;
+  background: rgba(255, 253, 247, .9);
+  border: var(--border); border-radius: 999px;
+  box-shadow: 0 5px 0 rgba(29, 26, 23, .12);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -.02em; }
+.brand-mark {
+  width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(145deg, #FFE49B, var(--gold) 70%, #D99B2E);
+  border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink); transform: rotate(-6deg); transition: transform .3s var(--ease);
+}
+.brand:hover .brand-mark { transform: rotate(6deg) scale(1.06); }
+.brand-mark svg { width: 21px; height: 21px; }
+.brand small { display: block; font-size: 10px; font-weight: 600; letter-spacing: .18em; color: var(--ink-soft); text-transform: uppercase; }
+.nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.nav a {
+  padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 700;
+  transition: background .2s, transform .2s var(--ease);
+}
+.nav a:hover { background: var(--yellow); transform: translateY(-2px); }
+.nav a.is-current { background: var(--ink); color: var(--cream); }
+.nav a.is-current:hover { background: var(--ink); transform: none; }
+.site-pill {
+  display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px;
+  border: 2px solid var(--ink); border-radius: 999px; background: var(--cream);
+  font-size: 12px; font-weight: 700; white-space: nowrap;
+}
+.site-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); border: 1.5px solid var(--ink); }
+
+/* ---------- 首屏 ---------- */
+.hero { position: relative; padding: clamp(44px, 7vw, 88px) 0 clamp(52px, 7vw, 92px); }
+.hero-grid { display: grid; grid-template-columns: 1.06fr .94fr; align-items: center; gap: clamp(28px, 5vw, 64px); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+.pill {
+  display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px;
+  border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .06em;
+  border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+}
+.pill--yellow { background: var(--yellow); }
+.pill--ghost { background: var(--cream); box-shadow: 3px 3px 0 rgba(29,26,23,.25); }
+.pill svg { width: 14px; height: 14px; }
+.hero-title {
+  font-size: clamp(40px, 6.1vw, 76px); line-height: 1.16; font-weight: 900;
+  letter-spacing: -.035em;
+}
+.hero-title .hl { position: relative; display: inline-block; color: var(--coral); z-index: 0; }
+.hero-title .hl::after {
+  content: ""; position: absolute; left: -2%; right: -2%; bottom: .06em; height: .28em;
+  background: var(--yellow); border-radius: 999px; z-index: -1; transform: rotate(-1.5deg);
+}
+.hero-title .hl-blue { color: var(--blue); }
+.hero-doodle { display: inline-block; width: clamp(26px, 3.4vw, 42px); height: auto; vertical-align: -.05em; margin-left: 6px; animation: wiggle 3.2s ease-in-out infinite; }
+.hero-sub { margin-top: 22px; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.9; color: var(--ink-soft); max-width: 520px; }
+.hero-sub strong { color: var(--ink); font-weight: 800; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 24px; border-radius: 999px; border: var(--border);
+  box-shadow: var(--shadow); font-size: 15px; font-weight: 800;
+  transition: transform .22s var(--ease), box-shadow .22s var(--ease), background .2s;
+}
+.btn:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-lg); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+.btn--coral { background: var(--coral); color: var(--cream); }
+.btn--coral:hover { background: #ff6e5a; }
+.btn--paper { background: var(--cream); }
+.btn--paper:hover { background: var(--yellow); }
+.btn .arrow { width: 19px; height: 19px; transition: transform .22s var(--ease); }
+.btn:hover .arrow { transform: translateX(4px); }
+.hero-meta { display: flex; align-items: center; gap: 12px; margin-top: 28px; font-size: 13px; font-weight: 600; color: var(--ink-soft); flex-wrap: wrap; }
+.hero-meta i { width: 5px; height: 5px; border-radius: 50%; background: var(--ink); opacity: .45; }
+
+/* 首屏右侧拼贴 */
+.collage { position: relative; height: clamp(320px, 36vw, 440px); }
+.collage::before {
+  content: ""; position: absolute; inset: 8% 6% 6% 8%;
+  border-radius: 46% 54% 52% 48% / 50% 46% 54% 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 212, 59, .55), rgba(255, 91, 69, .16) 55%, transparent 72%);
+  filter: blur(2px); animation: blob 9s ease-in-out infinite;
+}
+.vinyl {
+  position: absolute; top: 6%; right: 4%; width: min(72%, 310px); aspect-ratio: 1;
+  border-radius: 50%; border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);
+  background:
+    radial-gradient(circle, transparent 0 17%, rgba(255,255,255,.06) 17.3% 17.8%, transparent 18.2% 25%, rgba(255,255,255,.05) 25.3% 25.8%, transparent 26.2% 34%, rgba(255,255,255,.05) 34.3% 34.8%, transparent 35.2% 44%, rgba(255,255,255,.045) 44.3% 44.8%, transparent 45.2%),
+    repeating-radial-gradient(circle, #141B33 0 3px, #1B2440 3px 6px);
+  animation: spin 22s linear infinite;
+}
+.vinyl::before {
+  content: ""; position: absolute; inset: 34%; border-radius: 50%;
+  background: linear-gradient(145deg, #FFE59B, var(--gold) 70%, #D99B2E);
+  border: 2.5px solid var(--ink);
+}
+.vinyl::after {
+  content: ""; position: absolute; inset: 46%; border-radius: 50%;
+  background: var(--ink); box-shadow: 0 0 0 4px rgba(255,255,255,.35);
+}
+.vinyl-label {
+  position: absolute; inset: 36%; z-index: 1; display: grid; place-items: center;
+  color: var(--ink); pointer-events: none;
+}
+.vinyl-label svg { width: 26px; height: 26px; }
+.mini-report {
+  position: absolute; left: 0; bottom: 8%; width: min(57%, 252px);
+  padding: 18px 18px 16px; border-radius: 18px; background: var(--cream);
+  border: var(--border); box-shadow: var(--shadow-lg); transform: rotate(-7deg);
+  animation: float 5s ease-in-out infinite;
+}
+.mini-report .mr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mini-report .mr-tag { font-size: 10px; font-weight: 900; letter-spacing: .12em; padding: 4px 9px; border-radius: 999px; background: var(--coral); color: var(--cream); border: 1.8px solid var(--ink); }
+.mini-report .mr-year { font-family: var(--font-num); font-size: 18px; letter-spacing: -.04em; }
+.mini-report h3 { margin-top: 12px; font-size: 18px; font-weight: 900; line-height: 1.35; }
+.mini-report p { margin-top: 6px; font-size: 11px; color: var(--ink-soft); font-weight: 600; }
+.mini-chart { display: flex; align-items: flex-end; gap: 5px; height: 42px; margin-top: 12px; }
+.mini-chart i { flex: 1; border-radius: 4px 4px 1px 1px; border: 1.8px solid var(--ink); background: var(--yellow); }
+.mini-chart i:nth-child(2) { background: var(--mint); height: 72%; }
+.mini-chart i:nth-child(3) { background: var(--lilac); height: 48%; }
+.mini-chart i:nth-child(4) { background: var(--coral); height: 95%; }
+.mini-chart i:nth-child(5) { background: var(--yellow); height: 62%; }
+.mini-chart i:nth-child(6) { background: var(--mint); height: 84%; }
+.sticker {
+  position: absolute; z-index: 2; display: grid; place-items: center;
+  width: 62px; height: 62px; border-radius: 18px; border: var(--border);
+  box-shadow: 4px 4px 0 var(--ink); font-weight: 900;
+}
+.sticker--note { top: 2%; left: 10%; background: var(--mint); transform: rotate(-14deg); animation: float 4.2s ease-in-out infinite reverse; }
+.sticker--note svg { width: 30px; height: 30px; }
+.sticker--star { top: 45%; right: -1%; background: var(--yellow); transform: rotate(13deg); animation: wiggle 4s ease-in-out infinite; }
+.sticker--star svg { width: 32px; height: 32px; }
+.confetti { position: absolute; width: 10px; height: 10px; border: 1.6px solid var(--ink); }
+.confetti.c1 { top: 18%; left: 4%; background: var(--lilac); border-radius: 2px; transform: rotate(25deg); }
+.confetti.c2 { top: 80%; right: 16%; background: var(--coral); border-radius: 50%; }
+.confetti.c3 { top: 66%; left: 46%; background: var(--blue); border-radius: 2px; transform: rotate(-30deg); }
+
+/* ---------- 跑马灯 ---------- */
+.marquee {
+  overflow: hidden; background: var(--ink); color: var(--cream);
+  border-top: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink);
+  padding: 12px 0; transform: rotate(-1deg) scale(1.02);
+}
+.marquee-track { display: flex; width: max-content; animation: marquee 26s linear infinite; }
+.marquee-group { display: flex; align-items: center; gap: 22px; padding-right: 22px; font-weight: 800; font-size: 14px; letter-spacing: .08em; white-space: nowrap; }
+.marquee-group span:nth-child(even) { color: var(--yellow); }
+.marquee-group svg { width: 17px; height: 17px; flex: none; }
+
+/* ---------- 作品区 ---------- */
+.works { padding: clamp(60px, 8vw, 104px) 0 clamp(64px, 8vw, 110px); }
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 34px; flex-wrap: wrap; }
+.section-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 900; letter-spacing: .16em; color: var(--coral); }
+.section-kicker::before { content: ""; width: 22px; height: 3px; border-radius: 3px; background: var(--coral); }
+.section-title { margin-top: 10px; font-size: clamp(28px, 3.8vw, 44px); font-weight: 900; letter-spacing: -.03em; }
+.section-note { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.card {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 430px; padding: 30px; border-radius: 26px; border: var(--border);
+  box-shadow: var(--shadow-lg); overflow: hidden; isolation: isolate;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.card:hover { transform: translate(-5px, -6px); box-shadow: 14px 15px 0 var(--ink); }
+.card:active { transform: translate(2px, 2px); box-shadow: 4px 4px 0 var(--ink); }
+.card-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.card-tag {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px;
+  font-size: 11px; font-weight: 900; letter-spacing: .12em; border: 2px solid var(--ink);
+}
+.card-num { font-family: var(--font-num); font-size: 40px; line-height: 1; opacity: .18; letter-spacing: -.06em; }
+.card-body { position: relative; z-index: 2; margin-top: 24px; }
+.card-title { font-size: clamp(26px, 3vw, 36px); font-weight: 900; line-height: 1.25; letter-spacing: -.03em; }
+.card-sub { margin-top: 6px; font-size: 14px; font-weight: 700; opacity: .78; }
+.card-desc { margin-top: 16px; font-size: 14px; line-height: 1.85; max-width: 440px; opacity: .9; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.chip {
+  padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  border: 1.5px solid currentColor; opacity: .85;
+}
+.card-foot { position: relative; z-index: 2; margin-top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.card-cta {
+  display: inline-flex; align-items: center; gap: 9px; padding: 11px 20px; border-radius: 999px;
+  border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  font-size: 14px; font-weight: 900; transition: transform .2s var(--ease), box-shadow .2s;
+}
+.card:hover .card-cta { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.card-cta svg { width: 17px; height: 17px; transition: transform .22s var(--ease); }
+.card:hover .card-cta svg { transform: translateX(4px); }
+.card-hint { font-size: 12px; font-weight: 700; opacity: .72; }
+
+/* 音乐卡 */
+.card--music {
+  color: #FFF6E2;
+  background: linear-gradient(155deg, #0B1020 0%, #162040 55%, #241B35 100%);
+}
+.card--music .card-tag { background: var(--gold); color: #201608; }
+.card--music .card-cta { background: var(--gold); color: #201608; }
+.card--music .card-sub { color: rgba(255, 246, 226, .7); }
+.card--music .card-desc { color: rgba(255, 246, 226, .82); }
+.card--music .chip { color: #FFE3A3; }
+.music-art { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.music-art svg { width: 100%; height: 100%; }
+.eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+.eq i { width: 3px; border-radius: 2px; background: var(--gold); animation: eq 1s ease-in-out infinite alternate; }
+.eq i:nth-child(1) { height: 45%; animation-delay: 0s; }
+.eq i:nth-child(2) { height: 90%; animation-delay: .18s; }
+.eq i:nth-child(3) { height: 62%; animation-delay: .36s; }
+.eq i:nth-child(4) { height: 100%; animation-delay: .12s; }
+.eq i:nth-child(5) { height: 52%; animation-delay: .3s; }
+
+/* 报告卡 */
+.card--report { background: var(--cream); color: var(--ink); }
+.card--report::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(29,26,23,.09) 1.1px, transparent 1.2px);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(120deg, transparent 42%, #000 100%);
+  -webkit-mask-image: linear-gradient(120deg, transparent 42%, #000 100%);
+}
+.card--report .card-tag { background: var(--coral); color: var(--cream); }
+.card--report .card-cta { background: var(--yellow); }
+.card--report .card-desc { color: var(--ink-soft); }
+.card--report .chip { color: var(--ink); }
+.report-sticker {
+  position: absolute; top: 76px; right: 26px; z-index: 2;
+  width: 92px; height: 92px; border-radius: 50%; background: var(--yellow);
+  border: var(--border); box-shadow: 4px 4px 0 var(--ink);
+  display: grid; place-items: center; font-family: var(--font-num); font-size: 22px;
+  transform: rotate(12deg);
+}
+.report-sticker::after {
+  content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 1.5px dashed var(--ink); opacity: .55;
+}
+.report-curve { position: absolute; right: 0; bottom: 74px; width: 240px; z-index: 1; opacity: .9; pointer-events: none; }
+
+/* ---------- 页脚 ---------- */
+.footer { padding: 0 0 40px; }
+.footer-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 24px 28px; background: var(--cream); border: var(--border); border-radius: 22px;
+  box-shadow: var(--shadow); font-size: 13px; font-weight: 700; color: var(--ink-soft);
+}
+.footer-inner strong { color: var(--ink); }
+.footer-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.footer-links a {
+  padding: 7px 13px; border-radius: 999px; border: 1.8px solid var(--ink);
+  background: var(--paper); color: var(--ink); font-weight: 800; transition: background .2s, transform .2s;
+}
+.footer-links a:hover { background: var(--yellow); transform: translateY(-2px); }
+
+/* ---------- 动效 ---------- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+.reveal.is-in { opacity: 1; transform: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(-7deg); } 50% { transform: translateY(-12px) rotate(-4deg); } }
+@keyframes wiggle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+@keyframes blob { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.06) rotate(7deg); } }
+@keyframes eq { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (max-width: 940px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 36px; }
+  .collage { height: 330px; max-width: 520px; margin: 0 auto; width: 100%; }
+  .cards { grid-template-columns: 1fr; }
+  .card { min-height: 390px; }
+  .site-pill { display: none; }
+}
+@media (max-width: 620px) {
+  .container { padding: 0 18px; }
+  .topbar { width: calc(100% - 20px); margin-top: 10px; padding: 7px 8px 7px 10px; }
+  .brand { font-size: 15px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .nav a { padding: 8px 11px; font-size: 13px; }
+  .hero-meta { gap: 8px; }
+  .btn { padding: 12px 20px; font-size: 14px; }
+  .card { padding: 24px; min-height: 370px; }
+  .report-sticker { width: 74px; height: 74px; font-size: 18px; right: 18px; top: 70px; }
+  .footer-inner { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+<noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
-<div class="app" id="app" data-mode="vocal">
-  <div class="stage-bg" aria-hidden="true">
-    <div class="bg-image" id="bgImage"></div>
-    <div class="bg-scrim" id="bgScrim"></div>
-    <div class="bg-art">
-      <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
-        <path class="ribbon r1" d="M-120 620 C 280 450 560 760 940 560 S 1500 300 1780 420"/>
-        <path class="ribbon r2" d="M-120 760 C 320 610 610 860 990 660 S 1510 470 1780 560"/>
-        <path class="ribbon r3" d="M-80 300 C 260 200 520 360 860 250 S 1440 120 1760 220"/>
-        <g class="rings"><circle cx="1270" cy="250" r="150"/><circle cx="1270" cy="250" r="198"/><circle cx="190" cy="700" r="120"/></g>
-        <g class="stars">
-          <circle cx="180" cy="120" r="1.4"/><circle cx="420" cy="80" r="1"/><circle cx="760" cy="140" r="1.2"/>
-          <circle cx="1040" cy="90" r="1"/><circle cx="1400" cy="160" r="1.3"/><circle cx="1520" cy="640" r="1"/>
-          <circle cx="260" cy="420" r="1"/><circle cx="900" cy="760" r="1.1"/>
-        </g>
-      </svg>
-    </div>
-  </div>
+<a class="skip-link" href="#main">跳到主要内容</a>
 
-  <header class="topbar" id="topbar">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M5 21V4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 5c4-2 7 2 12 0v9c-5 2-8-2-12 0" fill="currentColor" opacity=".9"/></svg>
-      </span>
-      <div class="brand-text">
-        <h1>旗帜上的中国</h1>
-        <p>歌词播放器</p>
-      </div>
-    </div>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="妖精布口袋的小站，回到顶部">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M7.5 6.4v11.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="14.2" r="3.9" fill="currentColor"/><circle cx="12" cy="14.2" r="1.6" fill="#FFD43B"/><path d="M18.7 4.1c.26 1.39.9 2.03 2.29 2.29-1.39.26-2.03.9-2.29 2.29-.26-1.39-.9-2.03-2.29-2.29 1.39-.26 2.03-.9 2.29-2.29Z" fill="#FF5B45" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>
+    </span>
+    <span>妖精布口袋的小站<small>my little corner</small></span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="#top" class="is-current">首页</a>
+    <a href="sing/index.html">唱歌</a>
+    <a href="report/index.html">年度报告</a>
+  </nav>
+  <span class="site-pill"><span class="dot" aria-hidden="true"></span>www.bkoudai.com</span>
+</header>
 
-    <div class="mode-switch" role="group" aria-label="播放模式">
-      <button type="button" class="mode-btn is-active" data-mode="vocal" aria-pressed="true">原唱</button>
-      <button type="button" class="mode-btn" data-mode="accompaniment" aria-pressed="false">伴奏</button>
-      <button type="button" class="mode-btn" data-mode="acapella" aria-pressed="false">清唱</button>
-    </div>
-
-    <div class="topbar-actions">
-      <button type="button" id="btnHelp" class="icon-btn" aria-label="快捷键说明" title="快捷键 (?)">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.3 1-1.3 2"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/></svg>
-      </button>
-      <button type="button" id="btnFullscreen" class="icon-btn" aria-label="进入演出模式" title="演出模式 (F)">
-        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
-      </button>
-      <button type="button" id="btnSettings" class="pill-btn" aria-label="打开设置" title="设置 (S)">
-        <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
-        <span>设置</span>
-      </button>
-    </div>
-  </header>
-
-  <main class="stage" id="stage" aria-label="歌词">
-    <div class="error-banner" id="errorBanner" role="alert" hidden>
-      <span>音频加载失败，请检查网络或文件后重试。</span>
-      <button type="button" id="btnRetry" class="small-btn">重试</button>
-    </div>
-    <div class="stage-meta" aria-hidden="true">
-      <span id="stageState">前奏</span>
-      <span id="stageCount"></span>
-    </div>
-    <div class="lyrics-window" id="lyricsWindow" data-lyrics></div>
-    <div class="loading-mask" id="loadingMask">
-      <div class="loader-ring" aria-hidden="true"></div>
-      <p>正在加载音轨 <span id="loadPct">0%</span></p>
-    </div>
-  </main>
-
-  <footer class="bottombar" id="bottombar">
-    <div class="progress-row">
-      <span class="time" id="timeCur" aria-label="当前时间">00:00</span>
-      <div class="progress" id="progress" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="257.4" aria-valuenow="0" aria-valuetext="00:00">
-        <div class="progress-track"><div class="progress-buffer" id="progressBuffer"></div><div class="progress-fill" id="progressFill"></div></div>
-        <div class="progress-thumb" id="progressThumb"></div>
-        <div class="progress-tip" id="progressTip">00:00</div>
-      </div>
-      <span class="time" id="timeDur" aria-label="总时长">04:17</span>
-    </div>
-    <div class="control-row">
-      <div class="transport">
-        <button type="button" id="btnPrev" class="ctrl-btn" aria-label="上一句" title="上一句 (←)">
-          <svg viewBox="0 0 24 24"><path d="M6 5v14"/><path d="M19 5.5 9.5 12 19 18.5z" fill="currentColor"/></svg>
-        </button>
-        <button type="button" id="btnPlay" class="play-btn" aria-label="播放" title="播放 / 暂停 (Space)">
-          <svg class="ic-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
-          <svg class="ic-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1" fill="currentColor"/><rect x="13.4" y="5" width="3.6" height="14" rx="1" fill="currentColor"/></svg>
-          <svg class="ic-replay" viewBox="0 0 24 24"><path d="M4 5v5h5"/><path d="M4.7 10a8 8 0 1 1 1.9 7.4"/></svg>
-        </button>
-        <button type="button" id="btnNext" class="ctrl-btn" aria-label="下一句" title="下一句 (→)">
-          <svg viewBox="0 0 24 24"><path d="M18 5v14"/><path d="M5 5.5 14.5 12 5 18.5z" fill="currentColor"/></svg>
-        </button>
-      </div>
-      <div class="extra-controls">
-        <button type="button" id="btnLoop" class="toggle-btn" aria-pressed="false" title="单曲循环">
-          <svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-          <span>单曲循环</span>
-        </button>
-        <div class="volume-control" id="volumeControl">
-          <button type="button" id="btnMute" class="icon-btn" aria-label="静音" title="静音" aria-pressed="false">
-            <svg class="ic-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
-            <svg class="ic-muted" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
-          </button>
-          <input type="range" id="volumeSlider" min="0" max="100" step="1" value="100" aria-label="音量">
-          <span id="volumeValue" aria-hidden="true">100%</span>
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="pill pill--yellow">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1c1.8 7.2 4 9.4 11 11-7 1.6-9.2 3.8-11 11-1.8-7.2-4-9.4-11-11 7-1.6 9.2-3.8 11-11Z"/></svg>
+            个人小站 · 2026
+          </span>
+          <span class="pill pill--ghost">两个小世界，一个入口</span>
+        </div>
+        <h1 class="hero-title" id="heroTitle">
+          把日子<span class="hl">唱成歌</span>，<br>
+          把一年<span class="hl hl-blue">写成故事</span><svg class="hero-doodle" viewBox="0 0 50 50" aria-hidden="true"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FF5B45" stroke="#1D1A17" stroke-width="2.8" stroke-linejoin="round"/></svg>
+        </h1>
+        <p class="hero-sub">
+          这里放着两件我认真做过的小东西：<strong>一首可以跟着唱的歌</strong>，和<strong>一份不太正经、但过分真实的年度个人报告</strong>。<br>
+          不用登录，不用注册，点开就能玩。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--coral" href="#works">挑一个开始 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--paper" href="sing/index.html">直接去唱歌 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></a>
+        </div>
+        <div class="hero-meta">
+          <span>2 个原创页面</span><i aria-hidden="true"></i>
+          <span>纯静态 · 秒开</span><i aria-hidden="true"></i>
+          <span>保持一点热爱</span>
         </div>
       </div>
+
+      <div class="collage" aria-hidden="true">
+        <div class="vinyl"><div class="vinyl-label"><svg viewBox="0 0 24 24"><path d="M5 21V4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 5c4-2 7 2 12 0v9c-5 2-8-2-12 0" fill="currentColor"/></svg></div></div>
+        <div class="mini-report">
+          <div class="mr-top"><span class="mr-tag">YEAR IN REVIEW</span><span class="mr-year">2026</span></div>
+          <h3>你把我用得，<br>明明白白。</h3>
+          <p>情绪曲线 · 名场面 · 人格化验</p>
+          <div class="mini-chart"><i style="height:44%"></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="sticker sticker--note"><svg viewBox="0 0 24 24" fill="none" stroke="#1D1A17" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3" fill="#FFD43B"/><circle cx="18" cy="16" r="3" fill="#FFD43B"/></svg></div>
+        <div class="sticker sticker--star"><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FF5B45" stroke="#1D1A17" stroke-width="2.8" stroke-linejoin="round"/></svg></div>
+        <i class="confetti c1"></i><i class="confetti c2"></i><i class="confetti c3"></i>
+      </div>
     </div>
-  </footer>
+  </section>
 
-  <button type="button" id="btnPerfExit" class="perf-exit">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>
-    <span>退出演出模式</span>
-  </button>
-  <div class="perf-hint" id="perfHint" aria-hidden="true">按 Esc 退出 · 移动鼠标或按键显示控件</div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-</div>
-
-<dialog class="drawer" id="settingsDialog" aria-labelledby="settingsTitle">
-  <div class="drawer-head">
-    <div>
-      <p class="eyebrow">偏好设置</p>
-      <h2 id="settingsTitle">设置</h2>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>唱一首歌</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FFD43B"/></svg>
+        <span>翻一页报告</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FF5B45"/></svg>
+        <span>把平常日子过成限定版</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#2DD4A2"/></svg>
+        <span>2026 · 继续折腾</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#C9B6FF"/></svg>
+      </div>
+      <div class="marquee-group">
+        <span>唱一首歌</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FFD43B"/></svg>
+        <span>翻一页报告</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FF5B45"/></svg>
+        <span>把平常日子过成限定版</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#2DD4A2"/></svg>
+        <span>2026 · 继续折腾</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#C9B6FF"/></svg>
+      </div>
     </div>
-    <button type="button" id="btnCloseSettings" class="icon-btn" aria-label="关闭设置">
-      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
   </div>
-  <div class="drawer-body">
-    <section class="set-section">
-      <h3>清唱</h3>
-      <p class="set-help">只在“清唱”模式下生效。</p>
-      <div class="seg-control" id="subModeSeg" role="group" aria-label="清唱子模式">
-        <button type="button" data-submode="mute" class="is-active" aria-pressed="true">完全静音</button>
-        <button type="button" data-submode="light" aria-pressed="false">轻伴奏 -18dB</button>
-        <button type="button" data-submode="beat" aria-pressed="false">4 拍提示</button>
-      </div>
-    </section>
 
-    <section class="set-section">
-      <h3>主题预设</h3>
-      <div class="theme-grid" id="themeCards" role="group" aria-label="主题预设"></div>
-    </section>
-
-    <section class="set-section">
-      <h3>背景</h3>
-      <div class="seg-control small" id="bgTypeSeg" role="group" aria-label="背景类型">
-        <button type="button" data-bgtype="gradient" aria-pressed="true">渐变</button>
-        <button type="button" data-bgtype="solid" aria-pressed="false">纯色</button>
-        <button type="button" data-bgtype="image" aria-pressed="false">图片</button>
-      </div>
-
-      <div class="sub-pane" id="paneGradient">
-        <div class="inline-fields">
-          <label class="color-field">颜色 A<input type="color" id="bgGradA" value="#0B1020"></label>
-          <label class="color-field">颜色 B<input type="color" id="bgGradB" value="#1B2440"></label>
-          <label class="select-field">方向
-            <select id="bgGradAngle">
-              <option value="180deg">垂直</option>
-              <option value="90deg">水平</option>
-              <option value="135deg">45° 斜向</option>
-            </select>
-          </label>
+  <section class="works" id="works" aria-labelledby="worksTitle">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">EXPLORE · 02</div>
+          <h2 class="section-title" id="worksTitle">挑一个入口，开始逛逛</h2>
         </div>
-        <div class="swatch-row" id="gradPresets" role="group" aria-label="渐变预设"></div>
+        <p class="section-note">一个是声音里的舞台，一个是文字里的年度回忆。</p>
       </div>
 
-      <div class="sub-pane" id="paneSolid" hidden>
-        <div class="inline-fields">
-          <label class="color-field">自定义颜色<input type="color" id="bgSolidColor" value="#0B1020"></label>
-        </div>
-        <div class="swatch-row" id="bgSolidPalette" role="group" aria-label="纯色预设"></div>
-      </div>
+      <div class="cards">
+        <article class="card card--music reveal">
+          <div class="music-art" aria-hidden="true">
+            <svg viewBox="0 0 600 440" preserveAspectRatio="none">
+              <path d="M-60 360 C 120 260 260 420 440 290 S 620 190 700 240" fill="none" stroke="#D7443E" stroke-width="34" opacity=".28"/>
+              <path d="M-60 410 C 140 320 290 460 470 330 S 630 260 700 300" fill="none" stroke="#F5C451" stroke-width="22" opacity=".22"/>
+              <circle cx="510" cy="90" r="90" fill="none" stroke="#F5C451" stroke-width="1.4" opacity=".25"/>
+              <circle cx="510" cy="90" r="130" fill="none" stroke="#F5C451" stroke-width="1.4" opacity=".16"/>
+              <g fill="#FFF4D4" opacity=".55"><circle cx="80" cy="70" r="1.5"/><circle cx="220" cy="50" r="1"/><circle cx="370" cy="110" r="1.3"/><circle cx="560" cy="330" r="1.2"/><circle cx="150" cy="300" r="1"/></g>
+            </svg>
+          </div>
+          <div class="card-top">
+            <span class="card-tag"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> MUSIC · 音乐</span>
+            <span class="card-num">01</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">旗帜上的中国</h3>
+            <p class="card-sub">双音轨逐字歌词播放器</p>
+            <p class="card-desc">原唱、伴奏、清唱三种模式自由切换；51 句逐字填色跟唱，点击歌词就能跳句，上下拖动调进度，还能一键进入全屏演出模式。</p>
+            <div class="chips"><span class="chip">原唱 / 伴奏 / 清唱</span><span class="chip">逐字填色</span><span class="chip">自定义背景</span><span class="chip">演出模式</span></div>
+          </div>
+          <div class="card-foot">
+            <a class="card-cta" href="sing/index.html">打开播放器 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <span class="card-hint">戴上耳机更带感</span>
+          </div>
+        </article>
 
-      <div class="sub-pane" id="paneImage" hidden>
-        <div class="image-actions">
-          <label class="file-btn">选择本地图片<input type="file" id="bgImageInput" accept="image/jpeg,image/png,image/webp"></label>
-          <button type="button" id="btnBgClear" class="small-btn" hidden>移除图片</button>
-        </div>
-        <p class="set-help">图片只保存在本机浏览器，不会上传。支持 jpg / png / webp，最大 10 MB。</p>
-        <div class="slider-field">
-          <label for="bgDim">暗化 <span id="bgDimVal">35%</span></label>
-          <input type="range" id="bgDim" min="0" max="80" step="1" value="35">
-        </div>
-        <div class="slider-field">
-          <label for="bgBlur">模糊 <span id="bgBlurVal">0px</span></label>
-          <input type="range" id="bgBlur" min="0" max="10" step="1" value="0">
-        </div>
+        <article class="card card--report reveal">
+          <div class="report-sticker" aria-hidden="true">2026</div>
+          <svg class="report-curve" viewBox="0 0 240 90" aria-hidden="true">
+            <path d="M4 66 C 30 66, 36 22, 62 22 S 92 72, 118 72 S 148 14, 176 14 S 204 54, 236 40" fill="none" stroke="#FF5B45" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="62" cy="22" r="6" fill="#FFD43B" stroke="#1D1A17" stroke-width="2.5"/>
+            <circle cx="176" cy="14" r="6" fill="#2DD4A2" stroke="#1D1A17" stroke-width="2.5"/>
+            <circle cx="236" cy="40" r="6" fill="#C9B6FF" stroke="#1D1A17" stroke-width="2.5"/>
+          </svg>
+          <div class="card-top">
+            <span class="card-tag">REPORT · 年度报告</span>
+            <span class="card-num">02</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">你把我用得，明明白白</h3>
+            <p class="card-sub">2026 年度个人报告 · 你 × WorkBuddy</p>
+            <p class="card-desc">一份不太正经、但过分真实的年度相处报告：成绩单、情绪曲线、名场面、人格化验、口头禅，最后还有一封写给你的信和年度海报。</p>
+            <div class="chips"><span class="chip">情绪曲线</span><span class="chip">名场面</span><span class="chip">人格化验</span><span class="chip">年度海报</span></div>
+          </div>
+          <div class="card-foot">
+            <a class="card-cta" href="report/index.html">翻开报告 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <span class="card-hint">阅读约 3 分钟</span>
+          </div>
+        </article>
       </div>
-    </section>
+    </div>
+  </section>
+</main>
 
-    <section class="set-section">
-      <h3>歌词显示</h3>
-      <div class="seg-control" id="lineCountSeg" role="group" aria-label="展示句数">
-        <button type="button" data-lines="3" aria-pressed="false">3 句</button>
-        <button type="button" data-lines="5" aria-pressed="false">5 句</button>
-        <button type="button" data-lines="7" aria-pressed="false">7 句</button>
-        <button type="button" data-lines="9" aria-pressed="false">9 句</button>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner reveal">
+      <span><strong>妖精布口袋的小站</strong> · 唱一首歌，翻一页报告，把日子过得有滋有味。</span>
+      <div class="footer-links">
+        <a href="sing/index.html">去唱歌</a>
+        <a href="report/index.html">年度报告</a>
+        <a href="#top">回到顶部 ↑</a>
       </div>
-      <p class="set-help">当前句居中显示，上下各展示若干句；句数越多舞台越饱满。</p>
-    </section>
-
-    <section class="set-section">
-      <h3>歌词颜色</h3>
-      <label class="row-field">已唱 / 当前字
-        <span class="color-inline"><input type="color" id="sungColor" value="#F5C451"></span>
-      </label>
-      <div class="swatch-row" id="sungPalette" role="group" aria-label="已唱颜色预设"></div>
-      <label class="check-field"><input type="checkbox" id="unsungAuto" checked> 未唱色自动跟随背景</label>
-      <div class="inline-fields" id="unsungFields">
-        <label class="color-field">未唱色<input type="color" id="unsungColor" value="#FFFFFF" disabled></label>
-      </div>
-      <div class="slider-field">
-        <label for="unsungOpacity">未唱色透明度 <span id="unsungOpacityVal">35%</span></label>
-        <input type="range" id="unsungOpacity" min="10" max="90" step="1" value="35">
-      </div>
-    </section>
-
-    <section class="set-section">
-      <h3>字体与字号</h3>
-      <label class="select-field full">字体
-        <select id="fontSelect">
-          <option value="hei">黑体（无衬线）</option>
-          <option value="song">宋体（衬线）</option>
-          <option value="kai">楷体</option>
-          <option value="fang">仿宋</option>
-          <option value="round">圆体</option>
-        </select>
-      </label>
-      <div class="slider-field">
-        <label for="fontSize">字号 <span id="fontSizeVal">44px</span></label>
-        <input type="range" id="fontSize" min="28" max="80" step="1" value="44">
-      </div>
-    </section>
+    </div>
   </div>
-  <div class="drawer-foot">
-    <button type="button" id="btnReset" class="danger-btn">恢复默认设置</button>
-  </div>
-</dialog>
+</footer>
 
-<dialog class="modal" id="shortcutsDialog" aria-labelledby="shortcutsTitle">
-  <div class="modal-head">
-    <h2 id="shortcutsTitle">快捷键</h2>
-    <button type="button" id="btnCloseShortcuts" class="icon-btn" aria-label="关闭快捷键说明">
-      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-  </div>
-  <div class="shortcut-grid">
-    <div><kbd>Space</kbd><span>播放 / 暂停</span></div>
-    <div><kbd>←</kbd><span>上一句</span></div>
-    <div><kbd>→</kbd><span>下一句</span></div>
-    <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>原唱 / 伴奏 / 清唱</span></div>
-    <div><kbd>S</kbd><span>打开设置</span></div>
-    <div><kbd>F</kbd><span>进入或退出演出模式</span></div>
-    <div><kbd>?</kbd><span>快捷键说明</span></div>
-    <div><kbd>Esc</kbd><span>关闭弹层 / 退出演出模式</span></div>
-  </div>
-  <p class="modal-note">在歌词区按住上下拖动可调整进度：1 px = 0.05 秒，向上为前进。点击歌词句则跳到该句开头播放。</p>
-</dialog>
-
-<dialog class="modal confirm" id="confirmDialog" aria-labelledby="confirmTitle">
-  <h2 id="confirmTitle">恢复默认设置？</h2>
-  <p>主题、背景、歌词颜色、字体、字号、展示句数和已上传的本地背景图都会清除，播放进度不受影响。</p>
-  <div class="modal-actions">
-    <button type="button" id="btnResetCancel" class="small-btn">取消</button>
-    <button type="button" id="btnResetConfirm" class="danger-btn">确认恢复</button>
-  </div>
-</dialog>
-
-<audio id="audioVocal" preload="auto" src="assets/audio/vocal.m4a"></audio>
-<audio id="audioAccompaniment" preload="auto" src="assets/audio/accompaniment.m4a"></audio>
-
-<script src="assets/js/timeline.js"></script>
-<script src="assets/js/store.js"></script>
-<script src="assets/js/engine.js"></script>
-<script src="assets/js/lyrics.js"></script>
-<script src="assets/js/settings.js"></script>
-<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('is-in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { threshold: .12 });
+  items.forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body>
 </html>
