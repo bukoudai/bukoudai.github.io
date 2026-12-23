@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>时间轴听校 · 旗帜上的中国</title>
+<style>
+  :root { color-scheme: dark; --bg:#0b1020; --panel:#131b32; --line:#263452; --gold:#f5c451; --text:#eef2ff; --muted:#8fa0c4; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.5 system-ui,"Microsoft YaHei","PingFang SC",sans-serif; }
+  header { padding:18px 24px; border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  h1 { font-size:18px; margin:0; flex:1; }
+  button { background:#1d2a48; color:var(--text); border:1px solid #34466d; border-radius:8px; padding:7px 12px; cursor:pointer; font:inherit; }
+  button:hover { border-color:var(--gold); }
+  button.primary { background:var(--gold); color:#20180a; border-color:var(--gold); font-weight:700; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  main { padding:18px 24px 40px; display:grid; gap:16px; }
+  .bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .wave-wrap { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px; }
+  canvas { width:100%; height:150px; display:block; cursor:crosshair; }
+  .hint { color:var(--muted); font-size:12px; }
+  .now { font-variant-numeric:tabular-nums; color:var(--gold); font-weight:700; min-width:190px; }
+  .layout { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:16px; align-items:start; }
+  @media (max-width: 980px) { .layout { grid-template-columns:1fr; } }
+  .lines { background:var(--panel); border:1px solid var(--line); border-radius:12px; max-height:62vh; overflow:auto; }
+  .line-row { display:grid; grid-template-columns:36px 1fr 78px 78px 86px; gap:8px; padding:7px 10px; border-bottom:1px solid #1c2742; align-items:center; }
+  .line-row.sel { background:#203055; }
+  .line-row .txt { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .line-row .sec { color:var(--muted); font-size:11px; }
+  .line-row input { width:100%; background:#0d1528; color:var(--text); border:1px solid #2c3d60; border-radius:6px; padding:4px 5px; font:inherit; font-variant-numeric:tabular-nums; }
+  .line-row .id { color:var(--muted); text-align:right; font-variant-numeric:tabular-nums; }
+  .editor { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; position:sticky; top:12px; }
+  .editor h2 { font-size:15px; margin:0 0 8px; }
+  .editor .big { font-size:17px; font-weight:700; margin:4px 0 10px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+  label { display:grid; gap:4px; color:var(--muted); font-size:12px; }
+  label input, label textarea { background:#0d1528; color:var(--text); border:1px solid #2c3d60; border-radius:6px; padding:6px 7px; font:inherit; }
+  textarea { resize:vertical; min-height:58px; font-variant-numeric:tabular-nums; }
+  .chars-preview { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; }
+  .chars-preview span { background:#1b2946; border-radius:5px; padding:2px 5px; font-size:12px; color:#c8d5f2; }
+  .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:#101a30; border:1px solid var(--gold); padding:9px 16px; border-radius:999px; opacity:0; transition:.2s; pointer-events:none; }
+  .toast.on { opacity:1; }
+  kbd { background:#1b2946; border:1px solid #34466d; border-radius:4px; padding:1px 5px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>时间轴听校 · 旗帜上的中国</h1>
+  <a class="hint" href="../index.html" style="color:#9db4e6">打开播放器预览 →</a>
+</header>
+<main>
+  <div class="hint">先运行 <kbd>python3 -m http.server 8080</kbd>，再访问 <kbd>http://localhost:8080/tools/calibrate.html</kbd>。逐句试听，把每行起点/终点修到与歌唱同步；勾选“拍点吸附”可让取点对齐 0.5 秒拍格。改完点“导出校准 JSON”，再运行 <kbd>python3 tools/build_timeline.py 校准文件.json</kbd> 写入站点。</div>
+  <div class="wave-wrap">
+    <canvas id="wave" aria-label="音频波形与句边界"></canvas>
+    <div class="bar" style="margin-top:8px">
+      <button id="btnPlay" class="primary">播放 / 暂停</button>
+      <button id="btnPrev">上一句</button>
+      <button id="btnNext">下一句</button>
+      <label style="display:flex;flex-direction:row;align-items:center;gap:6px;color:var(--text)"><input type="checkbox" id="snap" checked> 拍点吸附 0.5s</label>
+      <span class="now" id="now">00:00.00 / 04:17.40</span>
+      <span class="hint">点击波形跳转；拖黄色标记可直接移动选中句起点。</span>
+    </div>
+  </div>
+  <div class="layout">
+    <div class="lines" id="lines"></div>
+    <div class="editor">
+      <h2>当前句</h2>
+      <div class="hint" id="selMeta">未选择</div>
+      <div class="big" id="selText">—</div>
+      <div class="grid2">
+        <label>起点（秒）<input type="number" step="0.01" id="inStart"></label>
+        <label>终点（秒）<input type="number" step="0.01" id="inEnd"></label>
+      </div>
+      <div class="grid2">
+        <button id="btnTakeStart">取当前时间为起点</button>
+        <button id="btnTakeEnd">取当前时间为终点</button>
+      </div>
+      <label>逐字权重（逗号分隔，默认全 1；长音可调大）
+        <textarea id="inWeights" spellcheck="false"></textarea>
+      </label>
+      <div class="chars-preview" id="charsPreview"></div>
+      <div class="bar" style="margin-top:12px">
+        <button id="btnPlayLine">从本句前 1.5s 试听</button>
+        <button id="btnReset">恢复种子</button>
+        <button id="btnSave" class="primary">导出校准 JSON</button>
+      </div>
+      <div class="hint" style="margin-top:10px">修改会自动暂存在浏览器；导出文件才是可提交的结果。</div>
+    </div>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<audio id="audio" preload="auto" src="../assets/audio/vocal.m4a"></audio>
+<script>
+(function () {
+  "use strict";
+  var PUNCT = /[，。、；：！？,.;:!?·—…“”‘’（）()《》]/;
+  var DUR = 257.4, BEAT = 0.5;
+  var audio = document.getElementById("audio");
+  var canvas = document.getElementById("wave");
+  var ctx = canvas.getContext("2d");
+  var waves = null, score = null;
+  var lines = [];
+  var sel = 0;
+  var dragMarker = false;
+  var KEY = "bk-timeline-calibration-v1";
+
+  function $(id) { return document.getElementById(id); }
+  function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+  function round2(n) { return Math.round(n * 100) / 100; }
+  function fmt(t) {
+    t = Math.max(0, t);
+    var m = Math.floor(t / 60), s = t - m * 60;
+    return String(m).padStart(2, "0") + ":" + s.toFixed(2).padStart(5, "0");
+  }
+  function toast(msg) {
+    var el = $("toast"); el.textContent = msg; el.classList.add("on");
+    clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove("on"); }, 1800);
+  }
+  function charsOf(text) { return Array.from(text).filter(function (c) { return !PUNCT.test(c); }); }
+  function defaultWeights(line) { return charsOf(line.text).map(function () { return 1; }); }
+
+  function load() {
+    return Promise.all([
+      fetch("score.json").then(function (r) { return r.json(); }),
+      fetch("waveform.json").then(function (r) { return r.json(); })
+    ]).then(function (res) {
+      score = res[0]; waves = res[1]; DUR = score.duration || DUR;
+      lines = score.lines.map(function (l) {
+        return { id: l.id, section: l.section, text: l.text, start: l.start, end: l.end, weights: l.weights && l.weights.length ? l.weights.slice() : defaultWeights(l) };
+      });
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+      if (saved && saved.lines && saved.lines.length === lines.length) {
+        saved.lines.forEach(function (s, i) {
+          if (Math.abs(lines[i].start - s.start) > 0.001 || Math.abs(lines[i].end - s.end) > 0.001 || (s.weights && s.weights.join() !== lines[i].weights.join())) {
+            lines[i].start = s.start; lines[i].end = s.end; lines[i].weights = s.weights || lines[i].weights;
+          }
+        });
+      }
+      renderList(); select(0); draw();
+    }).catch(function (e) {
+      document.body.insertAdjacentHTML("afterbegin", '<p style="padding:16px;color:#ff8a8a">加载失败：请通过本地 HTTP 服务打开，而不是 file://。' + String(e) + '</p>');
+    });
+  }
+
+  function persist() {
+    try { localStorage.setItem(KEY, JSON.stringify({ lines: lines })); } catch (e) {}
+  }
+  function snap(t) { return $("snap").checked ? Math.round(t / BEAT) * BEAT : t; }
+  function setTime(t) {
+    t = clamp(t, 0, DUR);
+    if (audio.readyState >= 1) audio.currentTime = t;
+  }
+  function curT() { return audio.currentTime || 0; }
+  function playFrom(t) {
+    setTime(t);
+    audio.play().catch(function () {});
+  }
+  function ensurePlaying() { audio.play().catch(function () {}); }
+
+  function renderList() {
+    var box = $("lines"); box.innerHTML = "";
+    lines.forEach(function (l, i) {
+      var row = document.createElement("div");
+      row.className = "line-row" + (i === sel ? " sel" : "");
+      row.innerHTML = '<span class="id">' + l.id + '</span><span class="txt"><span class="sec">' + l.section + ' · </span>' + l.text + '</span>' +
+        '<input type="number" step="0.01" value="' + l.start.toFixed(2) + '" aria-label="第 ' + l.id + ' 句起点">' +
+        '<input type="number" step="0.01" value="' + l.end.toFixed(2) + '" aria-label="第 ' + l.id + ' 句终点">' +
+        '<button type="button">试听</button>';
+      row.addEventListener("click", function (e) {
+        if (e.target.tagName === "INPUT") return;
+        if (e.target.tagName === "BUTTON") { select(i); playFrom(Math.max(0, lines[i].start - 1.5)); return; }
+        select(i);
+      });
+      var ins = row.querySelectorAll("input");
+      ins[0].addEventListener("change", function () { lines[i].start = clamp(parseFloat(ins[0].value) || 0, 0, DUR); afterEdit(i); });
+      ins[1].addEventListener("change", function () { lines[i].end = clamp(parseFloat(ins[1].value) || 0, 0, DUR); afterEdit(i); });
+      box.appendChild(row);
+    });
+  }
+
+  function select(i) {
+    sel = clamp(i, 0, lines.length - 1);
+    Array.prototype.forEach.call(document.querySelectorAll(".line-row"), function (row, idx) {
+      row.classList.toggle("sel", idx === sel);
+      if (idx === sel) row.scrollIntoView({ block: "nearest" });
+    });
+    var l = lines[sel];
+    $("selMeta").textContent = "第 " + l.id + " 句 · " + l.section;
+    $("selText").textContent = l.text;
+    $("inStart").value = l.start.toFixed(2);
+    $("inEnd").value = l.end.toFixed(2);
+    $("inWeights").value = l.weights.join(", ");
+    renderCharsPreview();
+    draw();
+  }
+
+  function renderCharsPreview() {
+    var l = lines[sel], chars = charsOf(l.text), weights = l.weights;
+    if (!weights || weights.length !== chars.length) weights = defaultWeights(l);
+    var sum = weights.reduce(function (a, b) { return a + (parseFloat(b) || 0); }, 0) || 1;
+    var cur = l.start, out = "";
+    chars.forEach(function (ch, i) {
+      var d = (l.end - l.start) * (parseFloat(weights[i]) || 1) / sum;
+      var s = round2(cur), e = round2(i === chars.length - 1 ? l.end : cur + d);
+      out += '<span title="' + s.toFixed(2) + ' → ' + e.toFixed(2) + '">' + ch + '</span>';
+      cur += d;
+    });
+    $("charsPreview").innerHTML = out;
+  }
+
+  function afterEdit(i) {
+    var l = lines[i];
+    if (l.end <= l.start + 0.2) l.end = round2(l.start + 0.2);
+    persist();
+    var row = document.querySelectorAll(".line-row")[i];
+    if (row) { var ins = row.querySelectorAll("input"); ins[0].value = l.start.toFixed(2); ins[1].value = l.end.toFixed(2); }
+    if (i === sel) { $("inStart").value = l.start.toFixed(2); $("inEnd").value = l.end.toFixed(2); renderCharsPreview(); }
+    draw();
+  }
+
+  function applyEditor() {
+    var l = lines[sel];
+    var s = parseFloat($("inStart").value), e = parseFloat($("inEnd").value);
+    if (isFinite(s)) l.start = clamp(s, 0, DUR);
+    if (isFinite(e)) l.end = clamp(e, 0, DUR);
+    var ws = $("inWeights").value.split(/[,，\s]+/).filter(Boolean).map(Number);
+    var n = charsOf(l.text).length;
+    if (ws.length === n && ws.every(function (v) { return isFinite(v) && v > 0; })) l.weights = ws;
+    afterEdit(sel);
+    var row = document.querySelectorAll(".line-row")[sel];
+    if (row) row.querySelectorAll("input")[0].value = l.start.toFixed(2);
+  }
+
+  function draw() {
+    var dpr = window.devicePixelRatio || 1;
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    var mid = h / 2;
+    if (waves) {
+      var n = waves.peaks.length;
+      for (var x = 0; x < w; x++) {
+        var idx = Math.min(n - 1, Math.floor(x / w * n));
+        var amp = waves.peaks[idx] * (h * 0.46);
+        ctx.fillStyle = "#3d5a91";
+        ctx.fillRect(x, mid - amp, 1, Math.max(1, amp * 2));
+      }
+    }
+    lines.forEach(function (l, i) {
+      var x = l.start / DUR * w;
+      if (i === sel) {
+        ctx.fillStyle = "#f5c451"; ctx.fillRect(x - 1, 0, 3, h);
+        var xe = l.end / DUR * w;
+        ctx.fillStyle = "rgba(245,196,81,.16)"; ctx.fillRect(x, 0, xe - x, h);
+      } else {
+        ctx.fillStyle = "rgba(160,190,255,.35)"; ctx.fillRect(x, 0, 1, 8);
+      }
+    });
+    var px = curT() / DUR * w;
+    ctx.fillStyle = "#ff6b6b"; ctx.fillRect(px, 0, 1.5, h);
+  }
+
+  canvas.addEventListener("pointerdown", function (e) {
+    var r = canvas.getBoundingClientRect();
+    var t = clamp((e.clientX - r.left) / r.width * DUR, 0, DUR);
+    var w = r.width, hit = false;
+    lines.forEach(function (l, i) {
+      var x = l.start / DUR * w;
+      if (Math.abs(e.clientX - r.left - x) <= 7) { sel = i; dragMarker = true; hit = true; }
+    });
+    if (hit) { select(sel); try { canvas.setPointerCapture(e.pointerId); } catch (err) {} return; }
+    setTime(t); draw();
+  });
+  canvas.addEventListener("pointermove", function (e) {
+    if (!dragMarker) return;
+    var r = canvas.getBoundingClientRect();
+    var t = clamp((e.clientX - r.left) / r.width * DUR, 0, DUR);
+    lines[sel].start = round2(snap(t));
+    if (lines[sel].end <= lines[sel].start + 0.2) lines[sel].end = round2(lines[sel].start + 0.2);
+    persist(); $("inStart").value = lines[sel].start.toFixed(2); $("inEnd").value = lines[sel].end.toFixed(2); draw();
+  });
+  canvas.addEventListener("pointerup", function () { if (dragMarker) { dragMarker = false; afterEdit(sel); } });
+
+  $("btnPlay").addEventListener("click", function () { if (audio.paused) ensurePlaying(); else audio.pause(); });
+  $("btnPlayLine").addEventListener("click", function () { playFrom(Math.max(0, lines[sel].start - 1.5)); });
+  $("btnPrev").addEventListener("click", function () { select(Math.max(0, sel - 1)); playFrom(Math.max(0, lines[sel].start - 1.5)); });
+  $("btnNext").addEventListener("click", function () { select(Math.min(lines.length - 1, sel + 1)); playFrom(Math.max(0, lines[sel].start - 1.5)); });
+  $("btnTakeStart").addEventListener("click", function () { $("inStart").value = round2(snap(curT())).toFixed(2); applyEditor(); });
+  $("btnTakeEnd").addEventListener("click", function () { $("inEnd").value = round2(snap(curT())).toFixed(2); applyEditor(); });
+  $("inStart").addEventListener("change", applyEditor);
+  $("inEnd").addEventListener("change", applyEditor);
+  $("inWeights").addEventListener("change", applyEditor);
+  $("btnReset").addEventListener("click", function () {
+    if (!confirm("恢复种子并清除浏览器里的校准暂存？")) return;
+    localStorage.removeItem(KEY); location.reload();
+  });
+  $("btnSave").addEventListener("click", function () {
+    var data = { title: score.title, duration: DUR, lines: lines };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "calibrated-timeline.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    toast("已导出 calibrated-timeline.json");
+  });
+  audio.addEventListener("timeupdate", function () {
+    $("now").textContent = fmt(curT()) + " / " + fmt(DUR);
+    draw();
+  });
+  audio.addEventListener("ended", function () { $("now").textContent = fmt(DUR) + " / " + fmt(DUR); draw(); });
+  window.addEventListener("resize", draw);
+
+  load();
+})();
+</script>
+</body>
+</html>
