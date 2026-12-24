@@ -35,6 +35,10 @@
     this.ready = { vocal: false, acc: false };
     this.status = "loading";
     this.failed = false;
+    this.hasBeenReady = false;
+    this.stalling = false;
+    this.stallT = 0;
+    this._srcAssigned = { vocal: false, acc: false };
 
     this.ctx = null;
     this.masterGain = null;
@@ -44,6 +48,7 @@
     this.fallbackRaf = null;
 
     this._bind();
+    this._ensureTracks();
     this._setupGraph();
     this._applyGains(0);
     this._emit("loading", 0);
@@ -78,9 +83,12 @@
         a.addEventListener(ev, function () { self._checkReady(); });
       });
       a.addEventListener("progress", function () { self._updateLoading(); });
+      a.addEventListener("waiting", function () { self._beginStall(); });
+      a.addEventListener("stalled", function () { self._beginStall(); });
+      a.addEventListener("playing", function () { self._onAudioPlaying(); });
       a.addEventListener("error", function () { self._onError(); });
       a.addEventListener("ended", function () {
-        if (self.state.playing && key === "vocal" && !self.state.previewing) {
+        if (self.state.playing && a === self._clockTrack() && !self.state.previewing) {
           self._updateClock(self._now());
         }
       });
@@ -186,53 +194,98 @@
     this.fallbackRaf = requestAnimationFrame(step);
   };
 
-  P._updateLoading = function () {
-    if (this.status === "ready" || this.failed) return;
+  /* 按需加载：只拉取当前模式真正需要的音轨，弱网下不浪费带宽 */
+  P._requiredTracks = function () {
+    var m = this.state.mode;
+    if (m === "vocal") return ["vocal"];
+    if (m === "accompaniment") return ["acc"];
+    if (m === "acapella") return this.state.subMode === "light" ? ["acc"] : [];
+    return ["vocal"];
+  };
+
+  P._clockTrack = function () {
+    var req = this._requiredTracks();
+    return req.length ? this.el[req[0]] : null;
+  };
+
+  P._ensureTracks = function () {
     var self = this;
-    var parts = ["vocal", "acc"].map(function (k) {
+    this._requiredTracks().forEach(function (k) {
       var a = self.el[k];
-      if (!a) return 0;
-      if (self.ready[k]) return 1;
-      try {
-        var d = isFinite(a.duration) && a.duration > 0 ? a.duration : self.duration;
-        if (a.buffered && a.buffered.length) {
-          return clamp(a.buffered.end(a.buffered.length - 1) / d, 0, 1);
-        }
-        return a.readyState >= 2 ? 0.5 : 0;
-      } catch (e) { return 0; }
+      if (!a || self._srcAssigned[k]) return;
+      var src = a.getAttribute("data-src");
+      if (!src) return;
+      a.src = src;
+      a.preload = "auto";
+      self._srcAssigned[k] = true;
+      try { a.load(); } catch (e) {}
     });
-    var pct = Math.floor(((parts[0] + parts[1]) / 2) * 100);
+  };
+
+  P._updateLoading = function () {
+    if (this.failed || !this._loadTimer || this.hasBeenReady) return;
+    var req = this._requiredTracks();
+    if (!req.length) { this._checkReady(); return; }
+    var sum = 0;
+    for (var i = 0; i < req.length; i++) {
+      var k = req[i], a = this.el[k];
+      if (this.ready[k]) { sum += 1; continue; }
+      if (!a) continue;
+      try {
+        var d = isFinite(a.duration) && a.duration > 0 ? a.duration : this.duration;
+        if (a.buffered && a.buffered.length) {
+          sum += clamp(a.buffered.end(a.buffered.length - 1) / d, 0, 1);
+        } else {
+          sum += a.readyState >= 2 ? 0.5 : 0;
+        }
+      } catch (e) {}
+    }
+    var pct = Math.floor((sum / req.length) * 100);
     if (pct > 99) pct = 99;
     this._emit("loading", pct);
   };
 
+  P._isRequiredReady = function () {
+    var req = this._requiredTracks();
+    for (var i = 0; i < req.length; i++) {
+      if (!this.ready[req[i]]) return false;
+    }
+    return true;
+  };
+
+  /* 开播门槛只要求当前模式所需音轨就绪，另一轨可后台慢慢缓冲 */
   P._checkReady = function (force) {
     var self = this;
     if (force) this.ready = { vocal: false, acc: false };
     ["vocal", "acc"].forEach(function (k) {
       var a = self.el[k];
-      if (a && (a.readyState >= 3 || (a.readyState >= 2 && !a.error))) self.ready[k] = true;
+      if (a && self._srcAssigned[k] && (a.readyState >= 3 || (a.readyState >= 2 && !a.error))) self.ready[k] = true;
     });
-    if (this.ready.vocal && this.ready.acc) {
-      var wasLoading = this.status !== "ready";
-      this.status = "ready";
-      this.failed = false;
-      if (this._loadTimer) { clearInterval(this._loadTimer); this._loadTimer = null; }
+    if (!this._isRequiredReady()) return;
+    var wasLoading = this.status !== "ready";
+    this.status = "ready";
+    this.failed = false;
+    this.hasBeenReady = true;
+    if (this._loadTimer) { clearInterval(this._loadTimer); this._loadTimer = null; }
+    if (wasLoading) {
       this._emit("loading", 100);
       this._emit("error", false);
-      if (wasLoading) this._emit("ready");
-      if (this.state.playing && !this.state.previewing) {
-        var a = this.el.vocal;
-        if (a && a.paused && a.readyState >= 2) {
-          this._syncAudio(this.state.t);
-          this._playElements();
-        }
-      }
+      this._emit("ready");
+    }
+    if (this.state.playing && !this.state.previewing) {
+      this._syncAudio(this._clockNow(this._now()));
+      this._playElements();
     }
   };
 
   P._onError = function () {
     if (this.failed) return;
+    var req = this._requiredTracks(), fatal = false;
+    for (var i = 0; i < req.length; i++) {
+      var a = this.el[req[i]];
+      if (a && a.error) fatal = true;
+    }
+    if (!fatal) return;
     this.failed = true;
     this.status = "error";
     this._pauseElements();
@@ -242,11 +295,20 @@
   P.retry = function () {
     this.failed = false;
     this.status = "loading";
+    this.hasBeenReady = false;
     this.ready = { vocal: false, acc: false };
     this._emit("error", false);
     this._emit("loading", 0);
     if (!this._loadTimer) this._loadTimer = window.setInterval(this._updateLoading.bind(this), 300);
-    try { this.el.vocal.load(); this.el.acc.load(); } catch (e) {}
+    var self = this;
+    this._requiredTracks().forEach(function (k) {
+      var a = self.el[k];
+      if (!a) return;
+      if (!a.getAttribute("src")) a.src = a.getAttribute("data-src");
+      a.preload = "auto";
+      self._srcAssigned[k] = true;
+      try { a.load(); } catch (e) {}
+    });
     this._checkReady(true);
   };
 
@@ -254,27 +316,34 @@
     return this.status === "ready" && !this.failed;
   };
 
+  P._seekTrack = function (k, t) {
+    var a = this.el[k];
+    if (!a || !this._srcAssigned[k] || a.readyState < 1) return;
+    try {
+      var d = isFinite(a.duration) && a.duration > 0 ? a.duration : this.duration;
+      a.currentTime = clamp(t, 0, Math.max(0, d - 0.02));
+    } catch (e) {}
+  };
+
   P._syncAudio = function (t) {
     if (!this._isAudioLive()) return;
-    var self = this;
-    ["vocal", "acc"].forEach(function (k) {
-      var a = self.el[k];
-      if (!a || a.readyState < 1) return;
-      try {
-        var d = isFinite(a.duration) && a.duration > 0 ? a.duration : self.duration;
-        a.currentTime = clamp(t, 0, Math.max(0, d - 0.02));
-      } catch (e) {}
-    });
+    var req = this._requiredTracks();
+    for (var i = 0; i < req.length; i++) this._seekTrack(req[i], t);
     this.lastAudioT = -1;
     this.lastAudioChangeAt = this._now();
   };
 
   P._playElements = function () {
     if (!this._isAudioLive()) return;
-    var self = this;
+    var self = this, req = this._requiredTracks();
     ["vocal", "acc"].forEach(function (k) {
       var a = self.el[k];
       if (!a) return;
+      if (req.indexOf(k) < 0) {
+        try { a.pause(); } catch (e) {}
+        return;
+      }
+      if (!self._srcAssigned[k]) return;
       try {
         var p = a.play();
         if (p && p.catch) p.catch(function () {});
@@ -288,7 +357,7 @@
   };
 
   P._liveAudioTime = function (now) {
-    var a = this.el.vocal;
+    var a = this._clockTrack();
     if (!this._isAudioLive() || !a || a.paused || a.readyState < 2) return null;
     var at = a.currentTime;
     if (at !== this.lastAudioT) {
@@ -299,9 +368,47 @@
     return at;
   };
 
+  /* 缓冲中断时冻结歌词时钟，避免音画脱节后再硬跳 */
+  P._rawClock = function (now) {
+    var t = this.state.playing ? this.clockT + Math.max(0, now - this.clockAt) / 1000 : this.clockT;
+    return clamp(t, 0, this.duration);
+  };
+
+  P._beginStall = function (now) {
+    if (this.stalling || !this.state.playing || this.state.previewing) return;
+    if (!this._requiredTracks().length) return;
+    now = now || this._now();
+    this.stalling = true;
+    this.stallT = this._rawClock(now);
+    this._emit("buffering", true);
+  };
+
+  P._endStall = function (now) {
+    if (!this.stalling) return;
+    now = now || this._now();
+    this.stalling = false;
+    this._anchor(this.stallT);
+    this.lastAudioChangeAt = now;
+    var a = this._clockTrack();
+    this.lastAudioT = a ? a.currentTime : -1;
+    var req = this._requiredTracks();
+    for (var i = 1; i < req.length; i++) this._seekTrack(req[i], this.stallT);
+    this._emit("buffering", false);
+  };
+
+  P._onAudioPlaying = function () {
+    if (!this.stalling) return;
+    var a = this._clockTrack();
+    if (a && a.readyState >= 2 && !a.paused) {
+      this.lastAudioT = -1;
+      this.lastAudioChangeAt = this._now();
+    }
+  };
+
   P._clockNow = function (now) {
     if (this.state.previewing) return this.previewT;
-    var t = this.state.playing ? this.clockT + Math.max(0, now - this.clockAt) / 1000 : this.clockT;
+    if (this.stalling) return this.stallT;
+    var t = this._rawClock(now);
     if (this.state.playing) {
       var at = this._liveAudioTime(now);
       if (at !== null) {
@@ -328,6 +435,7 @@
   };
 
   P._finishAtEnd = function () {
+    if (this.stalling) { this.stalling = false; this._emit("buffering", false); }
     this.state.playing = false;
     this.state.ended = true;
     this.state.previewing = false;
@@ -339,6 +447,27 @@
 
   P._updateClock = function (now) {
     now = now || this._now();
+    if (this.state.playing && !this.state.previewing && this._isAudioLive()) {
+      var a = this._clockTrack();
+      if (a) {
+        var at = a.readyState >= 2 && !a.paused ? a.currentTime : null;
+        if (at !== null) {
+          if (at !== this.lastAudioT) {
+            this.lastAudioT = at;
+            this.lastAudioChangeAt = now;
+          }
+          if (this.stalling) {
+            if (now - this.lastAudioChangeAt < 250) this._endStall(now);
+          } else if (now - this.lastAudioChangeAt > 450) {
+            this._beginStall(now);
+          }
+        }
+      } else if (this.stalling) {
+        this._endStall(now);
+      }
+    } else if (this.stalling) {
+      this._endStall(now);
+    }
     if (this.state.previewing) {
       this.state.t = this.previewT;
       return this.previewT;
@@ -346,6 +475,7 @@
     var t = this._clockNow(now);
     if (this.state.playing && t >= this.duration - 0.02) {
       if (this.state.loop) {
+        if (this.stalling) { this.stalling = false; this._emit("buffering", false); }
         this.state.ended = false;
         this.state.t = 0;
         this._anchor(0);
@@ -373,6 +503,7 @@
   };
 
   P._commitSeek = function (t, wantPlay, cueBeat) {
+    if (this.stalling) { this.stalling = false; this._emit("buffering", false); }
     t = clamp(t, 0, this.duration);
     if (wantPlay && t >= this.duration - 0.02) {
       if (this.state.loop) t = 0;
@@ -411,6 +542,7 @@
   P.pause = function () {
     if (this.state.previewing) return;
     if (!this.state.playing) return;
+    if (this.stalling) { this.stalling = false; this._emit("buffering", false); }
     var t = this._clockNow(this._now());
     this.state.playing = false;
     this._anchor(t);
@@ -468,6 +600,8 @@
     if (this.state.mode === mode) return;
     this.state.mode = mode;
     this._applyGains(150);
+    this._ensureTracks();
+    this._checkReady();
     this._emit("mode", mode);
   };
 
@@ -476,6 +610,8 @@
     if (this.state.subMode === sub) return;
     this.state.subMode = sub;
     this._applyGains(100);
+    this._ensureTracks();
+    this._checkReady();
     this._emit("submode", sub);
   };
 
