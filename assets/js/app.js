@@ -18,6 +18,7 @@
   var progressEl = $("progress");
   var progressTip = $("progressTip");
   var loadingMask = $("loadingMask");
+  var bufferingTip = $("bufferingTip");
   var errorBanner = $("errorBanner");
   var toastEl = $("toast");
   var toastTimer = 0;
@@ -509,9 +510,12 @@
     } else if (type === "error") {
       errorBanner.hidden = !payload;
       if (payload) {
+        bufferingTip.hidden = true;
         loadingMask.classList.add("is-done");
         toast("音频加载失败，可点击重试");
       }
+    } else if (type === "buffering") {
+      bufferingTip.hidden = !payload;
     } else if (type === "ended") {
       syncPlayButton();
     } else if (type === "play" || type === "pause") {
@@ -538,11 +542,13 @@
     var durText = fmtTime(dur);
     if ($("timeDur").textContent !== durText) $("timeDur").textContent = durText;
 
-    var a = $("audioVocal");
+    var a = engine._clockTrack();
     try {
       if (a && a.buffered && a.buffered.length && isFinite(a.duration) && a.duration > 0) {
         var end = a.buffered.end(a.buffered.length - 1);
         $("progressBuffer").style.width = clamp(end / dur, 0, 1) * 100 + "%";
+      } else {
+        $("progressBuffer").style.width = "0%";
       }
     } catch (e) {}
 
