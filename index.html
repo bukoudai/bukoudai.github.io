@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFF8EA" id="themeColorMeta">
-<meta name="description" content="妖精布口袋的小站：一只装过歌声和年味的布口袋。先听 20 秒《旗帜上的中国》，翻开 2026 我和 AI 的相处年报，再伸手掏点快乐。">
+<meta name="description" content="妖精布口袋的小站：一只装过歌声和年味的布口袋。先听 20 秒《旗帜上的中国》，翻开 2026 我和 AI 的相处年报、十年听歌编年史，再伸手掏点快乐。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="妖精布口袋的小站">
 <meta property="og:title" content="妖精布口袋的小站 · 把日子唱成歌，把一年写成故事">
-<meta property="og:description" content="口袋里装着一首可以跟着唱的歌、一份和 AI 的相处年报，还有一些不值钱但很快乐的碎片。伸手掏一下试试。">
+<meta property="og:description" content="口袋里装着一首可以跟着唱的歌、一份和 AI 的相处年报、十年听歌编年史，还有一些不值钱但很快乐的碎片。伸手掏一下试试。">
 <meta property="og:url" content="https://www.bkoudai.com/">
 <meta property="og:image" content="https://www.bkoudai.com/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -230,6 +230,8 @@ html.night :focus-visible { outline-color: var(--yellow); }
 .fortune-no { font-family: var(--font-num); font-size: 12px; color: var(--ink-soft); letter-spacing: -.02em; }
 .fortune-text { position: relative; z-index: 1; margin-top: 12px; font-size: 19px; line-height: 1.55; font-weight: 900; min-height: 58px; display: flex; align-items: center; max-width: calc(100% - 58px); }
 .fortune-sub { position: relative; z-index: 1; margin-top: 8px; font-size: 12px; line-height: 1.6; font-weight: 600; color: var(--ink-soft); }
+.fortune-jump { display: none; position: relative; z-index: 2; margin-top: 9px; padding: 5px 11px; border: 1.8px solid var(--ink); border-radius: 999px; background: var(--yellow); box-shadow: 2px 2px 0 var(--ink); font-size: 11px; font-weight: 900; }
+.fortune-jump:hover { background: var(--coral); color: var(--cream); }
 .lucky-stamp {
   position: absolute; right: 18px; top: 62px; z-index: 2;
   width: 54px; height: 54px; border-radius: 50%; border: 2.5px solid var(--coral); color: var(--coral);
@@ -418,6 +420,28 @@ html.night .pocket-hint { color: #C9CFE0; }
 }
 .report-quote span { display: block; margin-top: 4px; font-size: 11px; font-weight: 700; color: var(--ink-soft); }
 
+/* ---------- 听歌编年史入口条 ---------- */
+.chronicle-strip {
+  position: relative; margin-top: 28px; padding: 24px 28px; border: var(--border); border-radius: 22px;
+  box-shadow: var(--shadow-lg); background: var(--cream); color: var(--ink);
+  display: flex; align-items: center; justify-content: space-between; gap: 22px; flex-wrap: wrap; overflow: hidden;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.chronicle-strip:hover { transform: translate(-3px, -4px); box-shadow: 13px 14px 0 var(--ink); }
+.chronicle-strip::before { content: ""; position: absolute; inset: 9px; border: 1.5px dashed rgba(29,26,23,.2); border-radius: 15px; pointer-events: none; }
+html.night .chronicle-strip::before { border-color: rgba(246,235,216,.2); }
+.chronicle-strip::after { content: "2017—2026"; position: absolute; right: -8px; bottom: -22px; font-family: var(--font-num); font-size: 64px; letter-spacing: -.06em; opacity: .06; pointer-events: none; }
+.cs-main { position: relative; z-index: 1; max-width: 640px; }
+.cs-tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 2px solid var(--ink); background: var(--lilac); font-size: 11px; font-weight: 900; }
+.cs-title { margin-top: 12px; font-size: clamp(20px, 2.6vw, 29px); font-weight: 900; letter-spacing: -.02em; line-height: 1.3; }
+.cs-desc { margin-top: 7px; font-size: 13px; font-weight: 600; color: var(--ink-soft); line-height: 1.65; }
+.cs-stats { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 13px; }
+.cs-stat { padding: 5px 10px; border: 1.8px solid var(--ink); border-radius: 9px; background: var(--paper); font-size: 11px; font-weight: 800; }
+.cs-stat b { color: var(--coral); }
+.cs-cta { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; border-radius: 999px; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); background: var(--coral); color: var(--cream); font-size: 14px; font-weight: 900; flex: none; }
+.cs-cta:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.cs-cta svg { width: 17px; height: 17px; }
+
 /* ---------- 口袋杂物间 ---------- */
 .bits-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: start; }
 .note-card {
@@ -545,7 +569,7 @@ html.night .footer-wave { color: var(--yellow); }
   .ms-line { padding: 8px 10px; font-size: 14px; }
   .zaima-btn { display: inline-block; padding: 6px 12px; border: 1.5px dashed var(--coral); border-radius: 999px; background: rgba(255, 91, 69, .06); }
   .nav { order: 3; width: 100%; margin-left: 0; gap: 6px; }
-  .nav a { flex: 1; min-height: 42px; padding: 8px 6px; font-size: 13px; background: var(--paper); border: 1.5px solid rgba(29,26,23,.14); }
+  .nav a { flex: 1; min-height: 42px; padding: 8px 4px; font-size: 12px; white-space: nowrap; background: var(--paper); border: 1.5px solid rgba(29,26,23,.14); }
   .nav a.is-current { background: var(--ink); color: var(--cream); border-color: var(--ink); }
   .container { padding: 0 18px; }
   .btn { padding: 13px 20px; font-size: 14px; }
@@ -588,6 +612,7 @@ html.night .footer-wave { color: var(--yellow); }
     <a href="#top" class="is-current">首页</a>
     <a href="sing/index.html">去唱歌</a>
     <a href="report/index.html">我的 AI 年报</a>
+    <a href="chronicle/index.html">听歌编年史</a>
   </nav>
   <button type="button" class="clock-btn" id="clockBtn" title="点击切换夜猫子夜色皮肤" aria-pressed="false">
     <span class="dot" aria-hidden="true"></span>
@@ -613,7 +638,7 @@ html.night .footer-wave { color: var(--yellow); }
           把一年<span class="hl hl-blue">写成故事</span><svg class="hero-doodle" viewBox="0 0 50 50" aria-hidden="true"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FF5B45" stroke="#1D1A17" stroke-width="2.8" stroke-linejoin="round"/></svg>
         </h1>
         <p class="hero-sub">
-          一只装过歌声和年味的布口袋。里面放着<strong>两件我认真做过的小东西</strong>——一首可以跟着唱的歌，一份和 AI 相处的年报；也装着一些<strong>不值钱、但很快乐</strong>的碎片。
+          一只装过歌声和年味的布口袋。里面放着<strong>三件我认真做过的小东西</strong>——一首可以跟着唱的歌，一份和 AI 相处的年报，还有十年听歌编年史；也装着一些<strong>不值钱、但很快乐</strong>的碎片。
         </p>
         <div class="hero-actions">
           <button type="button" class="btn btn--coral" id="heroPullBtn">
@@ -626,7 +651,7 @@ html.night .footer-wave { color: var(--yellow); }
           </a>
         </div>
         <div class="hero-meta">
-          <span>2 个认真做的页面</span><i aria-hidden="true"></i>
+          <span>3 个认真做的页面</span><i aria-hidden="true"></i>
           <span>纯静态 · 双击秒开</span><i aria-hidden="true"></i>
           <span>碎片不定期掉落</span>
         </div>
@@ -645,6 +670,7 @@ html.night .footer-wave { color: var(--yellow); }
           <p class="fortune-text" id="fortuneText" aria-live="polite">正在从口袋里摸一张签…</p>
           <div class="lucky-stamp" id="luckyStamp" aria-hidden="true">宜开心</div>
           <p class="fortune-sub" id="fortuneSub"></p>
+          <a class="fortune-jump" id="fortuneJump" href="chronicle/index.html">去翻这一年的听歌档案 →</a>
           <div class="fortune-foot">
             <button type="button" class="copy-btn" id="copyFortuneBtn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -831,6 +857,20 @@ html.night .footer-wave { color: var(--yellow); }
           </div>
         </article>
       </div>
+
+      <a class="chronicle-strip reveal" href="chronicle/index.html" aria-label="打开口袋里的听歌编年史">
+        <div class="cs-main">
+          <span class="cs-tag">♪ 听歌编年史 · 2017–2026</span>
+          <h3 class="cs-title">三个平台，十年同一副耳朵</h3>
+          <p class="cs-desc">网易云九年、QQ 音乐 2026，加上手机里 443 首本地 FLAC——年度歌手九连跳，凌晨三点俱乐部九年没退会。</p>
+          <div class="cs-stats">
+            <span class="cs-stat">周杰伦 <b>99 → 187 次</b></span>
+            <span class="cs-stat">2024 全服 <b>69 人之一</b></span>
+            <span class="cs-stat">本地无损 <b>93.9%</b></span>
+          </div>
+        </div>
+        <span class="cs-cta">翻一遍十年的歌单 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
     </div>
   </section>
 
@@ -888,6 +928,7 @@ html.night .footer-wave { color: var(--yellow); }
       <div class="footer-links">
         <a href="sing/index.html">去唱歌</a>
         <a href="report/index.html">年度报告</a>
+        <a href="chronicle/index.html">听歌编年史</a>
         <a href="#top">回到顶部 ↑</a>
       </div>
     </div>
@@ -957,7 +998,11 @@ html.night .footer-wave { color: var(--yellow); }
     { cat: '甲方语录签', title: '“其实你挺懂我的。”', sub: '年度表扬信 · 随口一句，够开心到明年', stamp: '宜夸夸' },
     { cat: '口袋碎碎念', title: '灵感营业时间：00:47', sub: '白天：不急，明天再说。深夜：在吗？睡了吗？', stamp: '宜早睡' },
     { cat: '口袋碎碎念', title: '这口袋是用 2.5px 粗线缝的', sub: '针脚缝得密，装得下热爱，漏不掉快乐', stamp: '宜结实' },
-    { cat: '口袋碎碎念', title: '灵魂饮料：冰美式兑枸杞', sub: '一边催进度，一边劝早睡 · 又狠又暖', stamp: '宜续杯' }
+    { cat: '口袋碎碎念', title: '灵魂饮料：冰美式兑枸杞', sub: '一边催进度，一边劝早睡 · 又狠又暖', stamp: '宜续杯' },
+    { cat: '听歌档案签', title: '2024 年，全服只有 69 人和我同年歌', sub: '《“很好的歌”》只听 6 次就登顶 · 那年总共才听了 34 次', stamp: '稀有款', url: 'chronicle/index.html?year=2024' },
+    { cat: '听歌档案签', title: '凌晨 03:55，还在听《但愿人长久》', sub: '2020 年 51 天听到深夜 · 凌晨三点俱乐部常客', stamp: '夜猫子', url: 'chronicle/index.html?year=2020' },
+    { cat: '听歌档案签', title: '一张《太阳之子》，占掉全年 19.4%', sub: '2026 QQ 音乐 · 周杰伦 187 次再度登顶', stamp: '宜刷专', url: 'chronicle/index.html?year=2026' },
+    { cat: '听歌档案签', title: '本地 443 首歌，93.9% 是无损', sub: '《甲乙丙丁》8 次登顶 ·《旗帜上的中国》听了 4 次', stamp: 'HiFi党', url: 'chronicle/index.html' }
   ];
   var goldenItem = { cat: '暗格彩蛋签', title: '恭喜你摸到口袋最底层的暗格！', sub: '这里藏着一条秘密通道：去页脚对口袋说声「在吗」，会放电子鞭炮。', stamp: '隐藏款' };
   var fortuneCard = document.getElementById('fortuneCard');
@@ -965,17 +1010,28 @@ html.night .footer-wave { color: var(--yellow); }
   var fortuneNo = document.getElementById('fortuneNo');
   var fortuneText = document.getElementById('fortuneText');
   var fortuneSub = document.getElementById('fortuneSub');
+  var fortuneJump = document.getElementById('fortuneJump');
   var luckyStamp = document.getElementById('luckyStamp');
   var pocketBtn = document.getElementById('pocketBtn');
-  var curIdx = -1, pullCount = 0;
+  var curIdx = -1, pullCount = 0, curItem = null;
 
   function renderFortune(item, idx, labelPrefix) {
     curIdx = idx;
+    curItem = item;
     fortuneCat.textContent = labelPrefix || item.cat;
     fortuneNo.textContent = item === goldenItem ? '#SECRET' : ('#NO.' + ('0' + (idx + 1)).slice(-2));
     fortuneText.textContent = item.title;
     fortuneSub.textContent = item.sub;
     luckyStamp.textContent = item.stamp;
+    if (fortuneJump) {
+      if (item.url) {
+        fortuneJump.href = item.url;
+        fortuneJump.style.display = 'inline-block';
+      } else {
+        fortuneJump.style.display = 'none';
+        fortuneJump.removeAttribute('href');
+      }
+    }
     fortuneCard.classList.toggle('is-golden', item === goldenItem);
     fortuneCard.classList.remove('is-pop');
     void fortuneCard.offsetWidth;
@@ -1041,7 +1097,8 @@ html.night .footer-wave { color: var(--yellow); }
 
   document.getElementById('copyFortuneBtn').addEventListener('click', function () {
     var label = document.getElementById('copyLabel');
-    var text = '【' + fortuneCat.textContent + '】' + fortuneText.textContent + '\n' + fortuneSub.textContent + '\n—— 妖精布口袋的小站 https://www.bkoudai.com/';
+    var extra = curItem && curItem.url ? '\n去翻档案：https://www.bkoudai.com/' + curItem.url : '';
+    var text = '【' + fortuneCat.textContent + '】' + fortuneText.textContent + '\n' + fortuneSub.textContent + extra + '\n—— 妖精布口袋的小站 https://www.bkoudai.com/';
     function done(ok) {
       if (!ok) { try { window.prompt('自动复制没成功，按 Ctrl+C 把这张签文带走吧：', text); } catch (e) {} }
       label.textContent = ok ? '已复制，去粘贴吧' : '已弹出，手动复制';
