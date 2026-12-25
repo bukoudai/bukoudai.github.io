@@ -1,19 +1,20 @@
 # 妖精布口袋的小站
 
-纯静态个人站，首页是「布口袋小妖精」风格的作品橱窗与互动入口，两个功能放在二级页面：
+纯静态个人站，首页是「布口袋小妖精」风格的作品橱窗与互动入口，三个功能放在二级页面：
 
-- 首页：`index.html`（布口袋掏签、20 秒副歌橱窗试听、年报梗数据橱窗、口袋杂物间、夜猫子夜色皮肤、「在吗」彩蛋）
+- 首页：`index.html`（布口袋掏签、20 秒副歌橱窗试听、年报梗数据橱窗、听歌编年史入口条、口袋杂物间、夜猫子夜色皮肤、「在吗」彩蛋）
   - 换「口袋杂物间」便签文案：直接搜 `index.html` 里的注释 `口袋杂物间：以后想换碎片`，只改三个 `.note-card` 内的文字即可。
-  - 换「掏口袋」签文：改 `index.html` 脚本里的 `pool` 数组（`title` / `sub` / `stamp`）。
-  - 夜猫子皮肤：点右上角时钟按钮切换，偏好存 `localStorage`（`bk-home-night`）。
+  - 换「掏口袋」签文：改 `index.html` 脚本里的 `pool` 数组（`title` / `sub` / `stamp`，带 `url` 的签会显示「去翻这一年的听歌档案」跳转按钮）。
+  - 夜猫子皮肤：点右上角时钟按钮切换，偏好存 `localStorage`（`bk-home-night`），首页与编年史页共享。
 - `/sing/`：《旗帜上的中国》歌词播放器（双音轨三模式：原唱 / 伴奏 / 清唱、3–9 句可调逐字填色歌词（默认 7 句）、点击跳句、歌词区上下拖动调进度、设置持久化、真实全屏演出模式）
 - `/report/`：2026 年度个人报告（单文件自包含，情绪曲线、名场面、人格化验、口头禅、信件与海报）
+- `/chronicle/`：《口袋里的听歌编年史》2017–2026（网易云九年 + QQ 音乐 2026 + Poweramp 本地曲库；年度歌手可点选、凌晨三点俱乐部、关键词演变、跨平台联动、本地 CD 架）。数据与页面分离，改 `chronicle/data.js` 即可更新内容；支持 `?year=2024` 直达指定年份。
 
 线上入口：`https://www.bkoudai.com/`（GitHub Pages，`master` 分支根目录）。
 
 ## 运行
 
-直接双击 `sing/index.html`（播放器）或 `report/index.html`（年度报告）即可离线使用（Chrome / Edge / Safari 较新版本）。也可以起一个本地静态服务：
+直接双击 `sing/index.html`（播放器）、`report/index.html`（年度报告）或 `chronicle/index.html`（听歌编年史）即可离线使用（Chrome / Edge / Safari 较新版本）。也可以起一个本地静态服务：
 
 ```bash
 python3 -m http.server 8080
@@ -30,6 +31,9 @@ python3 -m http.server 8080
 index.html              首页（作品入口）
 sing/index.html         歌词播放器二级页（从原根目录迁移，资源路径改为 ../assets/...）
 report/index.html       2026 年度个人报告二级页（单文件自包含，附返回首页按钮）
+chronicle/index.html    听歌编年史二级页（2017–2026，与 data.js 分离）
+chronicle/data.js       编年史数据（年度、熬夜、关键词、联动、本地榜）
+chronicle/assets/       年度报告封面图（6 张）
 assets/css/app.css      主题令牌、布局、歌词、控件、抽屉与响应式
 assets/js/timeline.js   歌词与逐字时间（由 tools/build_timeline.py 生成）
 assets/js/store.js      偏好与背景图存储
