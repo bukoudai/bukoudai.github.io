@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFF8EA" id="themeColorMeta">
-<meta name="description" content="口袋里的听歌编年史：网易云 2017–2025、QQ 音乐 2026 与 Poweramp 本地曲库，拼出十年同一副耳朵的口味与凌晨三点俱乐部。">
+<meta name="description" content="口袋里的年度档案：网易云 2017–2026、QQ 音乐 2026、Poweramp 本地曲库、小黑盒游戏年报与 B站年报合为一页，五份数据串起同一个布口袋。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="妖精布口袋的小站">
-<meta property="og:title" content="口袋里的听歌编年史 · 2017–2026｜妖精布口袋的小站">
-<meta property="og:description" content="年度歌手九连跳、凌晨三点俱乐部、关键词演变和跨平台梦幻联动——三个平台，十年同一副耳朵。">
+<meta property="og:title" content="口袋里的年度档案 · 2017–2026｜妖精布口袋的小站">
+<meta property="og:description" content="十年听歌、219 小时游戏、1429 小时 B站，五份年报合一：《旗帜上的中国》33 次练合唱、3 月同频爆发、方舟四连与比亚迪车机。">
 <meta property="og:url" content="https://www.bkoudai.com/chronicle/">
 <meta property="og:image" content="https://www.bkoudai.com/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
-<title>口袋里的听歌编年史 · 2017–2026｜妖精布口袋的小站</title>
+<title>口袋里的年度档案 · 2017–2026｜妖精布口袋的小站</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <script>
 (function () {
@@ -52,9 +52,8 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 .container{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
 
-/* 夜猫子皮肤细节 */
 html.night .topbar{background:rgba(22,32,58,.96)}
-html.night .pill--ghost,html.night .chip,html.night .year-cell,html.night .detail-card,html.night .note-strip,html.night .rate-row,html.night .cd-card,html.night .link-card,html.night .plan-card{background:#1B2542}
+html.night .pill--ghost,html.night .year-cell,html.night .detail-card,html.night .note-strip,html.night .rate-row,html.night .cd-card,html.night .link-card,html.night .arc-card,html.night .arc-tile,html.night .receipt-card{background:#1B2542}
 html.night .tape{background:rgba(255,212,59,.35)}
 html.night .seam{opacity:.45}
 html.night .cover-frame{background:#FFFDF7;color:#1D1A17}
@@ -79,27 +78,26 @@ html.night .clock-btn .dot{background:var(--gold)}
 .clock-btn svg{width:15px;height:15px}
 
 /* 通用 */
-.section{padding:64px 0}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.section{padding:60px 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px;flex-wrap:wrap}
 .kicker{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--coral);text-transform:uppercase}
 .section-title{font-size:clamp(24px,3.4vw,36px);line-height:1.22;font-weight:900;letter-spacing:-.03em;margin-top:6px}
-.section-note{max-width:380px;font-size:13px;color:var(--ink-soft)}
+.section-note{max-width:390px;font-size:13px;color:var(--ink-soft)}
 .seam{border:0;border-top:2.5px dashed var(--ink);opacity:.25;margin:0}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border:2px solid var(--ink);border-radius:999px;font-size:12px;font-weight:900;box-shadow:3px 3px 0 var(--ink)}
 .pill--yellow{background:var(--yellow);color:#1D1A17}
 .pill--ghost{background:var(--cream);color:var(--ink)}
-.pill svg{width:14px;height:14px}
 .tape{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg);width:78px;height:22px;background:rgba(255,212,59,.78);border:1.5px solid rgba(29,26,23,.35);z-index:2}
 
 /* Hero */
-.hero{padding:54px 0 48px}
+.hero{padding:50px 0 40px}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 .eyebrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
 .hero-title{font-size:clamp(34px,5.3vw,62px);line-height:1.12;font-weight:900;letter-spacing:-.045em}
 .hero-title .hl{position:relative;display:inline-block;z-index:0}
 .hero-title .hl::after{content:"";position:absolute;left:-3px;right:-3px;bottom:4px;height:38%;background:var(--yellow);z-index:-1;border-radius:4px;transform:rotate(-1deg)}
 .hero-title .hl-blue::after{background:var(--lilac)}
-.hero-sub{margin-top:22px;font-size:15px;color:var(--ink-soft);max-width:560px}
+.hero-sub{margin-top:22px;font-size:15px;color:var(--ink-soft);max-width:580px}
 .hero-sub strong{color:var(--ink)}
 .hero-nums{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .hero-num{background:var(--cream);border:var(--border);border-radius:14px;box-shadow:var(--shadow-sm);padding:12px 16px;min-width:126px}
@@ -122,10 +120,18 @@ html.night .clock-btn .dot{background:var(--gold)}
 .s1{top:6%;left:4%;transform:rotate(-13deg);background:var(--mint)}
 .s2{bottom:4%;right:2%;transform:rotate(11deg);background:var(--lilac)}
 .marquee-wrap{overflow:hidden;border-top:var(--border);border-bottom:var(--border);background:var(--ink);color:var(--paper);padding:10px 0}
-.marquee{display:flex;width:max-content;animation:marquee 34s linear infinite}
+.marquee{display:flex;width:max-content;animation:marquee 40s linear infinite}
 .marquee-track{display:flex;gap:26px;padding-right:26px;white-space:nowrap;font-size:13px;font-weight:900;letter-spacing:.04em}
 .marquee-track span{color:var(--yellow)}
 @keyframes marquee{to{transform:translateX(-50%)}}
+
+/* 章节跳转条 */
+.chapter-bar{background:var(--cream);border-bottom:var(--border);padding:14px 0}
+.chapter-list{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chapter-list a{padding:6px 13px;border:2px solid var(--ink);border-radius:999px;font-size:12px;font-weight:900;background:var(--paper);box-shadow:2px 2px 0 var(--ink);transition:.2s}
+.chapter-list a:hover{background:var(--yellow);color:#1D1A17;transform:translateY(-2px)}
+.chapter-list a:nth-child(5){background:var(--mint);color:#1D1A17}
+.chapter-list a:nth-child(6){background:var(--lilac);color:#1D1A17}
 
 /* 年度歌手总览 */
 .grid10{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
@@ -138,10 +144,10 @@ html.night .clock-btn .dot{background:var(--gold)}
 .yc-key{font-size:11px;font-weight:800;color:var(--ink-soft);margin-top:6px}
 .year-cell.active .yc-key{color:#5C5045}
 .yc-strip{height:6px;border-radius:99px;border:1.5px solid #1D1A17;margin-top:10px}
-.year-cell[data-plat="qq"]{background:var(--coral);color:#FFFDF7}
-.year-cell[data-plat="qq"] .yc-src{background:#FFFDF7;color:#1D1A17}
-.year-cell[data-plat="qq"] .yc-key{color:#FFE6E0}
-.year-cell[data-plat="qq"].active{background:var(--blue);color:#FFFDF7}
+.year-cell[data-plat="qq"],.year-cell[data-plat="both"]{background:var(--coral);color:#FFFDF7}
+.year-cell[data-plat="qq"] .yc-src,.year-cell[data-plat="both"] .yc-src{background:#FFFDF7;color:#1D1A17}
+.year-cell[data-plat="qq"] .yc-key,.year-cell[data-plat="both"] .yc-key{color:#FFE6E0}
+.year-cell[data-plat="qq"].active,.year-cell[data-plat="both"].active{background:var(--blue);color:#FFFDF7}
 .year-cell .yc-dot{position:absolute;bottom:8px;right:10px;font-size:10px;font-weight:900;opacity:.45}
 
 /* 年份详情卡 */
@@ -195,6 +201,61 @@ html.night .clock-btn .dot{background:var(--gold)}
 .kw small{font-family:var(--font-num);font-size:11px;opacity:.6}
 .kw-arrow{font-weight:900;color:var(--ink-mute);font-size:18px}
 
+/* CD 架 / 通用卡片 */
+.cd-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cd-card{background:var(--cream);border:var(--border);border-radius:16px;box-shadow:var(--shadow-sm);padding:22px}
+.cd-card h3{font-size:17px;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.cd-card h3::before{content:"";width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;background:var(--coral)}
+.rate-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:12px;font-weight:800}
+.rate-row .rr-name{width:92px;flex:none}
+.rate-bar{flex:1;height:14px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--paper)}
+.rate-bar i{display:block;height:100%;background:var(--yellow)}
+.rate-bar i.blue{background:var(--blue)}
+.rate-bar i.coral{background:var(--coral)}
+.rate-bar i.mint{background:var(--mint)}
+.rate-row .rr-val{width:48px;text-align:right;font-family:var(--font-num);font-size:12px}
+.top-list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1.5px dashed rgba(29,26,23,.22);font-size:13px}
+html.night .top-list li{border-bottom-color:rgba(246,235,216,.22)}
+.top-list li:last-child{border:0}
+.top-rank{width:24px;height:24px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:7px;background:var(--yellow);color:#1D1A17;font-family:var(--font-num);font-size:11px;font-weight:900;flex:none}
+.top-list li:nth-child(1) .top-rank{background:var(--coral);color:#FFFDF7}
+.top-song{flex:1;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-song small{display:block;font-size:10px;color:var(--ink-mute);font-weight:700}
+.top-count{font-family:var(--font-num);font-size:14px;font-weight:900;color:var(--coral)}
+.cd-foot{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.note-strip{flex:1;min-width:220px;border:2.5px dashed var(--ink);border-radius:13px;padding:14px 16px;background:var(--paper);font-size:12px;font-weight:700;line-height:1.6}
+.note-strip b{color:var(--coral)}
+
+/* 游戏与 B站板块 */
+.arc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.arc-tile{background:var(--cream);border:var(--border);border-radius:14px;box-shadow:var(--shadow-sm);padding:14px 16px}
+.arc-tile b{display:block;font-family:var(--font-num);font-size:24px;line-height:1.1;color:var(--coral);letter-spacing:-.04em}
+.arc-tile span{display:block;font-size:11px;font-weight:800;color:var(--ink-soft);margin-top:5px}
+.arc-grid.tile3{grid-template-columns:repeat(3,1fr)}
+.arc-grid.tile3 b{color:var(--blue)}
+.arc-card{background:var(--cream);border:var(--border);border-radius:16px;box-shadow:var(--shadow-sm);padding:22px}
+.arc-card h3{font-size:17px;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.arc-card h3::before{content:"";width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;background:var(--mint)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.month-chart{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:150px;padding-top:12px}
+.mcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.mbar{width:100%;max-width:30px;border:2px solid var(--ink);border-radius:6px 6px 2px 2px;background:var(--yellow);min-height:4px}
+.mcol.peak .mbar{background:var(--coral)}
+.mval{font-size:10px;font-weight:900;font-family:var(--font-num)}
+.mlab{font-size:10px;font-weight:800;color:var(--ink-mute)}
+.arc-quote{margin-top:12px;padding:11px 14px;border-left:5px solid var(--mint);background:var(--paper);border-radius:0 10px 10px 0;font-size:12.5px;font-weight:700;line-height:1.65}
+.arc-quote b{color:var(--coral)}
+.pill-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.pill-row span{padding:5px 11px;border:2px solid var(--ink);border-radius:999px;background:var(--yellow);color:#1D1A17;font-size:11px;font-weight:900}
+.receipt-card{border:2px dashed var(--ink);border-radius:8px;background:var(--paper);padding:14px 16px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;line-height:1.9}
+.receipt-card li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(29,26,23,.2)}
+html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
+.receipt-card li:last-child{border:0}
+.hex-wrap{display:grid;place-items:center;padding:6px}
+.hex-wrap svg{width:100%;max-width:280px;height:auto;overflow:visible}
+.hex-lbl{font-size:12px;font-weight:900;fill:var(--ink)}
+.hex-val{font-size:10px;font-weight:800;fill:var(--ink-soft)}
+
 /* 联动卡片 */
 .links-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .link-card{position:relative;background:var(--cream);border:var(--border);border-radius:16px;box-shadow:var(--shadow-sm);padding:20px;overflow:hidden}
@@ -211,35 +272,11 @@ html.night .clock-btn .dot{background:var(--gold)}
 .lc-chain span{padding:3px 8px;border:1.5px solid var(--ink);border-radius:7px;background:var(--paper)}
 .lc-chain i{font-style:normal;color:var(--coral)}
 
-/* CD 架 */
-.cd-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.cd-card{background:var(--cream);border:var(--border);border-radius:16px;box-shadow:var(--shadow-sm);padding:22px}
-.cd-card h3{font-size:17px;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.cd-card h3::before{content:"";width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;background:var(--coral)}
-.rate-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:12px;font-weight:800}
-.rate-row .rr-name{width:78px;flex:none}
-.rate-bar{flex:1;height:14px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--paper)}
-.rate-bar i{display:block;height:100%;background:var(--yellow)}
-.rate-bar i.blue{background:var(--blue)}
-.rate-bar i.coral{background:var(--coral)}
-.rate-row .rr-val{width:46px;text-align:right;font-family:var(--font-num);font-size:12px}
-.top-list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1.5px dashed rgba(29,26,23,.22);font-size:13px}
-html.night .top-list li{border-bottom-color:rgba(246,235,216,.22)}
-.top-list li:last-child{border:0}
-.top-rank{width:24px;height:24px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:7px;background:var(--yellow);color:#1D1A17;font-family:var(--font-num);font-size:11px;font-weight:900;flex:none}
-.top-list li:nth-child(1) .top-rank{background:var(--coral);color:#FFFDF7}
-.top-song{flex:1;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.top-song small{display:block;font-size:10px;color:var(--ink-mute);font-weight:700}
-.top-count{font-family:var(--font-num);font-size:14px;font-weight:900;color:var(--coral)}
-.cd-foot{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
-.note-strip{flex:1;min-width:220px;border:2.5px dashed var(--ink);border-radius:13px;padding:14px 16px;background:var(--paper);font-size:12px;font-weight:700;line-height:1.6}
-.note-strip b{color:var(--coral)}
-
 /* 尾声 */
 .outro{background:var(--cream);border:var(--border);border-radius:18px;box-shadow:var(--shadow);padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;position:relative}
 .outro::before{content:"";position:absolute;top:12px;left:12px;right:12px;bottom:12px;border:2px dashed var(--ink);border-radius:11px;opacity:.2;pointer-events:none}
 .outro h3{font-size:19px;font-weight:900;position:relative}
-.outro p{font-size:13px;color:var(--ink-soft);margin-top:6px;max-width:600px;position:relative}
+.outro p{font-size:13px;color:var(--ink-soft);margin-top:6px;max-width:660px;position:relative}
 .outro-links{display:flex;gap:8px;flex-wrap:wrap;position:relative}
 .outro-links a{padding:9px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--yellow);color:#1D1A17;box-shadow:2px 2px 0 var(--ink);font-size:12px;font-weight:900}
 .outro-links a:hover{background:var(--coral);color:#FFFDF7}
@@ -258,6 +295,9 @@ html.night .top-list li{border-bottom-color:rgba(246,235,216,.22)}
   .detail-card{grid-template-columns:1fr}
   .cover-frame{justify-self:start}
   .late-list{grid-template-columns:repeat(2,1fr)}
+  .arc-grid{grid-template-columns:repeat(2,1fr)}
+  .arc-grid.tile3{grid-template-columns:repeat(3,1fr)}
+  .two-col{grid-template-columns:1fr}
 }
 @media(max-width:680px){
   .container{padding:0 16px}
@@ -275,7 +315,13 @@ html.night .top-list li{border-bottom-color:rgba(246,235,216,.22)}
   .links-grid,.cd-grid{grid-template-columns:1fr}
   .kw-arrow{display:none}
   .kw{width:100%;justify-content:space-between}
-  .rate-row .rr-name{width:72px}
+  .rate-row .rr-name{width:86px}
+  .arc-grid,.arc-grid.tile3{grid-template-columns:repeat(2,1fr)}
+  .month-chart{gap:3px}
+  .mval{font-size:9px}
+  .mlab{font-size:9px}
+  .chapter-list{gap:6px}
+  .chapter-list a{font-size:11px;padding:5px 10px}
 }
 @media(prefers-reduced-motion:reduce){.vinyl,.marquee{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 </style>
@@ -294,7 +340,7 @@ html.night .top-list li{border-bottom-color:rgba(246,235,216,.22)}
       <a href="../index.html">首页</a>
       <a href="../sing/index.html">去唱歌</a>
       <a href="../report/index.html">我的 AI 年报</a>
-      <a href="index.html" class="is-current" aria-current="page">听歌编年史</a>
+      <a href="index.html" class="is-current" aria-current="page">年度档案</a>
     </nav>
     <button type="button" class="clock-btn" id="nightBtn" aria-pressed="false" title="点击切换夜猫子夜色皮肤">
       <span class="dot" aria-hidden="true"></span>
@@ -309,43 +355,57 @@ html.night .top-list li{border-bottom-color:rgba(246,235,216,.22)}
     <div class="container hero-grid">
       <div>
         <div class="eyebrow">
-          <span class="pill pill--yellow">★ 口袋里的第三件宝贝</span>
-          <span class="pill pill--ghost">2017 — 2026 · 十年听歌留痕</span>
+          <span class="pill pill--yellow">★ 五份年报合为一页</span>
+          <span class="pill pill--ghost">2017 — 2026 · 除 AI 年报外全收录</span>
         </div>
-        <h1 class="hero-title">口袋里的<br><span class="hl">听歌编年史</span></h1>
-        <p class="hero-sub">从网易云九年报告、QQ 音乐 2026 年报，到手机里 443 首本地 FLAC。把三个平台拼在一起，才发现这十年其实一直是<strong>同一个人的品味</strong>：白天安静，深夜上头，新专一来就认真刷一整张。</p>
+        <h1 class="hero-title">口袋里的<br><span class="hl">年度档案</span></h1>
+        <p class="hero-sub">网易云十年、QQ 音乐 2026、Poweramp 本地曲库、小黑盒游戏年报、B站年度报告——五份数据拼在一起，才发现这十年一直是<strong>同一个布口袋</strong>：白天安静，深夜上头，3 月一来就集中爆发，车里放着歌、手机刷着视频。</p>
         <div class="hero-nums">
-          <div class="hero-num"><b>3 个平台</b><span>网易云 / QQ / Poweramp</span></div>
-          <div class="hero-num"><b>93.9%</b><span>本地曲库是 FLAC 无损</span></div>
-          <div class="hero-num"><b>03:55</b><span>凌晨三点俱乐部常客</span></div>
+          <div class="hero-num"><b>3 个听歌平台</b><span>网易云 / QQ / Poweramp</span></div>
+          <div class="hero-num"><b>219 h</b><span>小黑盒 · 3 月占 79%</span></div>
+          <div class="hero-num"><b>1429 h</b><span>B站 · 登录 360 天</span></div>
+          <div class="hero-num"><b>33 次</b><span>《旗帜上的中国》练合唱</span></div>
         </div>
         <div class="hero-actions">
           <a class="btn btn--coral" href="#timeline">从 2017 年开始翻 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn--paper" href="#links">看跨平台梦幻联动</a>
+          <a class="btn btn--paper" href="#links">看跨报告联动</a>
         </div>
       </div>
       <div class="vinyl-stage" aria-hidden="true">
         <div class="sticker-round s1">2017<br>「世界」</div>
-        <div class="sticker-round s2">2026<br>「远方」</div>
-        <div class="vinyl"><div class="vinyl-label">口袋<br>精选<br>2017–26</div></div>
+        <div class="sticker-round s2">2026<br>「朋友」</div>
+        <div class="vinyl"><div class="vinyl-label">口袋<br>档案<br>2017–26</div></div>
         <svg class="vinyl-arm" viewBox="0 0 120 180" fill="none"><path d="M96 12L88 18 34 138" stroke="#1D1A17" stroke-width="7" stroke-linecap="round"/><path d="M96 12L88 18 34 138" stroke="#FFD43B" stroke-width="3" stroke-linecap="round"/><circle cx="98" cy="14" r="11" fill="#FF5B45" stroke="#1D1A17" stroke-width="3"/><rect x="22" y="132" width="24" height="16" rx="3" transform="rotate(-24 22 132)" fill="#FFFDF7" stroke="#1D1A17" stroke-width="2.5"/></svg>
       </div>
     </div>
   </section>
 
   <div class="marquee-wrap" aria-hidden="true"><div class="marquee"><div class="marquee-track">
-    <span>周杰伦 99次 → 187次</span>✦ <span>全服 69 人之一</span>✦ <span>全年只听了 4 天</span>✦ <span>一张《太阳之子》占 19.4%</span>✦ <span>凌晨 03:55 还在听《但愿人长久》</span>✦ <span>《旗帜上的中国》在站内也在手机里</span>✦ <span>《甲乙丙丁》8 次登顶本地榜</span>✦
-    <span>周杰伦 99次 → 187次</span>✦ <span>全服 69 人之一</span>✦ <span>全年只听了 4 天</span>✦ <span>一张《太阳之子》占 19.4%</span>✦ <span>凌晨 03:55 还在听《但愿人长久》</span>✦ <span>《旗帜上的中国》在站内也在手机里</span>✦ <span>《甲乙丙丁》8 次登顶本地榜</span>✦
+    <span>《旗帜上的中国》33 次 · 合唱要练的</span>✦ <span>3 月游戏 173 小时</span>✦ <span>全服 69 人之一</span>✦ <span>明日方舟 673 抽 / 23 金</span>✦ <span>每小时成本差 108 倍</span>✦ <span>B站登录 360 天</span>✦ <span>红烧排骨看了 226 天</span>✦ <span>看游戏比打游戏多 129 小时</span>✦
+    <span>《旗帜上的中国》33 次 · 合唱要练的</span>✦ <span>3 月游戏 173 小时</span>✦ <span>全服 69 人之一</span>✦ <span>明日方舟 673 抽 / 23 金</span>✦ <span>每小时成本差 108 倍</span>✦ <span>B站登录 360 天</span>✦ <span>红烧排骨看了 226 天</span>✦ <span>看游戏比打游戏多 129 小时</span>✦
   </div></div></div>
 
+  <div class="chapter-bar">
+    <div class="container chapter-list" aria-label="章节跳转">
+      <a href="#timeline">① 十年听歌</a>
+      <a href="#night">② 凌晨三点</a>
+      <a href="#keywords">③ 关键词</a>
+      <a href="#cd">④ 口袋 CD 架</a>
+      <a href="#game">⑤ 游戏年报</a>
+      <a href="#video">⑥ B站年报</a>
+      <a href="#links">⑦ 跨报告联动</a>
+    </div>
+  </div>
+
+  <!-- ① 十年听歌 -->
   <section class="section" id="timeline">
     <div class="container">
       <div class="section-head reveal">
         <div>
           <div class="kicker">01 · TEN YEARS OF TASTE</div>
-          <h2 class="section-title">年度歌手九连跳，画风一次比一次野</h2>
+          <h2 class="section-title">年度歌手十连跳，画风一次比一次野</h2>
         </div>
-        <p class="section-note">点任意年份，展开那一年的关键词、代表曲和真实梗。2017–2025 来自网易云，2026 来自 QQ 音乐。</p>
+        <p class="section-note">点任意年份看详情。2017–2025 来自网易云，2026 同时收录网易云与 QQ 音乐双平台。</p>
       </div>
       <div class="grid10 reveal" id="yearGrid"></div>
       <div class="detail-wrap reveal">
@@ -362,39 +422,41 @@ html.night .top-list li{border-bottom-color:rgba(246,235,216,.22)}
 
   <hr class="seam">
 
-  <section class="section">
+  <!-- ② 凌晨三点 -->
+  <section class="section" id="night">
     <div class="container">
       <div class="section-head reveal">
         <div>
           <div class="kicker">02 · NIGHT OWL CLUB</div>
-          <h2 class="section-title">凌晨三点俱乐部，九年没退过会</h2>
+          <h2 class="section-title">凌晨三点俱乐部，十年没退过会</h2>
         </div>
-        <p class="section-note">和首页右上角那盏「夜猫子夜色皮肤」是同一条暗线。</p>
+        <p class="section-note">和首页右上角那盏「夜猫子夜色皮肤」是同一条暗线；2026 熬夜从听歌延续到了看视频。</p>
       </div>
       <div class="night-band reveal">
         <div class="night-head">
           <div>
             <h3>☾ 全年最晚一次听歌记录</h3>
-            <p>从 2017 到 2024，哪怕 2024 全年只听了 34 次，也照样熬到凌晨三点。</p>
+            <p>哪怕 2024 全年只听了 34 次，也照样熬到凌晨三点；2026 的 01:32 又听回了 2018 年循环过的《China》。</p>
           </div>
           <span class="moon-badge">2026 AI 年报 · 00:47 灵感营业</span>
         </div>
         <div class="late-list" id="lateList"></div>
-        <div class="night-foot">最离谱的一年是 <strong>2020</strong>：51 天听到深夜，最晚 03:55:52，王菲《但愿人长久》；2023 年 03:58:50 只差两分钟就破四。</div>
+        <div class="night-foot">最离谱的一年是 <strong>2020</strong>：51 天听到深夜，最晚 03:55:52 王菲《但愿人长久》；2023 年 03:58:50 差两分钟破四。B站那边 <strong>2026-01-18</strong> 也看红警HBK08 看了 5 小时 31 分。</div>
       </div>
     </div>
   </section>
 
   <hr class="seam">
 
-  <section class="section">
+  <!-- ③ 关键词 -->
+  <section class="section" id="keywords">
     <div class="container">
       <div class="section-head reveal">
         <div>
           <div class="kicker">03 · KEYWORD DRIFT</div>
           <h2 class="section-title">歌词里的关键词，慢慢换了人间</h2>
         </div>
-        <p class="section-note">「世界 → 永远 → 世界 → 自由 → 爱 → 远方」，六个词刚好是十年心情的注脚。</p>
+        <p class="section-note">「世界 → 永远 → 自由 → 爱 → 朋友 / 远方」，八个词刚好是十年心情的注脚。</p>
       </div>
       <div class="keywords reveal" id="kwList"></div>
     </div>
@@ -402,29 +464,15 @@ html.night .top-list li{border-bottom-color:rgba(246,235,216,.22)}
 
   <hr class="seam">
 
-  <section class="section" id="links">
+  <!-- ④ 口袋 CD 架 -->
+  <section class="section" id="cd">
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <div class="kicker">04 · CROSS-PLATFORM EASTER EGGS</div>
-          <h2 class="section-title">把三个平台叠在一起，藏不住的同一口味</h2>
-        </div>
-        <p class="section-note">这些联动不是硬凑的，是数据里自己浮出来的彩蛋。</p>
-      </div>
-      <div class="links-grid reveal" id="linksGrid"></div>
-    </div>
-  </section>
-
-  <hr class="seam">
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <div class="kicker">05 · POWERAMP SHELF</div>
+          <div class="kicker">04 · POWERAMP SHELF</div>
           <h2 class="section-title">口袋 CD 架：443 首本地歌，93.9% 是无损</h2>
         </div>
-        <p class="section-note">2025–2026 在线平台安静下来之后，听歌搬进了手机本地播放器。</p>
+        <p class="section-note">在线平台安静下来之后，听歌搬进了手机本地播放器。</p>
       </div>
       <div class="cd-grid reveal">
         <div class="cd-card">
@@ -440,9 +488,101 @@ html.night .top-list li{border-bottom-color:rgba(246,235,216,.22)}
           <h3>本地循环榜 TOP 5</h3>
           <ol class="top-list" id="topList"></ol>
         </div>
-        <div class="note-strip">🎧 最后一首在播：<b>伍佰《浪人情歌》</b>（2026-12-25 16:15:50 导出备份前一分钟） · 本地计次榜第一的<b>《甲乙丙丁》</b>同时是 QQ 音乐 2026 默认展示曲第 2 首。</div>
-        <div class="note-strip">🚩 <b>《旗帜上的中国》</b>本地听了 4 次（12-18 15:41）——正是首页「旗帜上的中国」播放器里那首歌，站内站外对上了。</div>
+        <div class="note-strip">🎧 最后一首在播：<b>伍佰《浪人情歌》</b>（2026-12-25 16:15:50 导出备份前一分钟） · 本地计次榜第一的<b>《甲乙丙丁》</b>同时是 QQ 默认曲第 2、网易云年度歌第 3。</div>
+        <div class="note-strip">🚩 <b>《旗帜上的中国》</b>本地听了 4 次（12-18 15:41）——网易云 2026 却练了 33 次，正是首页「旗帜上的中国」播放器里那首歌。</div>
       </div>
+    </div>
+  </section>
+
+  <hr class="seam">
+
+  <!-- ⑤ 游戏年报 -->
+  <section class="section" id="game">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">05 · 2026 GAME REPORT · 小黑盒</div>
+          <h2 class="section-title">高速修路点赞狂魔，3 月一个人玩了 173 小时</h2>
+        </div>
+        <p class="section-note">全年 219 小时、26 款、14 款新入库；Steam 198h + Switch 20.3h，累计馆藏 310 款。</p>
+      </div>
+      <div class="arc-grid reveal" id="gameTiles"></div>
+      <div class="two-col reveal">
+        <div class="arc-card">
+          <h3>月度时长：3 月一场大的</h3>
+          <div class="month-chart" id="monthChart"></div>
+          <div class="arc-quote" id="grindQuote"></div>
+        </div>
+        <div class="arc-card">
+          <h3>年度本命 TOP 4</h3>
+          <ol class="top-list" id="gameMain"></ol>
+        </div>
+        <div class="arc-card">
+          <h3>2026 游戏入库小票</h3>
+          <div class="pill-row"><span>14 款新入库</span><span>6 款已玩 · 8 款待开封</span></div>
+          <ul class="receipt-card" id="gameReceipt"></ul>
+          <p style="font-size:12px;color:var(--ink-soft);margin-top:12px;font-weight:800" id="receiptSum"></p>
+        </div>
+        <div class="arc-card">
+          <h3>性价比刺客 &amp; 明日方舟</h3>
+          <div id="gameValue"></div>
+          <div class="arc-quote" id="gameGacha"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="seam">
+
+  <!-- ⑥ B站年报 -->
+  <section class="section" id="video">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">06 · 2026 BILIBILI REPORT · 宝藏博物馆</div>
+          <h2 class="section-title">登录 360 天，看游戏比打游戏还多 129 小时</h2>
+        </div>
+        <p class="section-note">账号「妖精布口袋」LV7，2015-07-21 入站；总观看 85,749 分钟 = 1,429 小时 9 分 ≈ 59.5 天。</p>
+      </div>
+      <div class="arc-grid tile3 reveal" id="videoTiles"></div>
+      <div class="two-col reveal">
+        <div class="arc-card">
+          <h3>兴趣六边形</h3>
+          <div class="hex-wrap" id="hexChart"></div>
+        </div>
+        <div class="arc-card">
+          <h3>最耗时兴趣标签 TOP 5</h3>
+          <div id="videoTags"></div>
+          <div class="arc-quote" id="gameZoneQuote"></div>
+        </div>
+        <div class="arc-card">
+          <h3>挚爱 UP 与「那个 TA」</h3>
+          <div class="arc-quote" id="favUpQuote"></div>
+          <div class="arc-quote" id="theOneQuote"></div>
+          <div class="arc-quote" id="videoLateQuote"></div>
+        </div>
+        <div class="arc-card">
+          <h3>我还是个 UP 主</h3>
+          <div class="arc-quote" id="creatorQuote"></div>
+          <p style="font-size:12px;color:var(--ink-soft);margin-top:14px;line-height:1.65">游戏年报的「快递员」称号、AI 年报的「压哨交付」、这里的投稿与直播——都是同一个把脑洞做成真东西的人。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="seam">
+
+  <!-- ⑦ 跨报告联动 -->
+  <section class="section" id="links">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">07 · CROSS-REPORT EASTER EGGS</div>
+          <h2 class="section-title">五份年报叠在一起，藏不住的同一个口袋</h2>
+        </div>
+        <p class="section-note">这些联动不是硬凑的，是数据里自己浮出来的彩蛋。</p>
+      </div>
+      <div class="links-grid reveal" id="linksGrid"></div>
     </div>
   </section>
 
@@ -450,8 +590,8 @@ html.night .top-list li{border-bottom-color:rgba(246,235,216,.22)}
     <div class="container">
       <div class="outro reveal">
         <div>
-          <h3>口袋里还装着别的</h3>
-          <p>数据口径：网易云 2017–2025 年度报告、QQ 音乐 2026 年度报告、Poweramp 本地备份（2026-12-25 导出）。本地播放统计仅包含达到 Player 计次阈值的完整播放，所以「次数」偏保守。</p>
+          <h3>口袋里还装着一份 AI 年报</h3>
+          <p>本页数据源：网易云 2017–2026 年度报告、QQ 音乐 2026 年度报告、Poweramp 本地备份（2026-12-25 导出）、小黑盒 2026 游戏年报、B站 2026 年度报告。B站接口时长单位为分钟，页面小时数为换算；Poweramp 仅统计达到计次阈值的完整播放，次数偏保守。和 AI 相处的那份年报单独放在隔壁。</p>
         </div>
         <div class="outro-links">
           <a href="../index.html">回首页掏签 ↑</a>
@@ -469,7 +609,7 @@ html.night .top-list li{border-bottom-color:rgba(246,235,216,.22)}
     <div class="footer-links">
       <a href="../index.html">首页</a>
       <a href="../sing/index.html">去唱歌</a>
-      <a href="../report/index.html">年度报告</a>
+      <a href="../report/index.html">我的 AI 年报</a>
       <a href="#top">回到顶部 ↑</a>
     </div>
   </div>
@@ -481,18 +621,18 @@ html.night .top-list li{border-bottom-color:rgba(246,235,216,.22)}
 'use strict';
 var D = window.CHRONICLE_DATA;
 if (!D) return;
-var YEARS = D.years;
-var cur = 0;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ① 十年年份切换 */
+var YEARS = D.years, cur = 0;
 var grid = document.getElementById('yearGrid');
 var card = document.getElementById('detailCard');
 var dcCount = document.getElementById('dcCount');
-
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-
 YEARS.forEach(function(d,i){
   var b=document.createElement('button');
   b.type='button';b.className='year-cell';b.dataset.plat=d.plat;b.dataset.i=i;
-  b.innerHTML='<span class="yc-year">'+d.y+'</span><span class="yc-src">'+(d.plat==='qq'?'QQ 音乐':'网易云')+'</span>'+
+  var src = d.plat==='both' ? '网易云+QQ' : (d.plat==='qq' ? 'QQ 音乐' : '网易云');
+  b.innerHTML='<span class="yc-year">'+d.y+'</span><span class="yc-src">'+src+'</span>'+
     '<div class="yc-artist">'+esc(d.artist)+'</div>'+
     '<div class="yc-key">'+esc(d.tagLine)+'</div>'+
     '<div class="yc-strip" style="background:'+d.color+'"></div>'+
@@ -500,7 +640,6 @@ YEARS.forEach(function(d,i){
   b.addEventListener('click',function(){render(i)});
   grid.appendChild(b);
 });
-
 function render(i){
   cur=(i+YEARS.length)%YEARS.length;
   var d=YEARS[cur];
@@ -510,8 +649,9 @@ function render(i){
     ? '<figure class="cover-frame"><img src="'+d.cover+'" alt="'+d.y+' 年度报告封面" loading="lazy"><figcaption>'+d.y+' 报告封面</figcaption></figure>'
     : '<figure class="cover-frame cover-frame--noimg"><div><b>'+d.y+'</b><span>'+esc(d.kw)+' · '+esc(d.artist)+'</span></div></figure>';
   var m = d.metrics.map(function(x){return '<div class="dc-metric"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join('');
+  var tag = d.plat==='both' ? '网易云 × QQ 音乐 2026 双平台' : (d.plat==='qq' ? 'QQ 音乐 2026 年报' : '网易云音乐 '+d.y+' 年报');
   card.innerHTML =
-    '<div><span class="dc-tag '+(d.plat==='qq'?'dc-tag--qq':'')+'">'+(d.plat==='qq'?'QQ 音乐 2026 年报':'网易云音乐 '+d.y+' 年报')+'</span>'+
+    '<div><span class="dc-tag '+(d.plat!=='ne'?'dc-tag--qq':'')+'">'+tag+'</span>'+
     '<div class="dc-year">'+d.y+'</div>'+
     '<h3 class="dc-title">年度歌手 <em>'+esc(d.artist)+'</em> · '+esc(d.count)+'</h3>'+
     '<div class="dc-metrics">'+m+'</div>'+
@@ -521,46 +661,100 @@ function render(i){
 }
 document.getElementById('prevYear').addEventListener('click',function(){render(cur-1)});
 document.getElementById('nextYear').addEventListener('click',function(){render(cur+1)});
-
 var paramYear = parseInt((window.location.search.match(/[?&]year=(\d{4})/)||[])[1],10);
 var startIdx = 0;
-if (paramYear) {
-  for (var p=0;p<YEARS.length;p++) if (YEARS[p].y===paramYear) { startIdx=p; break; }
-}
+if (paramYear) { for (var p=0;p<YEARS.length;p++) if (YEARS[p].y===paramYear) { startIdx=p; break; } }
 render(startIdx);
-if (paramYear) {
-  setTimeout(function(){
-    var el=document.getElementById('timeline');
-    if (el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'start'});
-  },120);
-}
+if (paramYear) setTimeout(function(){var el=document.getElementById('timeline');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})},120);
 
+/* ② 凌晨三点 */
 var lateList=document.getElementById('lateList');
 D.lateYears.forEach(function(y){
-  var d;
-  for(var i=0;i<YEARS.length;i++) if(YEARS[i].y===y){d=YEARS[i];break;}
-  if(!d) return;
+  var d;for(var i=0;i<YEARS.length;i++)if(YEARS[i].y===y){d=YEARS[i];break;}
+  if(!d)return;
   var el=document.createElement('div');el.className='late-item';
   el.innerHTML='<span class="late-year">'+d.y+'</span><div class="late-time">'+esc(d.lateShort)+'</div><div class="late-date">'+esc(d.lateDate)+'</div><div class="late-song">'+esc(d.lateSong)+'</div>';
   lateList.appendChild(el);
 });
 
+/* ③ 关键词 */
 var kwList=document.getElementById('kwList');
 D.keywords.forEach(function(k,i){
   if(i)kwList.insertAdjacentHTML('beforeend','<span class="kw-arrow">→</span>');
   kwList.insertAdjacentHTML('beforeend','<div class="kw" style="background:'+k[3]+'"><b>「'+k[1]+'」</b><span>'+k[0]+'</span><small>×'+k[2]+'</small></div>');
 });
 
+/* ④ 本地榜 */
+D.cd.top.forEach(function(t,i){
+  document.getElementById('topList').insertAdjacentHTML('beforeend','<li><span class="top-rank">'+(i+1)+'</span><span class="top-song">'+esc(t[0])+'<small>'+esc(t[1])+'</small></span><span class="top-count">'+esc(t[2])+'</span></li>');
+});
+
+/* ⑤ 游戏年报 */
+var G=D.game;
+document.getElementById('gameTiles').innerHTML =
+  '<div class="arc-tile"><b>219 h</b><span>全年游玩 · 26 款</span></div>'+
+  '<div class="arc-tile"><b>173 h</b><span>3 月一个月 · 占 79%</span></div>'+
+  '<div class="arc-tile"><b>118 项</b><span>解锁成就 · 14 款新入库</span></div>'+
+  '<div class="arc-tile"><b>310 款</b><span>累计馆藏 · 全站前 8.7%</span></div>';
+var maxM=Math.max.apply(null,G.months);
+document.getElementById('monthChart').innerHTML=G.months.map(function(v,i){
+  var h=v?Math.max(6,Math.round(v/maxM*118)):4;
+  return '<div class="mcol'+(v===maxM?' peak':'')+'"><span class="mval">'+(v||'')+'</span><div class="mbar" style="height:'+h+'px"></div><span class="mlab">'+(i+1)+'月</span></div>';
+}).join('');
+document.getElementById('grindQuote').innerHTML='<b>忘我爆肝周：</b>'+esc(G.grind);
+G.main.forEach(function(t,i){
+  document.getElementById('gameMain').insertAdjacentHTML('beforeend','<li><span class="top-rank">'+(i+1)+'</span><span class="top-song">'+esc(t[0])+'<small>'+esc(t[2])+'</small></span><span class="top-count">'+esc(t[1])+'</span></li>');
+});
+document.getElementById('gameReceipt').innerHTML=G.receipt.map(function(r){return '<li><span>'+esc(r)+'</span></li>'}).join('');
+document.getElementById('receiptSum').textContent=G.receiptSum;
+document.getElementById('gameValue').innerHTML=G.value.map(function(v,i){
+  return '<div class="rate-row" style="margin-bottom:12px"><span class="rr-name">'+esc(v[0])+'</span><span class="rate-bar"><i class="'+(i?'coral':'blue')+'" style="width:'+(i?'4%':'100%')+'"></i></span><span class="rr-val" style="width:100px;text-align:right">'+esc(v[2])+'</span></div><div style="font-size:11px;color:var(--ink-mute);margin:-8px 0 14px 102px;font-weight:700">'+esc(v[1])+'</div>';
+}).join('')+'<div class="arc-quote" style="margin-top:0"><b>每小时成本差 108 倍</b> · 同样的钱，买游戏时长还是买一张门票，差别全在有没有真打开。</div>';
+document.getElementById('gameGacha').innerHTML='<b>命运抽卡：</b>'+esc(G.gacha)+'<br><b>称号：</b>'+esc(G.title)+' / '+esc(G.badges.join(' / '));
+
+/* ⑥ B站年报 */
+var V=D.video;
+document.getElementById('videoTiles').innerHTML =
+  '<div class="arc-tile"><b>360 天</b><span>全年登录 · LV7</span></div>'+
+  '<div class="arc-tile"><b>1429 h</b><span>总观看 ≈ 59.5 天</span></div>'+
+  '<div class="arc-tile"><b>348 h</b><span>游戏分区 · 超过 95% 同好</span></div>';
+/* 六边形雷达图 */
+(function(){
+  var cx=140,cy=130,R=88,n=V.hex.length,pts=[],grid=[];
+  V.hex.forEach(function(h,i){
+    var a=-Math.PI/2+i*2*Math.PI/n,r=R*h[1]/10;
+    pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);
+  });
+  [2,4,6,8,10].forEach(function(lv){
+    grid.push('<polygon points="'+V.hex.map(function(h,i){var a=-Math.PI/2+i*2*Math.PI/n,r=R*lv/10;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ')+'" fill="none" stroke="var(--ink)" stroke-opacity=".2" stroke-width="1"/>');
+  });
+  V.hex.forEach(function(h,i){
+    var a=-Math.PI/2+i*2*Math.PI/n;
+    grid.push('<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R*Math.cos(a)).toFixed(1)+'" y2="'+(cy+R*Math.sin(a)).toFixed(1)+'" stroke="var(--ink)" stroke-opacity=".2" stroke-width="1"/>');
+    var lx=cx+(R+26)*Math.cos(a),ly=cy+(R+22)*Math.sin(a);
+    grid.push('<text x="'+lx.toFixed(1)+'" y="'+(ly-2).toFixed(1)+'" text-anchor="middle" class="hex-lbl">'+h[0]+'</text>');
+    grid.push('<text x="'+lx.toFixed(1)+'" y="'+(ly+12).toFixed(1)+'" text-anchor="middle" class="hex-val">'+h[1]+'</text>');
+  });
+  grid.push('<polygon points="'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')+'" fill="var(--coral)" fill-opacity=".28" stroke="var(--coral)" stroke-width="3"/>');
+  pts.forEach(function(p){grid.push('<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4" fill="var(--coral)" stroke="var(--ink)" stroke-width="1.5"/>')});
+  document.getElementById('hexChart').innerHTML='<svg viewBox="0 0 280 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="兴趣六边形：游戏10、影视8、汽车4、小剧场3、知识3、科技数码2">'+grid.join('')+'</svg>';
+})();
+var maxT=V.tags[0][1];
+document.getElementById('videoTags').innerHTML=V.tags.map(function(t,i){
+  return '<div class="rate-row"><span class="rr-name">'+esc(t[0])+'</span><span class="rate-bar"><i class="'+(i===0?'coral':(i===4?'mint':''))+'" style="width:'+Math.round(t[1]/maxT*100)+'%"></i></span><span class="rr-val" style="width:64px">'+(t[1]/60).toFixed(0)+'h</span></div>';
+}).join('');
+document.getElementById('gameZoneQuote').innerHTML='<b>主分区游戏：</b>'+esc(V.gameZone);
+document.getElementById('favUpQuote').innerHTML='<b>挚爱 UP：</b>'+esc(V.favUp);
+document.getElementById('theOneQuote').innerHTML='<b>「那个 TA」：</b>'+esc(V.theOne);
+document.getElementById('videoLateQuote').innerHTML='<b>熬夜时刻：</b>'+esc(V.late);
+document.getElementById('creatorQuote').innerHTML=esc(V.creator);
+
+/* ⑦ 跨报告联动 */
 var linksGrid=document.getElementById('linksGrid');
 D.links.forEach(function(l){
   var el=document.createElement('article');el.className='link-card';
   el.innerHTML='<div class="lc-top"><span class="lc-badge '+l.cls+'">'+l.badge+'</span></div><h3 class="lc-title">'+l.title+'</h3><p class="lc-desc">'+l.desc+'</p><div class="lc-chain">'+l.chain.map(function(c,i){return (i?'<i>→</i>':'')+'<span>'+c+'</span>'}).join('')+'</div>';
   linksGrid.appendChild(el);
-});
-
-var topList=document.getElementById('topList');
-D.topSongs.forEach(function(t,i){
-  topList.insertAdjacentHTML('beforeend','<li><span class="top-rank">'+(i+1)+'</span><span class="top-song">'+esc(t[0])+'<small>'+esc(t[1])+'</small></span><span class="top-count">'+esc(t[2])+'</span></li>');
 });
 
 /* 夜猫子皮肤（与首页共享 bk-home-night） */
@@ -574,7 +768,7 @@ function tick(){
 function applyNight(on){
   document.documentElement.classList.toggle('night',on);
   nightBtn.setAttribute('aria-pressed',on?'true':'false');
-  if(themeMeta) themeMeta.setAttribute('content',on?'#10172B':'#FFF8EA');
+  if(themeMeta)themeMeta.setAttribute('content',on?'#10172B':'#FFF8EA');
   tick();
 }
 applyNight(document.documentElement.classList.contains('night'));

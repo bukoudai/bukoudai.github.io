@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFF8EA" id="themeColorMeta">
-<meta name="description" content="妖精布口袋的小站：一只装过歌声和年味的布口袋。先听 20 秒《旗帜上的中国》，翻开 2026 我和 AI 的相处年报、十年听歌编年史，再伸手掏点快乐。">
+<meta name="description" content="妖精布口袋的小站：一只装过歌声和年味的布口袋。听 20 秒《旗帜上的中国》，翻 2026 AI 年报与融合年度档案（网易云十年 / QQ 音乐 / Poweramp / 游戏 / B站），再伸手掏点快乐。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="妖精布口袋的小站">
 <meta property="og:title" content="妖精布口袋的小站 · 把日子唱成歌，把一年写成故事">
-<meta property="og:description" content="口袋里装着一首可以跟着唱的歌、一份和 AI 的相处年报、十年听歌编年史，还有一些不值钱但很快乐的碎片。伸手掏一下试试。">
+<meta property="og:description" content="口袋里装着一首可以跟着唱的歌、一份和 AI 的相处年报、一份把听歌/游戏/B站全串起来的年度档案，还有一些不值钱但很快乐的碎片。伸手掏一下试试。">
 <meta property="og:url" content="https://www.bkoudai.com/">
 <meta property="og:image" content="https://www.bkoudai.com/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -441,6 +441,9 @@ html.night .chronicle-strip::before { border-color: rgba(246,235,216,.2); }
 .cs-cta { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; border-radius: 999px; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); background: var(--coral); color: var(--cream); font-size: 14px; font-weight: 900; flex: none; }
 .cs-cta:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
 .cs-cta svg { width: 17px; height: 17px; }
+.cs-jumps { position: relative; z-index: 1; display: flex; gap: 7px; flex-wrap: wrap; margin-top: 13px; }
+.cs-jumps a { padding: 4px 10px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--paper); font-size: 11px; font-weight: 800; transition: background .2s, color .2s; }
+.cs-jumps a:hover { background: var(--coral); color: var(--cream); }
 
 /* ---------- 口袋杂物间 ---------- */
 .bits-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: start; }
@@ -612,7 +615,7 @@ html.night .footer-wave { color: var(--yellow); }
     <a href="#top" class="is-current">首页</a>
     <a href="sing/index.html">去唱歌</a>
     <a href="report/index.html">我的 AI 年报</a>
-    <a href="chronicle/index.html">听歌编年史</a>
+    <a href="chronicle/index.html">年度档案</a>
   </nav>
   <button type="button" class="clock-btn" id="clockBtn" title="点击切换夜猫子夜色皮肤" aria-pressed="false">
     <span class="dot" aria-hidden="true"></span>
@@ -638,7 +641,7 @@ html.night .footer-wave { color: var(--yellow); }
           把一年<span class="hl hl-blue">写成故事</span><svg class="hero-doodle" viewBox="0 0 50 50" aria-hidden="true"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FF5B45" stroke="#1D1A17" stroke-width="2.8" stroke-linejoin="round"/></svg>
         </h1>
         <p class="hero-sub">
-          一只装过歌声和年味的布口袋。里面放着<strong>三件我认真做过的小东西</strong>——一首可以跟着唱的歌，一份和 AI 相处的年报，还有十年听歌编年史；也装着一些<strong>不值钱、但很快乐</strong>的碎片。
+          一只装过歌声和年味的布口袋。里面放着<strong>三件我认真做过的小东西</strong>——一首可以跟着唱的歌，一份和 AI 相处的年报，还有一份把十年听歌、游戏与 B 站全串起来的年度档案；也装着一些<strong>不值钱、但很快乐</strong>的碎片。
         </p>
         <div class="hero-actions">
           <button type="button" class="btn btn--coral" id="heroPullBtn">
@@ -670,7 +673,7 @@ html.night .footer-wave { color: var(--yellow); }
           <p class="fortune-text" id="fortuneText" aria-live="polite">正在从口袋里摸一张签…</p>
           <div class="lucky-stamp" id="luckyStamp" aria-hidden="true">宜开心</div>
           <p class="fortune-sub" id="fortuneSub"></p>
-          <a class="fortune-jump" id="fortuneJump" href="chronicle/index.html">去翻这一年的听歌档案 →</a>
+          <a class="fortune-jump" id="fortuneJump" href="chronicle/index.html">去翻年度档案 →</a>
           <div class="fortune-foot">
             <button type="button" class="copy-btn" id="copyFortuneBtn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -858,19 +861,25 @@ html.night .footer-wave { color: var(--yellow); }
         </article>
       </div>
 
-      <a class="chronicle-strip reveal" href="chronicle/index.html" aria-label="打开口袋里的听歌编年史">
+      <div class="chronicle-strip reveal">
         <div class="cs-main">
-          <span class="cs-tag">♪ 听歌编年史 · 2017–2026</span>
-          <h3 class="cs-title">三个平台，十年同一副耳朵</h3>
-          <p class="cs-desc">网易云九年、QQ 音乐 2026，加上手机里 443 首本地 FLAC——年度歌手九连跳，凌晨三点俱乐部九年没退会。</p>
+          <span class="cs-tag">✦ 年度档案 · 2017–2026 · 五份报告合一</span>
+          <h3 class="cs-title">把十年听歌、游戏和 B 站，装进同一个口袋</h3>
+          <p class="cs-desc">网易云十年、QQ 音乐 2026、Poweramp 本地曲库、小黑盒游戏年报、B站年度报告——三个平台听歌，一个 3 月同时爆发，一个「布口袋」贯穿始终。和 AI 的年报单独放在隔壁。</p>
           <div class="cs-stats">
-            <span class="cs-stat">周杰伦 <b>99 → 187 次</b></span>
-            <span class="cs-stat">2024 全服 <b>69 人之一</b></span>
-            <span class="cs-stat">本地无损 <b>93.9%</b></span>
+            <span class="cs-stat">《旗帜上的中国》<b>33 次 · 合唱练歌</b></span>
+            <span class="cs-stat">3 月游戏 <b>173 h</b></span>
+            <span class="cs-stat">B站 <b>360 天 / 1429 h</b></span>
+          </div>
+          <div class="cs-jumps">
+            <a href="chronicle/index.html#timeline">十年听歌</a>
+            <a href="chronicle/index.html#game">游戏年报</a>
+            <a href="chronicle/index.html#video">B站年报</a>
+            <a href="chronicle/index.html#links">跨报告联动</a>
           </div>
         </div>
-        <span class="cs-cta">翻一遍十年的歌单 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
+        <a class="cs-cta" href="chronicle/index.html">翻开年度档案 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
     </div>
   </section>
 
@@ -927,8 +936,8 @@ html.night .footer-wave { color: var(--yellow); }
       </div>
       <div class="footer-links">
         <a href="sing/index.html">去唱歌</a>
-        <a href="report/index.html">年度报告</a>
-        <a href="chronicle/index.html">听歌编年史</a>
+        <a href="report/index.html">我的 AI 年报</a>
+        <a href="chronicle/index.html">年度档案</a>
         <a href="#top">回到顶部 ↑</a>
       </div>
     </div>
@@ -1002,7 +1011,11 @@ html.night .footer-wave { color: var(--yellow); }
     { cat: '听歌档案签', title: '2024 年，全服只有 69 人和我同年歌', sub: '《“很好的歌”》只听 6 次就登顶 · 那年总共才听了 34 次', stamp: '稀有款', url: 'chronicle/index.html?year=2024' },
     { cat: '听歌档案签', title: '凌晨 03:55，还在听《但愿人长久》', sub: '2020 年 51 天听到深夜 · 凌晨三点俱乐部常客', stamp: '夜猫子', url: 'chronicle/index.html?year=2020' },
     { cat: '听歌档案签', title: '一张《太阳之子》，占掉全年 19.4%', sub: '2026 QQ 音乐 · 周杰伦 187 次再度登顶', stamp: '宜刷专', url: 'chronicle/index.html?year=2026' },
-    { cat: '听歌档案签', title: '本地 443 首歌，93.9% 是无损', sub: '《甲乙丙丁》8 次登顶 ·《旗帜上的中国》听了 4 次', stamp: 'HiFi党', url: 'chronicle/index.html' }
+    { cat: '听歌档案签', title: '本地 443 首歌，93.9% 是无损', sub: '《甲乙丙丁》8 次登顶 ·《旗帜上的中国》听了 4 次', stamp: 'HiFi党', url: 'chronicle/index.html' },
+    { cat: '游戏档案签', title: '3 月一个月，玩了 173 小时', sub: '全年 219 小时 · 03.16–03.22 单周 59.4 小时', stamp: '宜爆肝', url: 'chronicle/index.html#game' },
+    { cat: '游戏档案签', title: '每小时成本，差了 108 倍', sub: '超级马里奥派对 ¥441.94/时 vs 死亡搁浅 2 ¥4.08/时', stamp: '性价比', url: 'chronicle/index.html#game' },
+    { cat: 'B站档案签', title: '看游戏比打游戏还多 129 小时', sub: 'B站游戏 348h24m · 小黑盒 219h · 登录 360 天', stamp: '宜围观', url: 'chronicle/index.html#video' },
+    { cat: 'B站档案签', title: '红烧排骨，看了 226 天', sub: '「那个 TA」a家常的味道 · 搞笑标签 208 小时 51 分', stamp: '下饭签', url: 'chronicle/index.html#video' }
   ];
   var goldenItem = { cat: '暗格彩蛋签', title: '恭喜你摸到口袋最底层的暗格！', sub: '这里藏着一条秘密通道：去页脚对口袋说声「在吗」，会放电子鞭炮。', stamp: '隐藏款' };
   var fortuneCard = document.getElementById('fortuneCard');
