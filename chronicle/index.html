@@ -62,7 +62,7 @@ html.night .hero-title .hl-blue::after{background:rgba(201,182,255,.32)}
 html.night .late-item{background:rgba(255,255,255,.05)}
 
 /* 顶部栏 */
-.topbar{position:sticky;top:0;z-index:50;background:rgba(255,248,234,.96);backdrop-filter:blur(8px);border-bottom:var(--border);transition:background .4s}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,248,234,.98);border-bottom:var(--border);transition:background .4s}
 .topbar-in{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px;letter-spacing:-.02em;white-space:nowrap}
 .brand-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--yellow);border:2px solid var(--ink);border-radius:9px;box-shadow:2px 2px 0 var(--ink)}
@@ -670,7 +670,7 @@ function render(i){
   var cells=grid.querySelectorAll('.year-cell');
   for(var k=0;k<cells.length;k++)cells[k].classList.toggle('active',k===cur);
   var cover = d.cover
-    ? '<figure class="cover-frame"><img src="'+d.cover+'" alt="'+d.y+' 年度报告封面" loading="lazy"><figcaption>'+d.y+' 报告封面</figcaption></figure>'
+    ? '<figure class="cover-frame"><img src="'+d.cover+'" alt="'+d.y+' 年度报告封面" loading="lazy" decoding="async"><figcaption>'+d.y+' 报告封面</figcaption></figure>'
     : '<figure class="cover-frame cover-frame--noimg"><div><b>'+d.y+'</b><span>'+esc(d.kw)+' · '+esc(d.artist)+'</span></div></figure>';
   var m = d.metrics.map(function(x){return '<div class="dc-metric"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join('');
   var tag = d.plat==='both' ? '网易云 × QQ 音乐 2026 双平台' : (d.plat==='qq' ? 'QQ 音乐 2026 年报' : '网易云音乐 '+d.y+' 年报');

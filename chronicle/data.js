@@ -43,7 +43,7 @@ window.CHRONICLE_DATA = {
     },
     {
       y: 2021, plat: 'ne', artist: '蔡依林', count: '85 次', tagLine: '关键词 世界 · 521',
-      kw: '世界', kwNum: 521, color: '#335CFF', cover: 'assets/ne_2021.jpg',
+      kw: '世界', kwNum: 521, color: '#335CFF', cover: 'assets/ne_2021.webp',
       metrics: [['210.8h', '听歌时长'], ['1621 首', '听歌数'], ['世界 ×521', '年度关键词']],
       song: '岩崎琢《Awake》46 次（听了 34 天）',
       late: '03:55:42 · 12-07 · Queen《Bohemian Rhapsody》',
@@ -52,7 +52,7 @@ window.CHRONICLE_DATA = {
     },
     {
       y: 2022, plat: 'ne', artist: '宇多田ヒカル', count: '207 次', tagLine: '年度歌 化身孤岛的鲸',
-      kw: '孤岛的鲸', kwNum: null, color: '#C9B6FF', cover: 'assets/ne_2022.jpg',
+      kw: '孤岛的鲸', kwNum: null, color: '#C9B6FF', cover: 'assets/ne_2022.webp',
       metrics: [['273h 22m', '听歌时长'], ['1279 首', '听歌数'], ['207 次', '年度歌手']],
       song: '不才《化身孤岛的鲸》65 次（57 天）',
       late: '03:14:32 · 02-04 · Eminem《Rap God》',
@@ -61,7 +61,7 @@ window.CHRONICLE_DATA = {
     },
     {
       y: 2023, plat: 'ne', artist: '二手玫瑰', count: '163 次', tagLine: '关键词 自由 · 246',
-      kw: '自由', kwNum: 246, color: '#FF9F1C', cover: 'assets/ne_2023.jpg',
+      kw: '自由', kwNum: 246, color: '#FF9F1C', cover: 'assets/ne_2023.webp',
       metrics: [['318h 12m', '听歌时长'], ['1310 首', '听歌数'], ['自由 ×246', '年度关键词']],
       song: '唐朝乐队《梦回唐朝》103 次（41 天）',
       late: '03:58:50 · 03-09 · 最晚听歌',
@@ -70,7 +70,7 @@ window.CHRONICLE_DATA = {
     },
     {
       y: 2024, plat: 'ne', artist: '橙子Miu', count: '6 次', tagLine: '关键词 爱 · 84',
-      kw: '爱', kwNum: 84, color: '#FF9EB5', cover: 'assets/ne_2024.jpg',
+      kw: '爱', kwNum: 84, color: '#FF9EB5', cover: 'assets/ne_2024.webp',
       metrics: [['1h 54m 49s', '听歌时长'], ['34 次', '全年播放'], ['爱 ×84', '年度关键词']],
       song: '《“很好的歌”》6 次 · 全服年度听众仅 69 人',
       late: '03:05:14 · 01-17',
@@ -79,7 +79,7 @@ window.CHRONICLE_DATA = {
     },
     {
       y: 2025, plat: 'ne', artist: '中森明菜', count: '各 1 次', tagLine: '关键词 爱 · 97',
-      kw: '爱', kwNum: 97, color: '#FFD43B', cover: 'assets/ne_2025.jpg',
+      kw: '爱', kwNum: 97, color: '#FFD43B', cover: 'assets/ne_2025.webp',
       metrics: [['4 天', '有效听歌天数'], ['约 31 首', '曲目范围'], ['爱 ×97', '年度关键词']],
       song: '李荣浩《不将就》2 次 · 王心凌《大眠》',
       late: '全年有效听歌仅 4 天',
@@ -88,7 +88,7 @@ window.CHRONICLE_DATA = {
     },
     {
       y: 2026, plat: 'both', artist: '池澜 × 周杰伦', count: '双平台', tagLine: '网易云「朋友」· QQ「远方」',
-      kw: '朋友 / 远方', kwNum: null, color: '#FF5B45', cover: 'assets/qq_2026.jpg',
+      kw: '朋友 / 远方', kwNum: null, color: '#FF5B45', cover: 'assets/qq_2026.webp',
       metrics: [['10h 04m 43s', '网易云 114 次'], ['39h 31m 43s', 'QQ 音乐 552 首'], ['33 次', '《旗帜上的中国》']],
       song: '网易云年度歌《旗帜上的中国》33 次（12-13 单日 16 次，合唱要练的）· QQ 年度歌手周杰伦 187 次',
       late: '11-18 01:32 KNA Connected《China》（与 2018 单日循环 12 次同一首）',
