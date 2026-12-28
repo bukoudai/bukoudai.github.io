@@ -156,7 +156,7 @@ html.night :focus-visible { outline-color: var(--yellow); }
 .clock-btn svg { width: 14px; height: 14px; }
 
 /* ---------- 首屏 ---------- */
-.hero { position: relative; padding: clamp(38px, 6vw, 74px) 0 clamp(56px, 7vw, 92px); }
+.hero { position: relative; padding: clamp(44px, 7vw, 88px) 0 clamp(64px, 8vw, 104px); }
 .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: clamp(24px, 4.5vw, 60px); }
 .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
 .pill {
@@ -176,7 +176,7 @@ html.night :focus-visible { outline-color: var(--yellow); }
   content: ""; position: absolute; left: -2%; right: -2%; bottom: .06em; height: .26em;
   background: var(--yellow); border-radius: 999px; z-index: -1; transform: rotate(-1.5deg);
 }
-.hero-title .hl-blue { color: var(--blue); }
+.hero-title .hl-blue { color: var(--ink); }
 .hero-doodle { display: inline-block; width: clamp(24px, 3.2vw, 40px); height: auto; vertical-align: -.05em; margin-left: 6px; animation: wiggle 3.2s ease-in-out infinite; }
 .hero-sub { margin-top: 20px; font-size: clamp(15px, 1.35vw, 17.5px); line-height: 1.9; color: var(--ink-soft); max-width: 540px; }
 .hero-sub strong { color: inherit; font-weight: 800; }
@@ -203,7 +203,7 @@ html.night :focus-visible { outline-color: var(--yellow); }
 .pocket-stage::before {
   content: ""; position: absolute; left: 4%; right: 4%; bottom: 0; top: 18%;
   border-radius: 46% 54% 52% 48% / 50% 46% 54% 50%;
-  background: radial-gradient(circle at 35% 30%, rgba(255, 212, 59, .6), rgba(255, 91, 69, .18) 58%, transparent 75%);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 212, 59, .26), rgba(255, 212, 59, 0) 68%);
   z-index: 0;
 }
 .fortune-card {
@@ -258,14 +258,6 @@ html.night :focus-visible { outline-color: var(--yellow); }
 .pocket-btn:hover { transform: translateY(-4px) rotate(-2deg); }
 .pocket-btn:active { transform: translateY(3px) scale(.97); }
 .pocket-btn.is-pulling { animation: bagShake .5s ease; }
-.eyes-open { animation: blink 4.8s infinite; transform-box: fill-box; transform-origin: center; transition: opacity .1s; }
-.eyes-happy { opacity: 0; transition: opacity .1s; }
-.pocket-btn.is-pulling .eyes-open { opacity: 0; }
-.pocket-btn.is-pulling .eyes-happy { opacity: 1; }
-.mouth-smile { transition: opacity .1s; }
-.mouth-open { opacity: 0; transition: opacity .1s; }
-.pocket-btn.is-pulling .mouth-smile { opacity: 0; }
-.pocket-btn.is-pulling .mouth-open { opacity: 1; }
 .pocket-peek { transform-origin: 140px 62px; transition: transform .3s var(--ease); }
 .pocket-btn:hover .pocket-peek, .pocket-btn.is-pulling .pocket-peek { transform: translateY(-12px); }
 .pocket-cord { transform-origin: 140px 56px; transition: transform .2s ease; }
@@ -278,23 +270,8 @@ html.night .pocket-hint { color: #C9CFE0; }
   width: 58px; height: 58px; border-radius: 18px; border: var(--border);
   box-shadow: 4px 4px 0 var(--ink); pointer-events: none;
 }
-.sticker--note { top: 76px; left: -6px; background: var(--mint); transform: rotate(-14deg); animation: floatTag 4.2s ease-in-out infinite reverse; }
-.sticker--note svg { width: 28px; height: 28px; }
-.sticker--star { bottom: 44px; right: -4px; background: var(--yellow); transform: rotate(13deg); animation: wiggle 4s ease-in-out infinite; }
-.sticker--star svg { width: 30px; height: 30px; }
-
-/* ---------- 跑马灯 ---------- */
-.marquee-wrap { overflow: hidden; padding: 6px 0; margin: -6px 0; }
-.marquee {
-  overflow: hidden; background: var(--ink); color: var(--cream);
-  border-top: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink);
-  padding: 12px 0; width: 104%; margin-left: -2%; transform: rotate(-1deg);
-}
-.marquee-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-.marquee-group { display: flex; align-items: center; gap: 22px; padding-right: 22px; font-weight: 800; font-size: 14px; letter-spacing: .06em; white-space: nowrap; }
-.marquee-group span:nth-child(4n+3) { color: var(--yellow); }
-.marquee-group svg { width: 16px; height: 16px; flex: none; }
+.sticker--star { bottom: 44px; right: -4px; background: var(--cream); transform: rotate(13deg); animation: wiggle 4s ease-in-out infinite; }
+.sticker--star svg { width: 28px; height: 28px; }
 
 /* ---------- 通用区块头与缝线 ---------- */
 .section { padding: clamp(60px, 8vw, 100px) 0 0; }
@@ -538,13 +515,10 @@ html.night .footer-wave { color: var(--yellow); }
 /* ---------- 动效 ---------- */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
 .reveal.is-in { opacity: 1; transform: none; }
-@keyframes floatTag { 0%, 100% { transform: translateY(0) rotate(-14deg); } 50% { transform: translateY(-8px) rotate(-9deg); } }
 @keyframes wiggle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
 @keyframes eq { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
-@keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
 @keyframes bagShake { 0%, 100% { transform: rotate(0) translateY(0); } 20% { transform: rotate(-5deg) translateY(-5px); } 45% { transform: rotate(5deg) translateY(-9px); } 70% { transform: rotate(-3deg) translateY(-2px); } }
-@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.12); } }
 @keyframes popTag { 0% { transform: rotate(-2deg) translateY(16px) scale(.96); opacity: .35; } 100% { transform: rotate(-2deg) translateY(0) scale(1); opacity: 1; } }
 @keyframes confettiFall { 0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 1; } 85% { opacity: 1; } 100% { transform: translate3d(var(--dx, 20px), 105vh, 0) rotate(var(--rot, 360deg)); opacity: 0; } }
 @keyframes toastIn { from { opacity: 0; transform: translateX(-50%) translateY(-20px) rotate(2deg); } to { opacity: 1; transform: translateX(-50%) translateY(0) rotate(-2deg); } }
@@ -580,9 +554,8 @@ html.night .footer-wave { color: var(--yellow); }
   .stat-grid { gap: 8px; }
   .stat-box { padding: 10px 8px 9px; box-shadow: 2px 2px 0 var(--ink); }
   .stat-sub { font-size: 10.5px; }
-  .sticker--note { width: 44px; height: 44px; border-radius: 14px; top: 74px; left: -10px; }
   .sticker--star { width: 44px; height: 44px; border-radius: 14px; bottom: 36px; right: -10px; }
-  .sticker--note svg, .sticker--star svg { width: 22px; height: 22px; }
+  .sticker--star svg { width: 22px; height: 22px; }
   .fortune-card { width: calc(100% - 40px); padding: 18px 16px 12px; }
   .fortune-text { font-size: 17px; min-height: 52px; max-width: calc(100% - 50px); }
   .lucky-stamp { width: 48px; height: 48px; font-size: 11px; right: 14px; top: 60px; }
@@ -660,7 +633,6 @@ html.night .footer-wave { color: var(--yellow); }
       </div>
 
       <div class="pocket-stage" id="pocketStage">
-        <div class="sticker sticker--note" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1D1A17" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3" fill="#FFD43B"/><circle cx="18" cy="16" r="3" fill="#FFD43B"/></svg></div>
         <div class="sticker sticker--star" aria-hidden="true"><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FF5B45" stroke="#1D1A17" stroke-width="2.8" stroke-linejoin="round"/></svg></div>
 
         <div class="fortune-card" id="fortuneCard">
@@ -682,7 +654,7 @@ html.night .footer-wave { color: var(--yellow); }
           </div>
         </div>
 
-        <button type="button" class="pocket-btn" id="pocketBtn" aria-label="布口袋小妖精：点击随机掏出一张签文">
+        <button type="button" class="pocket-btn" id="pocketBtn" aria-label="布口袋：点击抽一张签">
           <svg viewBox="0 0 280 244" width="100%" aria-hidden="true">
             <g class="pocket-peek">
               <g transform="translate(66 14) rotate(-12)">
@@ -700,24 +672,14 @@ html.night .footer-wave { color: var(--yellow); }
               <path d="M98 66C82 40 52 44 58 58c4 9 28 4 40 8M182 66c16-26 46-22 40-8-4 9-28 4-40 8" fill="none" stroke="#1D1A17" stroke-width="6" stroke-linecap="round"/>
               <path d="M98 66C82 40 52 44 58 58c4 9 28 4 40 8M182 66c16-26 46-22 40-8-4 9-28 4-40 8" fill="none" stroke="#FF5B45" stroke-width="2.5" stroke-linecap="round"/>
             </g>
-            <path d="M50 72C74 62 206 62 230 72L246 200C246 212 196 220 140 220C84 220 34 212 34 200L50 72Z" fill="#FFD43B" stroke="#1D1A17" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M50 72C74 62 206 62 230 72L246 200C246 212 196 220 140 220C84 220 34 212 34 200L50 72Z" fill="#FFD43B" stroke="#1D1A17" stroke-width="2.6" stroke-linejoin="round"/>
             <path d="M50 72L34 200C34 206 48 211 70 213L80 73Z" fill="#EAB616" opacity=".5"/>
             <path d="M230 72L246 200C246 206 232 211 210 213L200 73Z" fill="#EAB616" opacity=".42"/>
-            <path d="M50 72C74 62 206 62 230 72L233 96C200 87 80 87 47 96L50 72Z" fill="#FFE06B" stroke="#1D1A17" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M84 90l-2 14M124 89l-1 14M158 89l1 14M196 90l3 14" stroke="#1D1A17" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
-            <circle cx="88" cy="82" r="3.5" fill="#1D1A17"/><circle cx="192" cy="82" r="3.5" fill="#1D1A17"/>
-            <!-- 小妖精脸蛋：豆豆眼 + 腮红 + 嘴 -->
-            <ellipse cx="91" cy="131" rx="8" ry="4.5" fill="#FF5B45" opacity=".45"/>
-            <ellipse cx="189" cy="131" rx="8" ry="4.5" fill="#FF5B45" opacity=".45"/>
-            <g class="eyes-open">
-              <circle cx="111" cy="123" r="5.5" fill="#1D1A17"/><circle cx="113" cy="121" r="1.7" fill="#FFFDF7"/>
-              <circle cx="169" cy="123" r="5.5" fill="#1D1A17"/><circle cx="171" cy="121" r="1.7" fill="#FFFDF7"/>
-            </g>
-            <g class="eyes-happy" fill="none" stroke="#1D1A17" stroke-width="3.2" stroke-linecap="round">
-              <path d="M104 125 Q111 116 118 125"/><path d="M162 125 Q169 116 176 125"/>
-            </g>
-            <path class="mouth-smile" d="M134 133 Q140 139 146 133" fill="none" stroke="#1D1A17" stroke-width="2.8" stroke-linecap="round"/>
-            <ellipse class="mouth-open" cx="140" cy="136" rx="5.5" ry="6" fill="#FF5B45" stroke="#1D1A17" stroke-width="2.5"/>
+            <path d="M50 72C74 62 206 62 230 72L233 96C200 87 80 87 47 96L50 72Z" fill="#FFE06B" stroke="#1D1A17" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M84 90l-2 14M124 89l-1 14M158 89l1 14M196 90l3 14" stroke="#1D1A17" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
+            <circle cx="88" cy="82" r="3.2" fill="#1D1A17"/><circle cx="192" cy="82" r="3.2" fill="#1D1A17"/>
+            <!-- 素布袋：无拟人表情，保留抽绳、布标与补丁 -->
+            <path d="M78 118h124" stroke="#1D1A17" stroke-width="1.6" stroke-dasharray="5 5" opacity=".28"/>
             <!-- 肚子上的织唛布标 -->
             <g transform="rotate(-4 136 174)">
               <rect x="82" y="152" width="108" height="44" rx="6" fill="#FFFDF7" stroke="#1D1A17" stroke-width="3"/>
@@ -731,36 +693,12 @@ html.night .footer-wave { color: var(--yellow); }
             <path d="M53 104L43 198C43 206 86 212 140 212C194 212 237 206 237 198L227 104" fill="none" stroke="#1D1A17" stroke-width="1.8" stroke-dasharray="6 6" opacity=".35"/>
           </svg>
         </button>
-        <p class="pocket-hint">点口袋能掏签 · 第 5 次有暗格彩蛋</p>
+        <p class="pocket-hint">点袋子抽一张签 · 第 5 次有暗格彩蛋</p>
       </div>
     </div>
   </section>
 
-  <!-- 跑马灯：歌词混梗 -->
-  <div class="marquee-wrap" aria-hidden="true">
-  <div class="marquee">
-    <div class="marquee-track">
-      <div class="marquee-group">
-        <span>红色旗帜是中国的脊梁</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FFD43B"/></svg>
-        <span>简单弄一下</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FF5B45"/></svg>
-        <span>把平常日子过成限定版</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#2DD4A2"/></svg>
-        <span>凌晨 00:47 · 在吗？不急</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#C9B6FF"/></svg>
-        <span>再改一版</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FFD43B"/></svg>
-        <span>其实你挺懂我的</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FF5B45"/></svg>
-      </div>
-      <div class="marquee-group">
-        <span>红色旗帜是中国的脊梁</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FFD43B"/></svg>
-        <span>简单弄一下</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FF5B45"/></svg>
-        <span>把平常日子过成限定版</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#2DD4A2"/></svg>
-        <span>凌晨 00:47 · 在吗？不急</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#C9B6FF"/></svg>
-        <span>再改一版</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FFD43B"/></svg>
-        <span>其实你挺懂我的</span><svg viewBox="0 0 50 50"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FF5B45"/></svg>
-      </div>
-    </div>
-  </div>
-  </div>
-
-  <!-- ③ 两件宝贝橱窗 -->
+  <!-- ③ 三个页面橱窗 -->
   <section class="section" id="works" aria-labelledby="worksTitle">
     <div class="container">
       <div class="section-head reveal">
