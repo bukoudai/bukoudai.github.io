@@ -25,9 +25,9 @@
 :root{
   --paper:#FFF8EA; --paper-deep:#F5E8D0; --cream:#FFFDF7;
   --ink:#1D1A17; --ink-soft:#5C5045; --ink-mute:#857565;
-  --coral:#FF5B45; --yellow:#FFD43B; --blue:#335CFF; --mint:#2DD4A2;
+  --coral:#FF5B45; --yellow:#FFD43B; --blue:#2B3A67; --mint:#3FB89A;
   --lilac:#C9B6FF; --navy:#0B1020; --gold:#F5C451;
-  --border:2.5px solid var(--ink);
+  --border:2px solid var(--ink);
   --shadow:6px 6px 0 var(--ink);
   --shadow-sm:4px 4px 0 var(--ink);
   --ease:cubic-bezier(.22,1,.36,1);
@@ -130,21 +130,14 @@ details.fold .fold-body{margin-top:14px}
 .vinyl-label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:31%;height:31%;border-radius:50%;background:var(--coral);border:2px solid #1D1A17;display:grid;place-items:center;text-align:center;color:#FFFDF7;font-size:11px;font-weight:900;line-height:1.2;letter-spacing:.02em}
 .vinyl-arm{position:absolute;right:6%;top:8%;width:120px;height:180px;transform:rotate(14deg);pointer-events:none}
 .sticker-round{position:absolute;background:var(--yellow);border:2.5px solid #1D1A17;color:#1D1A17;border-radius:50%;width:82px;height:82px;display:grid;place-items:center;text-align:center;font-size:11px;font-weight:900;line-height:1.25;box-shadow:3px 3px 0 var(--ink);padding:8px}
-.s1{top:6%;left:4%;transform:rotate(-13deg);background:var(--mint)}
+.s1{top:6%;left:4%;transform:rotate(-13deg);background:var(--yellow)}
 .s2{bottom:4%;right:2%;transform:rotate(11deg);background:var(--lilac)}
-.marquee-wrap{overflow:hidden;border-top:var(--border);border-bottom:var(--border);background:var(--ink);color:var(--paper);padding:10px 0}
-.marquee{display:flex;width:max-content;animation:marquee 40s linear infinite}
-.marquee-track{display:flex;gap:26px;padding-right:26px;white-space:nowrap;font-size:13px;font-weight:900;letter-spacing:.04em}
-.marquee-track span{color:var(--yellow)}
-@keyframes marquee{to{transform:translateX(-50%)}}
 
 /* 章节跳转条 */
 .chapter-bar{background:var(--cream);border-bottom:var(--border);padding:14px 0}
 .chapter-list{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .chapter-list a{padding:6px 13px;border:2px solid var(--ink);border-radius:999px;font-size:12px;font-weight:900;background:var(--paper);box-shadow:2px 2px 0 var(--ink);transition:.2s}
 .chapter-list a:hover{background:var(--yellow);color:#1D1A17;transform:translateY(-2px)}
-.chapter-list a:nth-child(5){background:var(--mint);color:#1D1A17}
-.chapter-list a:nth-child(6){background:var(--lilac);color:#1D1A17}
 
 /* 年度歌手总览 */
 .grid10{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
@@ -157,10 +150,10 @@ details.fold .fold-body{margin-top:14px}
 .yc-key{font-size:11px;font-weight:800;color:var(--ink-soft);margin-top:6px}
 .year-cell.active .yc-key{color:#5C5045}
 .yc-strip{height:6px;border-radius:99px;border:1.5px solid #1D1A17;margin-top:10px}
-.year-cell[data-plat="qq"],.year-cell[data-plat="both"]{background:var(--coral);color:#FFFDF7}
+.year-cell[data-plat="qq"],.year-cell[data-plat="both"]{background:var(--paper-deep);color:var(--ink)}
 .year-cell[data-plat="qq"] .yc-src,.year-cell[data-plat="both"] .yc-src{background:#FFFDF7;color:#1D1A17}
-.year-cell[data-plat="qq"] .yc-key,.year-cell[data-plat="both"] .yc-key{color:#FFE6E0}
-.year-cell[data-plat="qq"].active,.year-cell[data-plat="both"].active{background:var(--blue);color:#FFFDF7}
+.year-cell[data-plat="qq"].active,.year-cell[data-plat="both"].active{background:var(--coral);color:#FFFDF7}
+.year-cell[data-plat="qq"].active .yc-key,.year-cell[data-plat="both"].active .yc-key{color:#FFE6E0}
 .year-cell .yc-dot{position:absolute;bottom:8px;right:10px;font-size:10px;font-weight:900;opacity:.45}
 
 /* 年份详情卡 */
@@ -336,7 +329,7 @@ html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
   .chapter-list{gap:6px}
   .chapter-list a{font-size:11px;padding:5px 10px}
 }
-@media(prefers-reduced-motion:reduce){.vinyl,.marquee{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.vinyl{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -402,11 +395,6 @@ html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
       </div>
     </div>
   </section>
-
-  <div class="marquee-wrap" aria-hidden="true"><div class="marquee"><div class="marquee-track">
-    <span>《旗帜上的中国》33 次 · 合唱要练的</span>✦ <span>3 月游戏 173 小时</span>✦ <span>全服 69 人之一</span>✦ <span>明日方舟 673 抽 / 23 金</span>✦ <span>每小时成本差 108 倍</span>✦ <span>B站登录 360 天</span>✦ <span>红烧排骨看了 226 天</span>✦ <span>看游戏比打游戏多 129 小时</span>✦
-    <span>《旗帜上的中国》33 次 · 合唱要练的</span>✦ <span>3 月游戏 173 小时</span>✦ <span>全服 69 人之一</span>✦ <span>明日方舟 673 抽 / 23 金</span>✦ <span>每小时成本差 108 倍</span>✦ <span>B站登录 360 天</span>✦ <span>红烧排骨看了 226 天</span>✦ <span>看游戏比打游戏多 129 小时</span>✦
-  </div></div></div>
 
   <div class="chapter-bar">
     <div class="container chapter-list" aria-label="章节跳转">
