@@ -76,6 +76,19 @@ html.night .late-item{background:rgba(255,255,255,.05)}
 .clock-btn .dot{width:8px;height:8px;border-radius:50%;background:var(--coral);border:1.5px solid var(--ink)}
 html.night .clock-btn .dot{background:var(--gold)}
 .clock-btn svg{width:15px;height:15px}
+.review-bar{background:var(--paper-deep);border-bottom:1.5px dashed var(--ink);padding:10px 0}
+.review-bar-in{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.review-bar-label{font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--ink-mute);white-space:nowrap}
+.review-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.review-tabs a{padding:6px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--cream);font-size:12.5px;font-weight:800;white-space:nowrap;transition:.2s}
+.review-tabs a:hover{background:var(--yellow);color:#1D1A17}
+.review-tabs a.is-current{background:var(--coral);color:#FFFDF7;box-shadow:2px 2px 0 var(--ink)}
+.review-bar-home{margin-left:auto;font-size:12px;font-weight:800;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+details.fold>summary{cursor:pointer;list-style:none;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:space-between;gap:10px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"＋";flex:none;font-size:16px;color:var(--coral)}
+details.fold[open]>summary::after{content:"−"}
+details.fold .fold-body{margin-top:14px}
 
 /* 通用 */
 .section{padding:60px 0}
@@ -338,9 +351,8 @@ html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
     </a>
     <nav class="nav" aria-label="主导航">
       <a href="../index.html">首页</a>
-      <a href="../sing/index.html">去唱歌</a>
-      <a href="../report/index.html">我的 AI 年报</a>
-      <a href="index.html" class="is-current" aria-current="page">年度档案</a>
+      <a href="../sing/index.html">听歌</a>
+      <a href="index.html" class="is-current" aria-current="page">年度回顾</a>
     </nav>
     <button type="button" class="clock-btn" id="nightBtn" aria-pressed="false" title="点击切换夜猫子夜色皮肤">
       <span class="dot" aria-hidden="true"></span>
@@ -350,16 +362,27 @@ html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
   </div>
 </header>
 
+<div class="review-bar">
+  <div class="container review-bar-in">
+    <span class="review-bar-label">年度回顾</span>
+    <div class="review-tabs" role="tablist" aria-label="两份年度报告切换">
+      <a href="../report/index.html">和 AI 的一年（2026）</a>
+      <a href="index.html" class="is-current" aria-current="page">2017–2026 听歌 / 游戏 / B站</a>
+    </div>
+    <a class="review-bar-home" href="../index.html">回首页</a>
+  </div>
+</div>
+
 <main id="top">
   <section class="hero">
     <div class="container hero-grid">
       <div>
         <div class="eyebrow">
           <span class="pill pill--yellow">★ 五份年报合为一页</span>
-          <span class="pill pill--ghost">2017 — 2026 · 除 AI 年报外全收录</span>
+          <span class="pill pill--ghost">2017 — 2026 · 听歌 / 游戏 / B站</span>
         </div>
         <h1 class="hero-title">口袋里的<br><span class="hl">年度档案</span></h1>
-        <p class="hero-sub">网易云十年、QQ 音乐 2026、Poweramp 本地曲库、小黑盒游戏年报、B站年度报告——五份数据拼在一起，才发现这十年一直是<strong>同一个布口袋</strong>：白天安静，深夜上头，3 月一来就集中爆发，车里放着歌、手机刷着视频。</p>
+        <p class="hero-sub">布口袋 2017–2026 的<strong>听歌、游戏与 B 站数据总览</strong>：三个听歌平台、219 小时游戏、1429 小时视频。另有单独一份 2026 与 AI 相处的年报，可在上方页签切换。</p>
         <div class="hero-nums">
           <div class="hero-num"><b>3 个听歌平台</b><span>网易云 / QQ / Poweramp</span></div>
           <div class="hero-num"><b>219 h</b><span>小黑盒 · 3 月占 79%</span></div>
@@ -367,8 +390,8 @@ html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
           <div class="hero-num"><b>33 次</b><span>《旗帜上的中国》练合唱</span></div>
         </div>
         <div class="hero-actions">
-          <a class="btn btn--coral" href="#timeline">从 2017 年开始翻 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn--paper" href="#links">看跨报告联动</a>
+          <a class="btn btn--coral" href="#timeline">按年份看十年听歌 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--paper" href="#links">看五份数据的交集</a>
         </div>
       </div>
       <div class="vinyl-stage" aria-hidden="true">
@@ -388,12 +411,12 @@ html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
   <div class="chapter-bar">
     <div class="container chapter-list" aria-label="章节跳转">
       <a href="#timeline">① 十年听歌</a>
-      <a href="#night">② 凌晨三点</a>
-      <a href="#keywords">③ 关键词</a>
-      <a href="#cd">④ 口袋 CD 架</a>
-      <a href="#game">⑤ 游戏年报</a>
-      <a href="#video">⑥ B站年报</a>
-      <a href="#links">⑦ 跨报告联动</a>
+      <a href="#night">② 熬夜记录</a>
+      <a href="#keywords">③ 年度关键词</a>
+      <a href="#cd">④ 本地曲库</a>
+      <a href="#game">⑤ 2026 游戏</a>
+      <a href="#video">⑥ B站数据</a>
+      <a href="#links">⑦ 数据联动</a>
     </div>
   </div>
 
@@ -402,8 +425,8 @@ html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <div class="kicker">01 · TEN YEARS OF TASTE</div>
-          <h2 class="section-title">年度歌手十连跳，画风一次比一次野</h2>
+          <div class="kicker">01 · 十年听歌</div>
+          <h2 class="section-title">十年年度歌手：2017–2026</h2>
         </div>
         <p class="section-note">点任意年份看详情。2017–2025 来自网易云，2026 同时收录网易云与 QQ 音乐双平台。</p>
       </div>
@@ -427,10 +450,10 @@ html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <div class="kicker">02 · NIGHT OWL CLUB</div>
-          <h2 class="section-title">凌晨三点俱乐部，十年没退过会</h2>
+          <div class="kicker">02 · 熬夜记录</div>
+          <h2 class="section-title">熬夜记录：最晚听到 03:55</h2>
         </div>
-        <p class="section-note">和首页右上角那盏「夜猫子夜色皮肤」是同一条暗线；2026 熬夜从听歌延续到了看视频。</p>
+        <p class="section-note">「凌晨三点俱乐部」：十年里每年都有深夜听歌记录，2026 从听歌延续到看视频。</p>
       </div>
       <div class="night-band reveal">
         <div class="night-head">
@@ -453,8 +476,8 @@ html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <div class="kicker">03 · KEYWORD DRIFT</div>
-          <h2 class="section-title">歌词里的关键词，慢慢换了人间</h2>
+          <div class="kicker">03 · 年度关键词</div>
+          <h2 class="section-title">十年关键词：从「世界」到「朋友」</h2>
         </div>
         <p class="section-note">「世界 → 永远 → 自由 → 爱 → 朋友 / 远方」，八个词刚好是十年心情的注脚。</p>
       </div>
@@ -469,10 +492,10 @@ html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <div class="kicker">04 · POWERAMP SHELF</div>
-          <h2 class="section-title">口袋 CD 架：443 首本地歌，93.9% 是无损</h2>
+          <div class="kicker">04 · 本地曲库</div>
+          <h2 class="section-title">本地曲库：443 首歌，93.9% 是无损</h2>
         </div>
-        <p class="section-note">在线平台安静下来之后，听歌搬进了手机本地播放器。</p>
+        <p class="section-note">「口袋 CD 架」：在线平台安静下来之后，听歌搬进了手机本地播放器 Poweramp。</p>
       </div>
       <div class="cd-grid reveal">
         <div class="cd-card">
@@ -485,8 +508,9 @@ html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
           <p style="font-size:12px;color:var(--ink-soft);margin-top:14px;line-height:1.6">「我喜欢的」歌单 <strong>264 首</strong>；有完整计次 69 首、累计 112 次；中国之声 39 次 + 经济之声 28 次——Poweramp 还兼职当收音机。</p>
         </div>
         <div class="cd-card">
-          <h3>本地循环榜 TOP 5</h3>
-          <ol class="top-list" id="topList"></ol>
+          <details class="fold"><summary>展开看：本地循环榜 TOP 5</summary>
+            <div class="fold-body"><ol class="top-list" id="topList"></ol></div>
+          </details>
         </div>
         <div class="note-strip">🎧 最后一首在播：<b>伍佰《浪人情歌》</b>（2026-12-25 16:15:50 导出备份前一分钟） · 本地计次榜第一的<b>《甲乙丙丁》</b>同时是 QQ 默认曲第 2、网易云年度歌第 3。</div>
         <div class="note-strip">🚩 <b>《旗帜上的中国》</b>本地听了 4 次（12-18 15:41）——网易云 2026 却练了 33 次，正是首页「旗帜上的中国」播放器里那首歌。</div>
@@ -501,10 +525,10 @@ html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <div class="kicker">05 · 2026 GAME REPORT · 小黑盒</div>
-          <h2 class="section-title">高速修路点赞狂魔，3 月一个人玩了 173 小时</h2>
+          <div class="kicker">05 · 2026 游戏年报 · 小黑盒</div>
+          <h2 class="section-title">2026 游戏：全年 219 小时，3 月占 79%</h2>
         </div>
-        <p class="section-note">全年 219 小时、26 款、14 款新入库；Steam 198h + Switch 20.3h，累计馆藏 310 款。</p>
+        <p class="section-note">全年 26 款、14 款新入库；Steam 198h + Switch 20.3h，累计馆藏 310 款。小黑盒称号「高速修路点赞狂魔」。</p>
       </div>
       <div class="arc-grid reveal" id="gameTiles"></div>
       <div class="two-col reveal">
@@ -518,15 +542,21 @@ html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
           <ol class="top-list" id="gameMain"></ol>
         </div>
         <div class="arc-card">
-          <h3>2026 游戏入库小票</h3>
-          <div class="pill-row"><span>14 款新入库</span><span>6 款已玩 · 8 款待开封</span></div>
-          <ul class="receipt-card" id="gameReceipt"></ul>
-          <p style="font-size:12px;color:var(--ink-soft);margin-top:12px;font-weight:800" id="receiptSum"></p>
+          <details class="fold"><summary>展开看：14 款新入库小票</summary>
+            <div class="fold-body">
+              <div class="pill-row"><span>14 款新入库</span><span>6 款已玩 · 8 款待开封</span></div>
+              <ul class="receipt-card" id="gameReceipt"></ul>
+              <p style="font-size:12px;color:var(--ink-soft);margin-top:12px;font-weight:800" id="receiptSum"></p>
+            </div>
+          </details>
         </div>
         <div class="arc-card">
-          <h3>性价比刺客 &amp; 明日方舟</h3>
-          <div id="gameValue"></div>
-          <div class="arc-quote" id="gameGacha"></div>
+          <details class="fold"><summary>展开看：每小时花费与明日方舟抽卡</summary>
+            <div class="fold-body">
+              <div id="gameValue"></div>
+              <div class="arc-quote" id="gameGacha"></div>
+            </div>
+          </details>
         </div>
       </div>
     </div>
@@ -539,8 +569,8 @@ html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <div class="kicker">06 · 2026 BILIBILI REPORT · 宝藏博物馆</div>
-          <h2 class="section-title">登录 360 天，看游戏比打游戏还多 129 小时</h2>
+          <div class="kicker">06 · 2026 B站年报</div>
+          <h2 class="section-title">B站：登录 360 天，观看 1429 小时</h2>
         </div>
         <p class="section-note">账号「妖精布口袋」LV7，2015-07-21 入站；总观看 85,749 分钟 = 1,429 小时 9 分 ≈ 59.5 天。</p>
       </div>
@@ -556,15 +586,21 @@ html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
           <div class="arc-quote" id="gameZoneQuote"></div>
         </div>
         <div class="arc-card">
-          <h3>挚爱 UP 与「那个 TA」</h3>
-          <div class="arc-quote" id="favUpQuote"></div>
-          <div class="arc-quote" id="theOneQuote"></div>
-          <div class="arc-quote" id="videoLateQuote"></div>
+          <details class="fold"><summary>展开看：最常看的 UP 主与深夜记录</summary>
+            <div class="fold-body">
+              <div class="arc-quote" id="favUpQuote"></div>
+              <div class="arc-quote" id="theOneQuote"></div>
+              <div class="arc-quote" id="videoLateQuote"></div>
+            </div>
+          </details>
         </div>
         <div class="arc-card">
-          <h3>我还是个 UP 主</h3>
-          <div class="arc-quote" id="creatorQuote"></div>
-          <p style="font-size:12px;color:var(--ink-soft);margin-top:14px;line-height:1.65">游戏年报的「快递员」称号、AI 年报的「压哨交付」、这里的投稿与直播——都是同一个把脑洞做成真东西的人。</p>
+          <details class="fold"><summary>展开看：我的投稿与直播数据</summary>
+            <div class="fold-body">
+              <div class="arc-quote" id="creatorQuote"></div>
+              <p style="font-size:12px;color:var(--ink-soft);margin-top:14px;line-height:1.65">游戏年报的「快递员」称号、AI 年报的「压哨交付」、这里的投稿与直播——都是同一个把脑洞做成真东西的人。</p>
+            </div>
+          </details>
         </div>
       </div>
     </div>
@@ -577,8 +613,8 @@ html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <div class="kicker">07 · CROSS-REPORT EASTER EGGS</div>
-          <h2 class="section-title">五份年报叠在一起，藏不住的同一个口袋</h2>
+          <div class="kicker">07 · 数据联动</div>
+          <h2 class="section-title">五份数据的交集</h2>
         </div>
         <p class="section-note">这些联动不是硬凑的，是数据里自己浮出来的彩蛋。</p>
       </div>
@@ -590,13 +626,13 @@ html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
     <div class="container">
       <div class="outro reveal">
         <div>
-          <h3>口袋里还装着一份 AI 年报</h3>
-          <p>本页数据源：网易云 2017–2026 年度报告、QQ 音乐 2026 年度报告、Poweramp 本地备份（2026-12-25 导出）、小黑盒 2026 游戏年报、B站 2026 年度报告。B站接口时长单位为分钟，页面小时数为换算；Poweramp 仅统计达到计次阈值的完整播放，次数偏保守。和 AI 相处的那份年报单独放在隔壁。</p>
+          <h3>另一份年度报告：和 AI 的一年</h3>
+          <p>本页数据源：网易云 2017–2026 年度报告、QQ 音乐 2026 年度报告、Poweramp 本地备份（2026-12-25 导出）、小黑盒 2026 游戏年报、B站 2026 年度报告。B站接口时长单位为分钟，页面小时数为换算；Poweramp 仅统计达到计次阈值的完整播放，次数偏保守。2026 与 AI 相处的年报另放在页签的另一侧。</p>
         </div>
         <div class="outro-links">
-          <a href="../index.html">回首页掏签 ↑</a>
-          <a href="../sing/index.html">去唱歌 ♪</a>
-          <a href="../report/index.html">看 AI 年报 ✦</a>
+          <a href="../index.html">回首页 ↑</a>
+          <a href="../sing/index.html">去听歌 ♪</a>
+          <a href="../report/index.html">和 AI 的一年 ✦</a>
         </div>
       </div>
     </div>
@@ -608,8 +644,8 @@ html.night .receipt-card li{border-bottom-color:rgba(246,235,216,.2)}
     <div><strong>妖精布口袋的小站</strong> · 唱一首歌，翻一页报告，翻一遍十年的歌单。</div>
     <div class="footer-links">
       <a href="../index.html">首页</a>
-      <a href="../sing/index.html">去唱歌</a>
-      <a href="../report/index.html">我的 AI 年报</a>
+      <a href="../sing/index.html">听歌</a>
+      <a href="../report/index.html">和 AI 的一年</a>
       <a href="#top">回到顶部 ↑</a>
     </div>
   </div>

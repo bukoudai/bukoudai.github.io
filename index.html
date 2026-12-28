@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFF8EA" id="themeColorMeta">
-<meta name="description" content="妖精布口袋的小站：一只装过歌声和年味的布口袋。听 20 秒《旗帜上的中国》，翻 2026 AI 年报与融合年度档案（网易云十年 / QQ 音乐 / Poweramp / 游戏 / B站），再伸手掏点快乐。">
+<meta name="description" content="布口袋的个人小站：一首能跟着唱的《旗帜上的中国》、一份 2026 与 AI 相处的年报，以及 2017–2026 听歌、游戏与 B 站年度记录。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="妖精布口袋的小站">
 <meta property="og:title" content="妖精布口袋的小站 · 把日子唱成歌，把一年写成故事">
-<meta property="og:description" content="口袋里装着一首可以跟着唱的歌、一份和 AI 的相处年报、一份把听歌/游戏/B站全串起来的年度档案，还有一些不值钱但很快乐的碎片。伸手掏一下试试。">
+<meta property="og:description" content="布口袋的个人小站：一首能跟着唱的歌、一份和 AI 相处的 2026 年报，以及一份 2017–2026 听歌、游戏与 B 站数据回顾。">
 <meta property="og:url" content="https://www.bkoudai.com/">
 <meta property="og:image" content="https://www.bkoudai.com/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -613,9 +613,8 @@ html.night .footer-wave { color: var(--yellow); }
   </a>
   <nav class="nav" aria-label="主导航">
     <a href="#top" class="is-current">首页</a>
-    <a href="sing/index.html">去唱歌</a>
-    <a href="report/index.html">我的 AI 年报</a>
-    <a href="chronicle/index.html">年度档案</a>
+    <a href="sing/index.html">听歌</a>
+    <a href="chronicle/index.html">年度回顾</a>
   </nav>
   <button type="button" class="clock-btn" id="clockBtn" title="点击切换夜猫子夜色皮肤" aria-pressed="false">
     <span class="dot" aria-hidden="true"></span>
@@ -641,22 +640,22 @@ html.night .footer-wave { color: var(--yellow); }
           把一年<span class="hl hl-blue">写成故事</span><svg class="hero-doodle" viewBox="0 0 50 50" aria-hidden="true"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FF5B45" stroke="#1D1A17" stroke-width="2.8" stroke-linejoin="round"/></svg>
         </h1>
         <p class="hero-sub">
-          一只装过歌声和年味的布口袋。里面放着<strong>三件我认真做过的小东西</strong>——一首可以跟着唱的歌，一份和 AI 相处的年报，还有一份把十年听歌、游戏与 B 站全串起来的年度档案；也装着一些<strong>不值钱、但很快乐</strong>的碎片。
+          <strong>布口袋的个人小站</strong>：一首能跟着唱的歌，一份和 AI 相处的 2026 年报，还有一份 2017–2026 的听歌、游戏与 B 站年度记录，都装在一只布口袋里。
         </p>
         <div class="hero-actions">
           <button type="button" class="btn btn--coral" id="heroPullBtn">
-            伸手掏一下口袋
+            抽一张口袋签
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L20 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l6.1-1.9L12 3Z"/></svg>
           </button>
           <a class="btn btn--paper" href="sing/index.html">
-            直接去唱歌
+            听《旗帜上的中国》
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
         <div class="hero-meta">
-          <span>3 个认真做的页面</span><i aria-hidden="true"></i>
+          <span>3 个页面：听歌 / 年报 / 年度数据</span><i aria-hidden="true"></i>
           <span>纯静态 · 双击秒开</span><i aria-hidden="true"></i>
-          <span>碎片不定期掉落</span>
+          <span>随手记不定期更新</span>
         </div>
       </div>
 
@@ -673,7 +672,7 @@ html.night .footer-wave { color: var(--yellow); }
           <p class="fortune-text" id="fortuneText" aria-live="polite">正在从口袋里摸一张签…</p>
           <div class="lucky-stamp" id="luckyStamp" aria-hidden="true">宜开心</div>
           <p class="fortune-sub" id="fortuneSub"></p>
-          <a class="fortune-jump" id="fortuneJump" href="chronicle/index.html">去翻年度档案 →</a>
+          <a class="fortune-jump" id="fortuneJump" href="chronicle/index.html">看年度数据 →</a>
           <div class="fortune-foot">
             <button type="button" class="copy-btn" id="copyFortuneBtn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -766,10 +765,10 @@ html.night .footer-wave { color: var(--yellow); }
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <div class="section-kicker">SHOWCASE · 02</div>
-          <h2 class="section-title" id="worksTitle">先尝一口，再推门进去</h2>
+          <div class="section-kicker">三个页面 · 先看一眼</div>
+          <h2 class="section-title" id="worksTitle">三个页面，点开前先看一眼</h2>
         </div>
-        <p class="section-note">一个是声音里的舞台，一个是文字里的年度回忆。</p>
+        <p class="section-note">每张卡片都写明点进去能看到什么。</p>
       </div>
 
       <div class="cards">
@@ -784,7 +783,7 @@ html.night .footer-wave { color: var(--yellow); }
             </svg>
           </div>
           <div class="card-top">
-            <span class="card-tag"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>音乐橱窗</span>
+            <span class="card-tag"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>01 · 听歌</span>
             <span class="card-num">01</span>
           </div>
           <div class="card-body">
@@ -810,7 +809,7 @@ html.night .footer-wave { color: var(--yellow); }
               </div>
             </div>
 
-            <p class="card-desc">原唱、伴奏、清唱随心切换，逐字填色跟唱、点句跳转，还能一键进入全屏演出模式。完整舞台在门后。</p>
+            <p class="card-desc">原唱 / 伴奏 / 清唱切换，逐字歌词跟唱、点句跳转、全屏演出。点下面按钮进入完整播放器。</p>
             <div class="chips"><span class="chip">原唱 / 伴奏 / 清唱</span><span class="chip">逐字填色</span><span class="chip">全屏演出</span></div>
           </div>
           <div class="card-foot">
@@ -822,7 +821,7 @@ html.night .footer-wave { color: var(--yellow); }
         <article class="card card--report reveal">
           <div class="tape" aria-hidden="true"></div>
           <div class="card-top">
-            <span class="card-tag">文字橱窗 · 年报</span>
+            <span class="card-tag">02 · 和 AI 的一年</span>
             <span class="year-seal" aria-hidden="true">2026</span>
           </div>
           <div class="card-body">
@@ -849,23 +848,23 @@ html.night .footer-wave { color: var(--yellow); }
 
             <div class="report-quote">
               “嘴硬心软的压哨艺术家” —— 高要求、强审美，嘴上说着随便，心里有一张精确到像素的图纸。
-              <span>摘自年度人格化验单 · 另附一封写给你的信和年度海报</span>
+              <span>摘自年度人格画像 · 另附一封写给你的信和年度海报</span>
             </div>
 
-            <div class="chips"><span class="chip">情绪曲线</span><span class="chip">名场面博物馆</span><span class="chip">人格化验</span><span class="chip">年度海报</span></div>
+            <div class="chips"><span class="chip">成绩单</span><span class="chip">情绪曲线</span><span class="chip">典型瞬间</span><span class="chip">年度画像</span><span class="chip">年度海报</span></div>
           </div>
           <div class="card-foot">
-            <a class="card-cta" href="report/index.html">翻开报告 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <span class="card-hint">含梗量 98% · 喝水慎入</span>
+            <a class="card-cta" href="report/index.html">看 28 次改稿与年度海报 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <span class="card-hint">内含私人梗 · 配白话说明</span>
           </div>
         </article>
       </div>
 
       <div class="chronicle-strip reveal">
         <div class="cs-main">
-          <span class="cs-tag">✦ 年度档案 · 2017–2026 · 五份报告合一</span>
-          <h3 class="cs-title">把十年听歌、游戏和 B 站，装进同一个口袋</h3>
-          <p class="cs-desc">网易云十年、QQ 音乐 2026、Poweramp 本地曲库、小黑盒游戏年报、B站年度报告——三个平台听歌，一个 3 月同时爆发，一个「布口袋」贯穿始终。和 AI 的年报单独放在隔壁。</p>
+          <span class="cs-tag">✦ 年度回顾 · 2017–2026 · 听歌 / 游戏 / B站</span>
+          <h3 class="cs-title">十年听歌、游戏与 B 站数据，一页看全</h3>
+          <p class="cs-desc">网易云十年、QQ 音乐 2026、Poweramp 本地曲库、小黑盒游戏年报与 B站年度报告合成一页；和 AI 相处的那份年报单独放在另一个页签。</p>
           <div class="cs-stats">
             <span class="cs-stat">《旗帜上的中国》<b>33 次 · 合唱练歌</b></span>
             <span class="cs-stat">3 月游戏 <b>173 h</b></span>
@@ -873,12 +872,13 @@ html.night .footer-wave { color: var(--yellow); }
           </div>
           <div class="cs-jumps">
             <a href="chronicle/index.html#timeline">十年听歌</a>
-            <a href="chronicle/index.html#game">游戏年报</a>
-            <a href="chronicle/index.html#video">B站年报</a>
-            <a href="chronicle/index.html#links">跨报告联动</a>
+            <a href="chronicle/index.html#cd">本地曲库</a>
+            <a href="chronicle/index.html#game">2026 游戏</a>
+            <a href="chronicle/index.html#video">B站数据</a>
+            <a href="chronicle/index.html#links">数据联动</a>
           </div>
         </div>
-        <a class="cs-cta" href="chronicle/index.html">翻开年度档案 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="cs-cta" href="chronicle/index.html">看十年听歌与游戏数据 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </section>
@@ -888,8 +888,8 @@ html.night .footer-wave { color: var(--yellow); }
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <div class="section-kicker">BITS &amp; PIECES · 杂物间</div>
-          <h2 class="section-title" id="bitsTitle">最近掉进来了这些小碎片</h2>
+          <div class="section-kicker">BITS &amp; PIECES · 随手记</div>
+          <h2 class="section-title" id="bitsTitle">最近随手记下的几件小事</h2>
         </div>
         <p class="section-note">口袋不定期清理，常来常新。</p>
       </div>
@@ -917,7 +917,7 @@ html.night .footer-wave { color: var(--yellow); }
       <div class="about-strip reveal">
         <span class="about-badge">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7.5h12l1.4 12.2c.1.7-.4 1.3-1.1 1.3H5.7c-.7 0-1.2-.6-1.1-1.3L6 7.5Z"/><path d="M6 7.5c-1.5-2-3-1.5-3 .2M18 7.5c1.5-2 3-1.5 3 .2"/></svg>
-          关于口袋主人
+          关于我
         </span>
         <p class="about-text">一个爱唱歌、爱把脑洞做出来的人。白天攒点子，深夜冒灵感（平均营业时段 <strong>00:47</strong>）。喜欢把脑子里那句「要是有个这样的小东西就好了」，一件件做成真能点开玩的东西，装进这只布口袋。</p>
       </div>
@@ -935,9 +935,9 @@ html.night .footer-wave { color: var(--yellow); }
         <div class="zaima-line">心里有急事？<button type="button" class="zaima-btn" id="zaimaBtn">对口袋说声「在吗」</button>，或在键盘上敲 z-a-i-m-a 试试。</div>
       </div>
       <div class="footer-links">
-        <a href="sing/index.html">去唱歌</a>
-        <a href="report/index.html">我的 AI 年报</a>
-        <a href="chronicle/index.html">年度档案</a>
+        <a href="sing/index.html">听歌</a>
+        <a href="report/index.html">和 AI 的一年</a>
+        <a href="chronicle/index.html">年度回顾</a>
         <a href="#top">回到顶部 ↑</a>
       </div>
     </div>
@@ -1110,7 +1110,7 @@ html.night .footer-wave { color: var(--yellow); }
 
   document.getElementById('copyFortuneBtn').addEventListener('click', function () {
     var label = document.getElementById('copyLabel');
-    var extra = curItem && curItem.url ? '\n去翻档案：https://www.bkoudai.com/' + curItem.url : '';
+    var extra = curItem && curItem.url ? '\n查看详情：https://www.bkoudai.com/' + curItem.url : '';
     var text = '【' + fortuneCat.textContent + '】' + fortuneText.textContent + '\n' + fortuneSub.textContent + extra + '\n—— 妖精布口袋的小站 https://www.bkoudai.com/';
     function done(ok) {
       if (!ok) { try { window.prompt('自动复制没成功，按 Ctrl+C 把这张签文带走吧：', text); } catch (e) {} }

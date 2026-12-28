@@ -157,6 +157,29 @@ a { color: inherit; }
 /* ==========================================================================
    Progress + top bar
    ========================================================================== */
+.review-bar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 18px; padding: 10px 12px;
+  background: var(--paper-deep); border: 1.5px dashed rgba(29, 26, 23, .35); border-radius: 12px;
+}
+.review-bar-label { font-size: 11px; font-weight: 900; letter-spacing: .12em; color: var(--ink-soft); white-space: nowrap; }
+.review-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.review-tabs a {
+  padding: 5px 12px; border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--cream); font-size: 12.5px; font-weight: 800; white-space: nowrap; transition: .2s;
+}
+.review-tabs a:hover { background: var(--yellow); }
+.review-tabs a.is-current { background: var(--red); color: #FFFDF7; box-shadow: 2px 2px 0 var(--ink); }
+.review-bar-home { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.glance {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 12px 14px; margin-top: 24px;
+  background: var(--cream); border: 2px solid var(--ink); border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.glance-label { font-size: 11px; font-weight: 900; letter-spacing: .1em; color: var(--red); white-space: nowrap; }
+.glance-nums { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.glance-nums b { font-family: var(--font-num); font-size: 15px; font-weight: 900; color: var(--ink); margin-right: 3px; }
 .progress {
   position: fixed; top: 0; left: 0;
   width: 0; height: 4px;
@@ -1693,7 +1716,7 @@ a { color: inherit; }
     <a href="#report" data-nav="report">成绩单</a>
     <a href="#emotion" data-nav="emotion">情绪曲线</a>
     <a href="#scenes" data-nav="scenes">名场面</a>
-    <a href="#persona" data-nav="persona">人格化验</a>
+    <a href="#persona" data-nav="persona">年度画像</a>
     <a href="#words" data-nav="words">口头禅</a>
     <a href="#letter" data-nav="letter">写给你</a>
   </nav>
@@ -1711,6 +1734,14 @@ a { color: inherit; }
     <div class="hero-watermark" aria-hidden="true">2026</div>
     <div class="container hero-grid">
       <div class="hero-copy">
+        <div class="review-bar reveal">
+          <span class="review-bar-label">年度回顾</span>
+          <div class="review-tabs" role="tablist" aria-label="两份年度报告切换">
+            <a href="index.html" class="is-current" aria-current="page">和 AI 的一年（2026）</a>
+            <a href="../chronicle/index.html">2017–2026 听歌 / 游戏 / B站</a>
+          </div>
+          <a class="review-bar-home" href="../index.html">回首页</a>
+        </div>
         <div class="hero-eyebrow reveal">
           <span class="pill pill--ink">2026 YEAR IN REVIEW</span>
           <span class="pill pill--ghost">你 × WorkBuddy</span>
@@ -1719,15 +1750,21 @@ a { color: inherit; }
           你把我用得，<br><span class="title-mark">明明白白。</span><svg class="title-spark" viewBox="0 0 50 50" aria-hidden="true"><path d="M25 1c2 15 8 22 24 24-16 2-22 9-24 24-2-15-8-22-24-24C17 23 23 16 25 1Z" fill="#FF5B45" stroke="#1D1A17" stroke-width="2.8" stroke-linejoin="round"/></svg>
         </h1>
         <p class="hero-sub reveal" style="--d:140ms">
-          一份不太正经、但过分真实的年度相处报告。<br>
-          这里没有 KPI，只有你的嘴硬、我的命硬，<br class="br-desk">还有我们一起搞定的那些事。
+          布口袋与 WorkBuddy 的 <strong>2026 相处年报</strong>：28 次「再改一版」、00:47 的「在吗」、从 v18 改回 v2。<br>
+          有成绩单、情绪曲线、6 个典型瞬间、一封写给你的信和年度海报。
         </p>
         <div class="hero-actions reveal" style="--d:210ms">
-          <a class="btn btn--ink" href="#report">翻开我的 2026 <span class="btn-ic" aria-hidden="true">↓</span></a>
+          <a class="btn btn--ink" href="#report">看成绩单与典型瞬间 <span class="btn-ic" aria-hidden="true">↓</span></a>
           <a class="btn btn--paper" href="#letter">直接看年度海报 <span class="btn-ic" aria-hidden="true">↗</span></a>
         </div>
-        <div class="hero-meta reveal" style="--d:280ms">
-          <span>阅读时长 3 分钟</span><i></i><span>含梗量 98%</span><i></i><span>咖啡因 0 mg</span>
+        <div class="glance reveal" style="--d:280ms" aria-label="30 秒速览">
+          <span class="glance-label">30 秒速览</span>
+          <div class="glance-nums">
+            <span><b>28 次</b>「再改一版」</span>
+            <span><b>00:47</b>「在吗」灵感营业</span>
+            <span><b>v18→v2</b> 最后选了第 2 版</span>
+            <span><b>3 分钟</b>读完 · 含年度海报</span>
+          </div>
         </div>
       </div>
 
@@ -1795,7 +1832,7 @@ a { color: inherit; }
       <div class="section-head reveal">
         <div class="section-head-main">
           <div class="section-kicker"><span class="section-no">01</span><span>年度成绩单 / THE NUMBERS</span></div>
-          <h2>先看数据，<em>扎心但真实</em></h2>
+          <h2>2026 相处<em>成绩单</em></h2>
         </div>
         <p class="section-aside">统计口径：你说过的每一句话，<br>和我咽下去的每一口咖啡。</p>
       </div>
@@ -1859,8 +1896,8 @@ a { color: inherit; }
     <div class="container">
       <div class="section-head reveal">
         <div class="section-head-main">
-          <div class="section-kicker"><span class="section-no">02</span><span>情绪过山车 / MOOD ROLLERCOASTER</span></div>
-          <h2>你的情绪，<br class="br-mobile">比过山车还<em>刺激</em></h2>
+          <div class="section-kicker"><span class="section-no">02</span><span>情绪走势 / MOOD THROUGH THE YEAR</span></div>
+          <h2>全年<em>情绪走势</em></h2>
         </div>
         <p class="section-aside">系好安全带：今年我们经过了 99% 的暴怒、95% 的狂喜，还有无数次「在吗」。</p>
       </div>
@@ -1955,8 +1992,8 @@ a { color: inherit; }
     <div class="container">
       <div class="section-head reveal">
         <div class="section-head-main">
-          <div class="section-kicker"><span class="section-no">03</span><span>名场面博物馆 / HALL OF FAME</span></div>
-          <h2>今年我们一起贡献的<br class="br-mobile"><em>名场面</em></h2>
+          <div class="section-kicker"><span class="section-no">03</span><span>典型瞬间 / HIGHLIGHTS</span></div>
+          <h2>6 个<em>典型瞬间</em></h2>
         </div>
         <p class="section-aside">建议全文背诵。明年要是吵起来，<br>就拿出来一起笑场。</p>
       </div>
@@ -2116,8 +2153,8 @@ a { color: inherit; }
   <div class="container">
     <div class="section-head section-head--light reveal">
       <div class="section-head-main">
-        <div class="section-kicker"><span class="section-no">04</span><span>人格化验单 / PERSONALITY LAB</span></div>
-        <h2>你的年度人格，<br class="br-mobile"><em>有点东西</em></h2>
+        <div class="section-kicker"><span class="section-no">04</span><span>年度画像 / PERSONA</span></div>
+        <h2>你的<em>年度画像</em></h2>
       </div>
       <p class="section-aside">检测样本：200 句「随便」、<br>100 次「再改一版」，<br>以及若干句「太牛了」。</p>
     </div>
@@ -2200,8 +2237,8 @@ a { color: inherit; }
     <div class="container">
       <div class="section-head reveal">
         <div class="section-head-main">
-          <div class="section-kicker"><span class="section-no">05</span><span>年度口头禅 / WORDS WE REPEAT</span></div>
-          <h2>你的口头禅，<br class="br-mobile">比闹钟还<em>准时</em></h2>
+          <div class="section-kicker"><span class="section-no">05</span><span>最常说的话 / WORDS WE REPEAT</span></div>
+          <h2>最常说的话 <em>TOP 5</em></h2>
         </div>
         <p class="section-aside">按出现频率排列。越靠前，<br>画面感越强，我的条件反射越深。</p>
       </div>
@@ -2361,7 +2398,7 @@ a { color: inherit; }
       <span>你 × WorkBuddy</span>
     </div>
     <p class="footer-note">数据说明：本报告基于我们今年的相处记忆碎片、少量不严谨统计与大量真情实感生成；部分数字经过艺术加工，但快乐是真的。</p>
-    <p class="footer-note">顺手翻翻：<a href="../chronicle/index.html" style="color:var(--blue);text-decoration:underline">十年听歌 × 游戏 × B站 年度档案</a> · <a href="../sing/index.html" style="color:var(--blue);text-decoration:underline">去唱歌</a> · <a href="../index.html" style="color:var(--blue);text-decoration:underline">回首页</a></p>
+    <p class="footer-note">顺手翻翻：<a href="../chronicle/index.html" style="color:var(--blue);text-decoration:underline">2017–2026 听歌 / 游戏 / B站</a> · <a href="../sing/index.html" style="color:var(--blue);text-decoration:underline">听歌</a> · <a href="../index.html" style="color:var(--blue);text-decoration:underline">回首页</a></p>
     <p class="footer-copy">© 2026 年度个人报告<br>请勿在开会时偷偷嘴角上扬</p>
   </div>
 </footer>
